@@ -60,8 +60,10 @@ M8's exit (`docs/BUILD_ORDER.md`): duplicate-node rate measured on 2 lectures (D
   - The stage writes raw model labels plus aliases (ADR-0054 decision 9).
   - Textbook names, merging and ADR-0019 are decided in M8.
   - Short or abbreviated labels go to M8 here, not to a stop list (ADR-0057 Context).
-- **The warm-up loop and the VRAM-peak mismatch** (handoff 6, section 5).
-  - An open lecture page kept sending warm-up requests: 326 were skipped during the Day 4 v2 stage's lease.
+- **Warm-up loop (bug).** An open lecture page sent 326 warm-up requests during the Day 4 v2 stage's lease, all skipped as `gpu_busy`, and 278 loads after the lease was released (counts from ADR-0056, Correction 2026-11-26).
+  - ADR-0047 intended one warm-up on page open, plus a re-warm after `llm_not_loaded`. So the page retries without backoff.
+  - Fix target: M19 hardening, or earlier if it is a small backoff change. Not fixed now.
+- **VRAM-peak mismatch** (handoff 6, section 5).
   - Day 4 stage v2's VRAM peak (6,169 MiB above baseline, against 4,656 MiB in m7_verify) is still unexplained. The stage records hold no residency fields.
   - The fresh baseline ran with the worker only (no API or UI), at 4,790 MiB above baseline. That supports but does not prove the open-tab hypothesis.
 - **`IndexStageError` missing from `_FAILED_CODE_RE`** in `ingest/file_jobs.py`. It has been there since M5 and is not fixed.
