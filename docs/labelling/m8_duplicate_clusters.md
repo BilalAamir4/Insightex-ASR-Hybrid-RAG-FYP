@@ -1,0 +1,76 @@
+# M8 duplicate clusters: grouping guide
+
+This guide is for the person who makes the M8 duplicate reference (ADR-0059 decision 2). You group a lecture's **items**: the distinct concept labels the production extraction wrote for that lecture. Items that name the same idea go in the same cluster. M8's canonicaliser is then scored against your clusters: how many duplicate nodes it leaves (duplicate-node rate D) and how many different ideas it wrongly joins (wrong-merge rate W).
+
+The reference has to be made by a person. Do not paste items or windows into an LLM, and do not copy clusters from any machine-made source. If the reference comes from a model, D and W mean nothing.
+
+## What you see and what you must not see
+
+- **You see:** each item's label and the windows (index and time) where it appears. You may open those windows in the app and listen, or read their transcript text, to decide what the speaker meant.
+- **You do not see the model's aliases.** The export leaves them out on purpose: they are merge evidence for the canonicaliser (ADR-0059 decision 4, arm A), and your clusters must not lean on them.
+- **You must never see any canonicaliser output for the lecture** (any arm's nodes, merges or scores) until your clustering is frozen.
+- **Fresh lecture only:** the grouper of `yt-YyXP7yCfOIU` must not have seen any Day 4 arm output, and the fresh items are exported only after the canonicaliser is frozen (tag `m8-canonicaliser-frozen`). The tool refuses the export before that tag exists.
+
+## Rules
+
+1. **Same cluster only if the items name the same idea at the same granularity.**
+2. **These differences do not make two items different:** case, spelling, plural, word order, hyphenation, abbreviation (for example "TP" and "True Positive"), script (Latin, Urdu or Devanagari) and transliteration.
+3. **A broader and a narrower idea are different.** X and "problem of X" are separate clusters. So are a whole and its part (a matrix and one of its cells).
+4. **Noise still gets a cluster.** An item that is not a real concept (a filler word, a fragment) is clustered like any other item. It joins another item only if both name the same thing.
+5. **Identical labels are already one item.** The export joins labels that are equal after Unicode NFC normalisation and trimming outer spaces, whichever windows they appear in (ADR-0059 decision 1). You cannot split them. If one item clearly means two different ideas in two windows, write that down in your notes; it is a recorded limitation, not something to fix.
+6. **When unsure, keep items apart** and write a one-line note. A wrong merge in the reference hides a real duplicate; a wrong split counts a fake one. Neither is free, so decide on the idea, not on how alike the strings look.
+7. **Every item gets exactly one cluster.** A cluster can have one item.
+
+These rules do not depend on the textbook. Two items are not one cluster because a book treats them as related.
+
+## Who groups which lecture
+
+| Lecture | Reference grouper | Second clustering |
+|---|---|---|
+| Day 4 (`sha256-de27cb67c2acbedebd0c2c7416932b8a`) | Bilal (recorded in `roles.json`, 29 Nov 2026) | none |
+| Fresh (`yt-YyXP7yCfOIU`) | Fatima if available; otherwise Bilal, recorded as a limitation | optional: the other person, blind; it gives an agreement figure only and never enters the reference |
+
+The fresh lecture's roles are decided and recorded with `record-roles` **before** its export. The tool refuses the fresh export without a `roles.json`.
+
+## Procedure
+
+Run from the repo root. The tool uses the standard library only.
+
+```bash
+CC="bash scripts/run_in_env.sh python tools/cluster_concepts/cluster_concepts.py"
+DAY4=sha256-de27cb67c2acbedebd0c2c7416932b8a
+
+# Done 29 Nov 2026: roles recorded and the 17 Day 4 items exported (items.json sha256 8c3bf064…ea70)
+$CC template --lecture $DAY4 --labeller bilal     # writes labels/<id>/bilal.json with every cluster empty
+# Fill in "cluster" for every entry in tools/cluster_concepts/labels/$DAY4/bilal.json (any short name; equal names = same idea)
+$CC validate --lecture $DAY4 --labeller bilal     # counts only; exit 0 when complete and valid
+$CC freeze   --lecture $DAY4 --labeller bilal     # writes frozen/bilal.json; never rewritten
+git add tools/cluster_concepts/labels/$DAY4 && git commit -m "M8 Day 4 duplicate reference frozen"
+git tag m8-day4-clusters-frozen
+```
+
+Fresh lecture, only after `m8-canonicaliser-frozen` exists:
+
+```bash
+FRESH=yt-YyXP7yCfOIU
+$CC record-roles --lecture $FRESH --reference fatima [--second bilal] --note "..."   # before the export
+$CC export --lecture $FRESH --extraction <stages/extract/1087b3195fc94410/extraction.json> --windows <stages/index/<key>/windows.json>
+$CC template / validate / freeze as above; commit; git tag m8-fresh-clusters-frozen   # before the graph stage runs on it
+```
+
+Order on Day 4 (ADR-0059 decision 2): the reference is frozen and tagged **before any arm's output is shown on Day 4**.
+
+## Files
+
+`tools/cluster_concepts/labels/<lecture_id>/`:
+
+- `roles.json`: who makes the reference and the optional second clustering, and when this was recorded;
+- `items.json`: the export (item ids, labels, windows, and the extraction and windows sha256). It is never rewritten;
+- `<labeller>.json`: your working file;
+- `frozen/<labeller>.json`: the frozen clustering, with clusters renumbered `k01…` in item order. It is never rewritten.
+
+These files hold model labels from the lecture. They are in the M20 list of lecture-derived text to remove before the repo is made final.
+
+## Notes on the procedure
+
+Record any departure from this guide (for example, items or windows shown to a chat model, a grouper who saw arm output, or a refreeze after a crash) in a dated note next to the labels, before any score is computed.

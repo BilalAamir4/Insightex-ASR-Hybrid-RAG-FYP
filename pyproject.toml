@@ -28,7 +28,7 @@ target-version = "py312"
 src = ["backend/src"]
 
 [tool.pytest.ini_options]
-testpaths = ["backend/tests", "tools/label_concepts/tests"]  # the M7 labelling tool's offline tests run with the suite
+testpaths = ["backend/tests", "tools/label_concepts/tests", "tools/cluster_concepts/tests"]  # the M7 labelling tool and the M8 clustering tool: offline tests run with the suite
 pythonpath = ["backend/src"]
 # Network tests hit real YouTube/Drive/HTTP servers: run them explicitly with `pytest -m network`.
 markers = [

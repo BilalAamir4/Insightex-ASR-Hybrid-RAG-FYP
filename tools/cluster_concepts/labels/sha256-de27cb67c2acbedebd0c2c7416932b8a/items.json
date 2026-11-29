@@ -1,0 +1,296 @@
+{
+  "tool_version": 1,
+  "item_rule": "nfc-strip-v1",
+  "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+  "extraction_key": "a92d9cabba3b68fe",
+  "extraction_sha256": "7a2b02a48d956b5ef1f4ad61adfd3561a9ba5cfc7c1b3dec22f51a1d0d92413e",
+  "windows_sha256": "abdf37162fa6248adb9a7fdbb8236c29fce4dbe1b5a59494201b8a1e780ef9cd",
+  "exported_at": "2026-11-29T16:06:04Z",
+  "records": 36,
+  "windows_in_extraction": 23,
+  "windows_in_grid": 23,
+  "items": [
+    {
+      "item_id": "i001",
+      "label": "batch learning",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_s": 0.0,
+          "end_s": 30.0
+        },
+        {
+          "window_index": 3,
+          "start_s": 90.0,
+          "end_s": 120.0
+        },
+        {
+          "window_index": 4,
+          "start_s": 120.0,
+          "end_s": 150.0
+        },
+        {
+          "window_index": 5,
+          "start_s": 150.0,
+          "end_s": 180.0
+        },
+        {
+          "window_index": 6,
+          "start_s": 180.0,
+          "end_s": 210.0
+        },
+        {
+          "window_index": 7,
+          "start_s": 210.0,
+          "end_s": 240.0
+        },
+        {
+          "window_index": 11,
+          "start_s": 330.0,
+          "end_s": 360.0
+        },
+        {
+          "window_index": 14,
+          "start_s": 420.0,
+          "end_s": 450.0
+        },
+        {
+          "window_index": 15,
+          "start_s": 450.0,
+          "end_s": 480.0
+        },
+        {
+          "window_index": 19,
+          "start_s": 570.0,
+          "end_s": 600.0
+        },
+        {
+          "window_index": 20,
+          "start_s": 600.0,
+          "end_s": 630.0
+        },
+        {
+          "window_index": 22,
+          "start_s": 660.0,
+          "end_s": 688.03
+        }
+      ]
+    },
+    {
+      "item_id": "i002",
+      "label": "online learning",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_s": 0.0,
+          "end_s": 30.0
+        },
+        {
+          "window_index": 3,
+          "start_s": 90.0,
+          "end_s": 120.0
+        },
+        {
+          "window_index": 22,
+          "start_s": 660.0,
+          "end_s": 688.03
+        }
+      ]
+    },
+    {
+      "item_id": "i003",
+      "label": "supervised learning",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_s": 0.0,
+          "end_s": 30.0
+        }
+      ]
+    },
+    {
+      "item_id": "i004",
+      "label": "unsupervised learning",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_s": 0.0,
+          "end_s": 30.0
+        }
+      ]
+    },
+    {
+      "item_id": "i005",
+      "label": "semi-supervised learning",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_s": 0.0,
+          "end_s": 30.0
+        }
+      ]
+    },
+    {
+      "item_id": "i006",
+      "label": "reinforcement learning",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_s": 0.0,
+          "end_s": 30.0
+        }
+      ]
+    },
+    {
+      "item_id": "i007",
+      "label": "production",
+      "windows": [
+        {
+          "window_index": 1,
+          "start_s": 30.0,
+          "end_s": 60.0
+        }
+      ]
+    },
+    {
+      "item_id": "i008",
+      "label": "production environment",
+      "windows": [
+        {
+          "window_index": 2,
+          "start_s": 60.0,
+          "end_s": 90.0
+        }
+      ]
+    },
+    {
+      "item_id": "i009",
+      "label": "development environment",
+      "windows": [
+        {
+          "window_index": 3,
+          "start_s": 90.0,
+          "end_s": 120.0
+        }
+      ]
+    },
+    {
+      "item_id": "i010",
+      "label": "incremental learning",
+      "windows": [
+        {
+          "window_index": 5,
+          "start_s": 150.0,
+          "end_s": 180.0
+        },
+        {
+          "window_index": 14,
+          "start_s": 420.0,
+          "end_s": 450.0
+        }
+      ]
+    },
+    {
+      "item_id": "i011",
+      "label": "offline learning",
+      "windows": [
+        {
+          "window_index": 6,
+          "start_s": 180.0,
+          "end_s": 210.0
+        }
+      ]
+    },
+    {
+      "item_id": "i012",
+      "label": "machine learning model",
+      "windows": [
+        {
+          "window_index": 8,
+          "start_s": 240.0,
+          "end_s": 270.0
+        },
+        {
+          "window_index": 10,
+          "start_s": 300.0,
+          "end_s": 330.0
+        }
+      ]
+    },
+    {
+      "item_id": "i013",
+      "label": "recommendation engine",
+      "windows": [
+        {
+          "window_index": 8,
+          "start_s": 240.0,
+          "end_s": 270.0
+        },
+        {
+          "window_index": 10,
+          "start_s": 300.0,
+          "end_s": 330.0
+        }
+      ]
+    },
+    {
+      "item_id": "i014",
+      "label": "model",
+      "windows": [
+        {
+          "window_index": 9,
+          "start_s": 270.0,
+          "end_s": 300.0
+        },
+        {
+          "window_index": 12,
+          "start_s": 360.0,
+          "end_s": 390.0
+        },
+        {
+          "window_index": 17,
+          "start_s": 510.0,
+          "end_s": 540.0
+        },
+        {
+          "window_index": 18,
+          "start_s": 540.0,
+          "end_s": 570.0
+        }
+      ]
+    },
+    {
+      "item_id": "i015",
+      "label": "email spam classifier",
+      "windows": [
+        {
+          "window_index": 10,
+          "start_s": 300.0,
+          "end_s": 330.0
+        }
+      ]
+    },
+    {
+      "item_id": "i016",
+      "label": "big data",
+      "windows": [
+        {
+          "window_index": 16,
+          "start_s": 480.0,
+          "end_s": 510.0
+        }
+      ]
+    },
+    {
+      "item_id": "i017",
+      "label": "hardware limitation",
+      "windows": [
+        {
+          "window_index": 16,
+          "start_s": 480.0,
+          "end_s": 510.0
+        }
+      ]
+    }
+  ]
+}

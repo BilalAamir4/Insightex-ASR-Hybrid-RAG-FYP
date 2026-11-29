@@ -1,0 +1,227 @@
+# ADR-0059: M8 concept canonicalisation, graph build and the duplicate-node gate
+
+Status: Proposed
+Date decided: not yet (drafted 2026-11-29 from Bilal's planning draft; for review)
+Date recorded: 2026-11-29
+Module: M8. Settles decision (d), canonical names (handoffs 5 to 7).
+
+Supersedes ADR-0019 on acceptance (see decision 9). Related: ADR-0041 (English output), ADR-0043 and ADR-0045 (30 s grid, CPU fp32 query encoder), ADR-0048 Amendment 12 (fresh lecture), ADR-0049 and ADR-0054 (call rules, production extract stage; decision 9: raw labels plus aliases), ADR-0056 (reload per call), ADR-0057 (no stop list), ADR-0058 (relations unevaluated, importance hidden).
+
+## Context
+
+- The production `extract` stage (v2) writes raw model labels plus aliases per window. It merges nothing (ADR-0054 decision 9).
+- **The model over-labels heavily.** On the fresh lecture `yt-YyXP7yCfOIU` it gave 79 concepts against 19 in gold (string-rule P 0.038, R 0.158). On the held-out lecture it gave 103 against 34 (handoff 7, section 2). M8 therefore merges noisy labels. A duplicate-node rate measured here says how well M8 merges. It says nothing about concept quality.
+- Model relations are unevaluated and must not be used by M8, F5, F9 or F10 (ADR-0058).
+- M8 exit (`docs/BUILD_ORDER.md`): the duplicate-node rate measured on 2 lectures, and the graph JSON passes schema checks.
+- **Lectures available to M8** (handoff 7, section 3):
+  - Day 4 (`sha256-de27cb67c2acbedebd0c2c7416932b8a`) is development data. Production extraction key `a92d9cabba3b68fe`, `extraction.json` sha256 `7a2b02a4…413e`.
+  - The fresh lecture's baseline extraction `30214199…313d` (key `1087b3195fc94410`) can be used once, for the duplicate-node rate only, and only after M8's canonicalisation is frozen.
+  - The held-out lecture `yt-5vqk6HnITko` cannot be used.
+- Handoff 7 asks this ADR to fix, before anything reads the fresh lecture: the merge method, canonical names, M8's edge method, the relation switch, and the duplicate-node rate's definition and reference.
+
+## Decision
+
+### 1. Unit of identity
+
+- **An item** is a distinct raw concept label in one lecture's extraction, after NFC normalisation and trimming outer whitespace only.
+- **Two identical item strings always count as the same concept,** whichever windows they appear in. This is an assumption and is recorded as a limitation.
+- **Model aliases are not items.** They are merge evidence (decision 4) and become node aliases (decision 6).
+- **The graph is per lecture.** There is no merging across lectures. This follows the one-video-per-session product rule (ADR-0034).
+- **Day 4 count** (export of 29 Nov 2026, `items.json` sha256 `8c3bf064…ea70`): 36 concept records give **17 items**, 6 of them in more than one window; 23 of 23 windows have a record. All 17 labels and all 5 model aliases are in Latin script. The fresh lecture's item count is not computed until its export (decision 5).
+
+### 2. Reference: hand clusters, not the fresh gold
+
+- **The fresh lecture's gold is not the duplicate reference.** Gold labels cover only the concepts a window explains. Under the string rule they match 3 of the 79 model concepts, so most model nodes would go unmeasured.
+- **The reference is a hand clustering of each lecture's items** under `docs/labelling/m8_duplicate_clusters.md`, made with `tools/cluster_concepts`. Every item gets exactly one cluster id.
+- **Guide rules:**
+  1. Same cluster only if the items name the same idea at the same granularity.
+  2. Differences in case, spelling, plural, word order, hyphenation, abbreviation (for example "TP" and "True Positive"), script (Latin, Urdu or Devanagari) or transliteration do not make two items different.
+  3. A broader and a narrower idea are different: X and "problem of X" are separate clusters. So are a whole and its part: a matrix and one of its cells.
+  4. An item that is not a real concept (noise) still gets a cluster. It joins another item only if both name the same thing.
+  5. The grouper sees each item with the window indices and times it appears in, and may read or play those windows. The grouper never sees any canonicaliser output for that lecture before the reference is frozen.
+  6. **The export does not show model aliases.** They are arm A's merge evidence (decision 4), and the reference must not lean on them.
+- **Who groups:**
+  - **Day 4:** Bilal (recorded in `roles.json`, 29 Nov 2026). No second clustering.
+  - **Fresh lecture:** Fatima is the reference grouper if she is available. She has seen no Day 4 arm output and must not before her clustering is frozen. Otherwise Bilal groups it, and this is recorded as a limitation (he will have seen Day 4 arm output and the tuning). The choice is recorded with `record-roles` before the fresh export; the tool refuses the export without it.
+  - **Second clustering (optional, fresh lecture):** the other person, blind. It never enters the reference and gives only an agreement figure: pairwise F1 over item pairs placed in the same cluster, reported with the pair counts.
+- **Order and freezing:**
+  - Day 4 is clustered and frozen (tag `m8-day4-clusters-frozen`) before any arm's output is shown on Day 4.
+  - The fresh lecture's items are exported only after the canonicaliser is frozen (decision 5). They are then clustered and frozen (tag `m8-fresh-clusters-frozen`) before the graph stage runs on the fresh lecture.
+
+### 3. Metrics and the gate
+
+Let C be the reference clusters and N the output nodes of one canonicaliser run over the same items.
+
+- **Duplicate count** = Σ over clusters c of (k_c − 1), where k_c is the number of nodes that contain items of c.
+  - **Duplicate-node rate D** = duplicate count / |N|.
+- **Wrong-merge count** = Σ over nodes n of (m_n − 1), where m_n is the number of reference clusters inside n.
+  - **Wrong-merge rate W** = wrong-merge count / |N|.
+- Report both, plus |items|, |C| and |N|, for the no-merge identity (arm 0) and for each arm.
+- **Gate rule, fixed before any arm output is seen:**
+  1. An arm is admissible only if W ≤ 0.05.
+  2. Among admissible arms, the lowest duplicate count wins.
+  3. Two arms tie if their duplicate counts differ by 1 or less. A tie goes to the simpler arm (order: A, then B, then C).
+  4. If no arm is admissible, arm A is kept and the failure is reported.
+- **On Day 4, W ≤ 0.05 means no wrong merge at all:** |N| ≤ 17, and one wrong merge gives W ≥ 1/17 = 0.059.
+
+### 4. Merge method: a gated comparison of three arms on Day 4
+
+All arms are deterministic given their config. Items are processed in first-appearance order.
+
+**Arm 0 (identity, for reference only).** One node per item.
+
+**Arm A: rules.** Two items merge if their keys are equal.
+- To build the key:
+  - casefold;
+  - replace hyphens, underscores and slashes with spaces;
+  - strip punctuation;
+  - collapse whitespace;
+  - drop a leading "the", "a" or "an";
+  - singularise the last token: remove a final "s", "es" or "ies → y", except after "ss", "us" and "is", and never on tokens of 3 characters or fewer.
+- The key is used only for equality and is never displayed.
+- **Alias evidence:** an item also merges with another item when its key equals the key of a model alias recorded on that other item. Aliases longer than 5 tokens are not used as evidence.
+
+**Arm B: arm A, then embeddings.**
+- **Encoder:** BGE-M3 dense, CPU fp32, the same encoder setup as query encoding (ADR-0045). The text embedded is the arm A key of each arm A cluster's first item.
+- **Clustering:** agglomerative, complete linkage on cosine similarity. Two clusters merge only if every cross pair is at or above τ, so long chains cannot merge unrelated items.
+- **Exclusion:** an item whose key is 3 characters or shorter never merges by embedding.
+- **Tuning:** τ is tuned on Day 4 only, over the grid 0.70 to 0.95 in steps of 0.025. Pick the τ with the lowest duplicate count among W ≤ 0.05. On a tie, pick the highest τ.
+
+**Arm C: arm B's candidates, confirmed by the LLM** (ADR-0019's method).
+- **Candidate pairs:**
+  - pairs of arm A clusters with cosine ≥ τ_low;
+  - initials pairs: a 2 to 5 letter key that equals the initials of a multi-word key in the same lecture.
+- **Confirmation:** each candidate pair goes to Gemma 4 E4B with a new frozen confirmation prompt. The reply is JSON `{"same": true|false}`.
+- **Prompt rules:**
+  - the prompt contains no text from the fresh lecture;
+  - Bilal approves the prompt;
+  - its sha256 is pinned in config before any Day 4 run.
+- **Clustering:** complete linkage over "confirmed". Two clusters merge only if every cross pair is a confirmed candidate.
+- **Call settings:** the same as extraction (ADR-0049, ADR-0054, ADR-0056): temperature 0, seed 42, `think` false, `keep_alive` 0, `truncate` false, the post-call check, the Ollama 0.40.2 version and model digest check, the GPU lease, the model unloaded in `finally`. Invalid JSON gets one retry. A pair that fails twice counts as not confirmed.
+- **Tuning:** τ_low is tuned on Day 4 over the grid 0.60 to 0.85 in steps of 0.025, with the same pick rule as τ.
+
+**Arm choice:**
+- The arms are compared on Day 4 under decision 3.
+- The arm and its parameters are recorded in this ADR's Outcome section.
+- Tuning and comparing on the same dev lecture favours the tuned arms. This is a limitation; the fresh lecture gives the independent figure.
+
+### 5. Freeze before the fresh lecture
+
+- **The winning arm's full config** is written into `config/default.yaml` under `graph.canonicaliser` and pinned by a sha256 over its canonical JSON. It covers the arm, the key rules version, τ / τ_low, the encoder revision and, for arm C, the prompt hash.
+- **The graph stage refuses to run** when the hash does not match.
+- **The freeze is a commit tagged `m8-canonicaliser-frozen`.** `tools/cluster_concepts export` refuses the fresh lecture until that tag exists.
+- **After the freeze:**
+  1. record the fresh grouper (decision 2);
+  2. export the fresh items;
+  3. cluster and freeze them (decision 2);
+  4. run the graph stage once on extraction `30214199…313d`;
+  5. score.
+- **No change is made after the fresh score has been seen.** If a crash makes a rerun necessary, the rerun uses the same frozen config. After this, the fresh lecture is used up for M8.
+
+### 6. Canonical names (decision (d))
+
+- **The node label is one of the cluster's raw labels**, picked in this order:
+  1. prefer labels in Latin script (ADR-0041: users read English);
+  2. then the label seen in the most windows;
+  3. then the earliest first appearance (window index, then position in the window).
+- **Short labels take the long form.** A label picked by steps 1 to 3 whose arm A key is 5 characters or fewer (spaces not counted) is replaced by a long form when one expands it. A long form is a cluster member's label, or a model alias recorded on one of the cluster's items, whose key is longer than 5 characters and either:
+  - has initials (first letter of each key token) equal to the short key with spaces removed; or
+  - is recorded as a model alias of an item whose key is the short key.
+  - When several long forms qualify, steps 1 to 3 choose among them. A model alias counts with the windows and first appearance of the item it is recorded on. The short label then becomes an alias.
+- **No Latin-script label in the cluster (for review):** the node label is a Latin-script model alias of the cluster's items if one exists (chosen by steps 2 and 3, then the short-label rule); otherwise the raw label is kept, and the node is counted in `stats.non_latin_labels`. Day 4 has no such cluster (decision 1).
+- The label is shown exactly as the model wrote it the first time.
+- **Aliases** are all other distinct raw labels in the cluster, plus the model's aliases. They are deduplicated by arm A key, exclude any alias whose key equals the label's key, and are sorted. Model aliases longer than 5 tokens are dropped and counted.
+- **No LLM naming and no textbook names in M8.** Textbook names belong to M10, where the book's pages and index are ingested.
+
+### 7. Edges: concept to window only
+
+- **The graph is bipartite:** concept nodes and window nodes. Every window in `windows.json` gets a window node.
+- **The only default edge type is `mentioned_in`**, from a concept to each window where any of its items appears.
+- **No concept-to-concept edges in M8.** Co-occurrence and similar derived edges are not built. Adding one later needs its own ADR, because users would read it as "related".
+- **Importance and `is_recap` are not written into the graph** (ADR-0058).
+
+### 8. The relation switch
+
+- **Config:** `graph.use_model_relations`, default false.
+- **When false,** model relations are ignored and counted in `stats.model_relations_seen`.
+- **When true,** each model relation becomes a `model_relation` edge between the canonical nodes of its endpoints, carrying `relation` and `evaluated: false`. A relation whose endpoints fall into the same node is dropped and counted.
+- **Turning it on in any run used by a feature needs a later ADR with a passing evaluation** (ADR-0058).
+
+### 9. ADR-0019
+
+- **What ADR-0019 commits to:** canonicalisation is its own module; each node is a canonical English label plus an alias list (Urdu script, Roman Urdu, English variants); merge candidates are found by embedding similarity and confirmed by the LLM. It says nothing about textbook names or edges.
+- **Textbook naming:** ADR-0019 does not place it in M8, so nothing moves. This ADR places it in M10 (decision 6).
+- **Two differences from ADR-0019, so this ADR supersedes it** (repo convention for a Proposed ADR whose decision changes: ADR-0039 superseded ADR-0014, ADR-0033 superseded ADR-0022):
+  1. ADR-0019 fixes embedding candidates plus LLM confirmation as the method. Here that method is arm C, one of three arms chosen by the decision 3 gate.
+  2. ADR-0019 says "canonical English label". Here the label is a raw model label with Latin script preferred (decision 6). Latin script is not the same as English: a Roman Urdu label can win. A cluster with no Latin-script label falls back as decision 6 says.
+- **On acceptance,** ADR-0019's status line becomes "Superseded by ADR-0059", and the decision log is updated.
+- No conflict with decision 7: ADR-0019 does not cover edges.
+
+### 10. Stage, artifact and schema
+
+- **Stage:** `graph`, version 1, the sixth stage of `ingest_link` and `ingest_file`, after `extract`.
+  - **GPU:** `needs_gpu` is false, unless arm C is chosen; then it runs under the lease with the GPU contract. Arms B and C load BGE-M3 on the CPU in the stage subprocess.
+  - **Cache key:** chained from the extraction key, the stage version, the canonicaliser config hash, the BGE-M3 snapshot revision (arms B and C) and, for arm C, the frozen Ollama version and the served model digest (as ADR-0054 decision 7).
+- **Skips:**
+  - When extraction is `held`, `failed` or `none`, the stage is skipped and records `graph.state`.
+  - When extraction is `outdated`, the graph is outdated too, through the chained key.
+- **Artifact:** `graph.json` in the lecture workspace, with schema `graph.schema.json`, `schema_version` 1:
+  - **header:** lecture id, extraction sha256 and key, and the canonicaliser block (arm, config sha256, encoder id and revision, τ / τ_low, prompt sha256 and model digest if arm C);
+  - **`windows`:** id `w####`, index, start_s, end_s;
+  - **`concepts`:** id `c####` in order of first appearance, then key; label; aliases; first_window. No duplicated window lists: the edges are the single source;
+  - **`edges`:** type, source, target, plus the relation fields when the switch is on;
+  - **`stats`:** items, nodes, mention edges, dropped long aliases, non-Latin labels, model relations seen and used, merged-away relations, and failed extraction windows.
+- **Schema location:** `backend/src/insightex/graph/graph.schema.json` (production). The M8 scorer in `tools/cluster_concepts` keeps a byte-identical copy, and a backend test fails while the copies differ (the extraction-schema convention).
+- **Schema checks** (the M8 exit):
+  - JSON Schema validation;
+  - every edge endpoint exists;
+  - every window node matches `windows.json`;
+  - every concept has at least one `mentioned_in` edge;
+  - ids are unique;
+  - no alias key equals its label's key;
+  - no alias appears under two concepts;
+  - stats counts match the content.
+- **Privacy:** the shell and logs print counts, hashes and costs only. No labels are printed (handoff rule).
+
+## Alternatives considered
+
+- **The fresh gold as the duplicate reference:** rejected; it covers 3 of 79 model concepts under the string rule (decision 2).
+- **Raw concept records (36 on Day 4) as the unit to cluster:** rejected for decision 1's items (17 on Day 4). Identical strings would ask the grouper to judge pairs that decision 1 already treats as one concept.
+- **`co_occurs` concept-to-concept edges:** rejected by Bilal (29 Nov 2026); users would read them as "related", and nothing evaluates them.
+- **ADR-0019's embedding plus LLM method as the only method:** kept as arm C, but it must beat the simpler arms under decision 3.
+- **LLM-written canonical names:** rejected; the name could be one the speaker never used and nothing evaluates it.
+- **Textbook names in M8:** moved to M10, where the book is ingested.
+- **Pruning noise nodes by support count, or a stop list:** not done; no lecture is left to evaluate pruning on, and the ADR-0057 stop list dropped nothing.
+
+## Consequences
+
+- M9's graph-first router gets label and alias matching to timestamps from `mentioned_in` edges. F5 gets graph-to-timestamp navigation. The F9 concept map gets nodes but no concept-to-concept structure until a later ADR adds edges.
+- Noise nodes stay in the graph. Consumers decide what to show.
+- Arm C, if chosen, adds about 7 s per candidate pair (reload per call) and the GPU lease to ingestion.
+- The cluster files hold model labels from the lectures; they join the M20 list of lecture-derived text to remove before the repo is made final.
+
+**Limitations (to carry into the M8 report):**
+1. One grouper for each reference, unless the optional second clustering is made on the fresh lecture.
+2. Identical strings are assumed to be the same concept.
+3. τ, τ_low and the arm choice are tuned and compared on the same dev lecture.
+4. The duplicate-node rate describes merging of over-labelled output (handoff 7, section 2), not a clean concept set.
+5. Day 4 has only 17 items, so the arms may not separate. Ties favour the simpler arm, and the W ≤ 0.05 rule allows no wrong merge there.
+6. No textbook names, and no concept-to-concept edges.
+7. Latin script is preferred as a stand-in for English; a Roman Urdu label can still be the node label.
+8. If Bilal groups the fresh lecture, the fresh reference is made by someone who saw the Day 4 arms and the tuning.
+
+## Evidence
+
+- Day 4 export (29 Nov 2026, `tools/cluster_concepts`): `roles.json` sha256 `cb101672…12ff`; `items.json` sha256 `8c3bf0644566db428de67f14b44df655767ea56a8fc6afc80a164370c36dea70`; extraction sha256 `7a2b02a48d956b5ef1f4ad61adfd3561a9ba5cfc7c1b3dec22f51a1d0d92413e` (key `a92d9cabba3b68fe`); windows sha256 `abdf37162fa6248adb9a7fdbb8236c29fce4dbe1b5a59494201b8a1e780ef9cd` (index key `9421be0f0144e186`). Counts: 36 records, 17 items, 6 in more than one window, 23 of 23 windows.
+- Fresh and held-out figures: handoff 7 (`docs/evidence/m7/Insightex_M7_handoff_7.md`), sections 1 to 3.
+- ADR-0019's text, read 29 Nov 2026 (decision 9).
+
+## Gate / revisit when
+
+- **Acceptance:** Bilal reviews this ADR, including decision 6's non-Latin fallback, before the Day 4 reference is frozen. The prompt for arm C is approved separately before any arm C run.
+- **Gate (M8 exit):** the duplicate-node rate is measured on Day 4 and on the fresh lecture under decision 3, and the graph JSON passes decision 10's schema checks.
+- **Revisit** if a later lecture with a reference shows the frozen arm's W above 0.05, or if M9 needs concept-to-concept edges (new ADR).
+
+## Outcome
+
+To be filled after the Day 4 comparison (the arm and its parameters), and after the fresh measurement (D, W and counts, measured once).
