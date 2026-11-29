@@ -1,0 +1,153 @@
+{
+ "lecture_id": "yt-YyXP7yCfOIU",
+ "labeller": "bilal",
+ "pre_review_sha256": "84aec3fc04a6962bc004c73e5748fc844d6b0d58502d61015314bfb645936845",
+ "rule": "ADR-0048 Amendment 3: corrections of clear errors on shared windows after the inter-annotator review; Amendment 4: deleting or reversing invalid relations in any Day 4 gold window (entry `amendment`; entries without it are Amendment 3)",
+ "entries": [
+  {
+   "window_index": 3,
+   "amendment": 3,
+   "reason": "ADR-0048 Amendment 12 (correction on a shared window, judged by the guide after the blind review sheet): difference 3.1, concept removed; guide rule Concepts (explained or used substantively)",
+   "at": "2026-11-29T14:36:53Z",
+   "before": {
+    "window": {
+     "lecture_id": "yt-YyXP7yCfOIU",
+     "window_index": 3,
+     "start_s": 90.0,
+     "end_s": 120.0
+    },
+    "concepts": [
+     {
+      "label": "K Mean Clustering",
+      "aliases": []
+     }
+    ],
+    "relations": [],
+    "important": false,
+    "cue": null
+   },
+   "after": {
+    "window": {
+     "lecture_id": "yt-YyXP7yCfOIU",
+     "window_index": 3,
+     "start_s": 90.0,
+     "end_s": 120.0
+    },
+    "concepts": [],
+    "relations": [],
+    "important": false,
+    "cue": null
+   }
+  },
+  {
+   "window_index": 18,
+   "amendment": 3,
+   "reason": "ADR-0048 Amendment 12 (correction on a shared window, judged by the guide after the blind review sheet): difference 18.1, concept removed; guide rule Concepts (explained or used substantively). Difference 18.2, important set true with a cue; guide rule Importance (the teacher says it is important)",
+   "at": "2026-11-29T14:36:53Z",
+   "before": {
+    "window": {
+     "lecture_id": "yt-YyXP7yCfOIU",
+     "window_index": 18,
+     "start_s": 540.0,
+     "end_s": 570.0
+    },
+    "concepts": [
+     {
+      "label": "Data Visualization",
+      "aliases": []
+     }
+    ],
+    "relations": [],
+    "important": false,
+    "cue": null
+   },
+   "after": {
+    "window": {
+     "lecture_id": "yt-YyXP7yCfOIU",
+     "window_index": 18,
+     "start_s": 540.0,
+     "end_s": 570.0
+    },
+    "concepts": [],
+    "relations": [],
+    "important": true,
+    "cue": "In Machine Learning Data Cleaning and Data Viusalization are very important"
+   }
+  },
+  {
+   "window_index": 19,
+   "amendment": 3,
+   "reason": "ADR-0048 Amendment 12 (correction on a shared window, judged by the guide after the blind review sheet): difference 19.1, concept removed; guide rule Concepts (explained or used substantively). Difference 19.2, important set false; guide rule Importance (only an explicit teacher signal in this window)",
+   "at": "2026-11-29T14:36:53Z",
+   "before": {
+    "window": {
+     "lecture_id": "yt-YyXP7yCfOIU",
+     "window_index": 19,
+     "start_s": 570.0,
+     "end_s": 600.0
+    },
+    "concepts": [
+     {
+      "label": "Data Visualization",
+      "aliases": []
+     }
+    ],
+    "relations": [],
+    "important": true,
+    "cue": "In Machine Learning Data Visualization & Data Cleaning is very important"
+   },
+   "after": {
+    "window": {
+     "lecture_id": "yt-YyXP7yCfOIU",
+     "window_index": 19,
+     "start_s": 570.0,
+     "end_s": 600.0
+    },
+    "concepts": [],
+    "relations": [],
+    "important": false,
+    "cue": null
+   }
+  },
+  {
+   "window_index": 43,
+   "amendment": 3,
+   "reason": "ADR-0048 Amendment 12 (correction on a shared window, judged by the guide after the blind review sheet): difference 43.1, concept label renamed to the textbook's term; guide rule Canonical label",
+   "at": "2026-11-29T14:36:53Z",
+   "before": {
+    "window": {
+     "lecture_id": "yt-YyXP7yCfOIU",
+     "window_index": 43,
+     "start_s": 1290.0,
+     "end_s": 1320.0
+    },
+    "concepts": [
+     {
+      "label": "Finding K using Elbow Plot",
+      "aliases": []
+     }
+    ],
+    "relations": [],
+    "important": false,
+    "cue": null
+   },
+   "after": {
+    "window": {
+     "lecture_id": "yt-YyXP7yCfOIU",
+     "window_index": 43,
+     "start_s": 1290.0,
+     "end_s": 1320.0
+    },
+    "concepts": [
+     {
+      "label": "Elbow Technique",
+      "aliases": []
+     }
+    ],
+    "relations": [],
+    "important": false,
+    "cue": null
+   }
+  }
+ ]
+}

@@ -14,12 +14,7 @@
     "start_s": 90.0,
     "end_s": 120.0
    },
-   "concepts": [
-    {
-     "label": "K Mean Clustering",
-     "aliases": []
-    }
-   ],
+   "concepts": [],
    "relations": [],
    "important": false,
    "cue": null
@@ -65,15 +60,10 @@
     "start_s": 540.0,
     "end_s": 570.0
    },
-   "concepts": [
-    {
-     "label": "Data Visualization",
-     "aliases": []
-    }
-   ],
+   "concepts": [],
    "relations": [],
-   "important": false,
-   "cue": null
+   "important": true,
+   "cue": "In Machine Learning Data Cleaning and Data Viusalization are very important"
   },
   {
    "window": {
@@ -82,15 +72,10 @@
     "start_s": 570.0,
     "end_s": 600.0
    },
-   "concepts": [
-    {
-     "label": "Data Visualization",
-     "aliases": []
-    }
-   ],
+   "concepts": [],
    "relations": [],
-   "important": true,
-   "cue": "In Machine Learning Data Visualization & Data Cleaning is very important"
+   "important": false,
+   "cue": null
   },
   {
    "window": {
@@ -149,7 +134,7 @@
    },
    "concepts": [
     {
-     "label": "Finding K using Elbow Plot",
+     "label": "Elbow Technique",
      "aliases": []
     }
    ],
