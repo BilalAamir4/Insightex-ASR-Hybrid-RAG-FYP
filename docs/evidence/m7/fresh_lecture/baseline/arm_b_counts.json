@@ -1,0 +1,1 @@
+{"arm_a": {"windows": 48, "concepts": 79, "relations": 15}, "arm_b": {"concepts": 79, "relations": 15}, "dropped_concepts": 0, "dropped_relations": 0, "windows_with_a_drop": 0, "source_sha256": "30214199e052fe1f34035702c7a80036355e9eea25dcad618bfabd61de06313d", "arm_b_sha256": "e0e5274b0cf8d8d1aab0fab9239d00672260dd9a687b62ef0841bf944d84861f"}

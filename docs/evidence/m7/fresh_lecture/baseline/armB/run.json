@@ -1,0 +1,447 @@
+{
+  "run_version": 1,
+  "adapter": "written from the production stage record extract.json for the label_concepts scorer (not a harness run)",
+  "lecture_id": "yt-YyXP7yCfOIU",
+  "arm": "armB",
+  "note": "armA records with stop_list v1 applied offline (ADR-0057; stop_list.py daf32636..., list 8eab04a4...)",
+  "stage_key": "1087b3195fc94410",
+  "stage_version": "2",
+  "stage_record_sha256": "1923cb8b0b22a9231eb8698509419e7064d771fca502178fc27eff0009bbd338",
+  "prompt_sha256": "c7e061fce838d935c7335b01746fbec8c708f2d1f3845720c8e5728ac7154648",
+  "model_digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+  "ollama_version": "0.40.2",
+  "windows": [
+    {
+      "window_index": 0,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 2,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 1,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 3,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 2,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 3,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 1,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 4,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 5,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 6,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 7,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 1,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 8,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 9,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 10,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 11,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 12,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 13,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 14,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 15,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 16,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 17,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 18,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 19,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 20,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 21,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 22,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 23,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 24,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 25,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 26,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 27,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 28,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 29,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 30,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 31,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 32,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 33,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 34,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 35,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 36,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 37,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 38,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 39,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 40,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 41,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 42,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 43,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 44,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 2,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 45,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 46,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    },
+    {
+      "window_index": 47,
+      "valid": true,
+      "attempt_used": 1,
+      "needed_retry": false,
+      "empty_after_retry": false,
+      "dropped_relations": 0,
+      "dropped_self_relations": 0
+    }
+  ]
+}
