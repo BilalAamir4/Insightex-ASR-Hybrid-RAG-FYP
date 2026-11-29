@@ -78,6 +78,12 @@ Adopted October 2026. It replaces the module 1–21 list in the earlier `Insight
       - `extract.stage.keep_alive` stays 0; fingerprint, ADR-0054 decision 2 and the request test unchanged. The final production extract configuration is unchanged from M7. Way back: a quality check on a fresh lecture only (ADR-0056 decision 1).
       - Cost, information only: Day 4 run 0 (reload per call) 180.8 s for 23 windows; repeats 2 and 3 (loaded) 14.1 s and 14.4 s.
     - **M7 Session 3 closed (26 Nov 2026):** handoff 6 (`docs/evidence/m7/Insightex_M7_handoff_6.md`) final after Bilal's review; ADR-0056 Correction (2026-11-26) replaces the unsourced Day 4 v2 cost (179.6 s) with the committed 209.877 s. **Next: M8.**
+    - **Decisions (c) and (e) closed (29 Nov 2026) on the fresh lecture `yt-YyXP7yCfOIU` (ADR-0048 Amendment 12).**
+      - Gold frozen (tag `m7-fresh-gold-frozen`, `gold.json` `fa801e4e…98ffe`): 48 windows, 19 concepts, 0 relations, 2 important windows. Inter-annotator concept F1 0.400 on 10 shared windows (string rule).
+      - Baseline production run: stage v2, key `1087b3195fc94410`, 48/48 ok, 9 dangling relations dropped, 410.1 s, VRAM +4,790 MiB. Concept P 0.038, R 0.158, F1 0.061 (string rule, not adjudicated; 3 matched of 79 model and 19 gold concepts). Evidence: `docs/evidence/m7/fresh_lecture/baseline/`.
+      - **(c): ADR-0057, no filter.** The 6-word stop list dropped 0 concepts (net 0 < 3). The sheet was left unadjudicated by decision, a recorded departure from Amendment 12 decision 10 step 3.
+      - **(e): ADR-0058.** Relations are kept but unevaluated and unused by M8, F5, F9 and F10; M8 builds its own edges, with a default-off switch for model relations. Importance is unevaluated until M14 and not shown in any UI.
+      - **Remaining use of the fresh lecture:** only the M8 duplicate-node rate, on extraction `30214199…313d` (Amendment 12 decision 10, step 5). After that it is used up. **Next: M8 planning.**
   Exit: precision/recall against hand-labelled concepts on 2 lectures, and the LLM choice decided. **Met 20 Nov 2026** (`docs/reports/M7_extraction_report.md`).
 - **M8: Concept canonicalisation + graph build.**
   - **ADR-0058:** model relations are unevaluated and not used as edges, merge evidence or in the duplicate-node rate. The graph builder ignores them unless a config switch (default off) is turned on, which needs a later ADR with a passing evaluation. M8 builds edges by its own method, decided in its ADR.

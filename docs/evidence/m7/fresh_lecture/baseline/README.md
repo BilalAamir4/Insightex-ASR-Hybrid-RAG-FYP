@@ -58,7 +58,30 @@ The script is `docs/evidence/m7/fresh_lecture/scripts/arm_b.py`. Before running,
 - **Blinding:** each entry is a pooled, de-duplicated string-rule-unmatched model concept (window, normalised label), shuffled by the seed, with no arm field. The sheet's `inputs` lists only the two `extraction.json` hashes, sorted. There is no A/B key: the sheet names no arm, and the two arms' records are identical.
 - **Committed before it was opened.**
 
-## Not done yet
+## Outcome and score (29 Nov 2026)
 
-- **Scores:** none computed or shown. ADR-0057 decision 4 and Amendment 12 decision 10 step 3 say adjudication decisions are frozen and tagged before any score is shown.
-- **Outcome:** the pass rule has not been applied and no outcome is recorded.
+- **ADR-0057 outcome: no filter.** It was recorded in commit `8967bb6`, before any score was computed. The sheet above was left unadjudicated by Bilal's decision, and it cannot be adjudicated later, because the score below has now been seen.
+- **Arm A's concept score, string rule, not adjudicated.** File: `score_string_rule.json`, sha256 `852a492579d37913a5c5781f3ac5c546d80fec3fd805d45455b919319bab19eb`.
+  - **The file's "adjudicated" block is not adjudicated.** This lecture has no `adjudications.json`, so the scorer's "adjudicated" block equals the string rule, with 76 entries pending. Read it as string rule only.
+
+| String rule, not adjudicated | Fresh `yt-YyXP7yCfOIU` (Arm A) | Held-out `yt-5vqk6HnITko` (final run) |
+|---|---|---|
+| Concept precision | 0.038 | 0.107 |
+| Concept recall | 0.158 | 0.324 |
+| Concept F1 | **0.061** | **0.161** |
+| Matched / model / gold concepts | 3 / 79 / 19 | 11 / 103 / 34 |
+| Model F1 on the 10 shared windows | 0.000 | 0.085 |
+| Human ceiling on the 10 shared windows (string rule) | 0.400 | 0.190 |
+| Relations: model / gold | 15 / 0 (P 0.000; R and F1 n/a) | 24 / 0 |
+| Important windows: model / gold / both | 4 / 2 / 2 | 9 / 1 / 1 |
+
+The held-out column comes from `docs/evidence/m7/yt-5vqk6HnITko/heldout/score.json` and was not re-run. The held-out adjudicated concept F1 was 0.204; this lecture has no adjudicated figure.
+
+**Limits:**
+- 19 gold concepts, 3 matched. One match more or less moves recall by 0.053.
+- The string rule cannot match a different but acceptable name. On the held-out lecture, adjudication raised F1 from 0.161 to 0.204.
+- Importance (2 gold windows) and relations (0 gold) are below Amendment 12 decision 5's minimums. They are information only (ADR-0058).
+
+## Remaining use
+
+The M8 duplicate-node rate, measured once on Arm A's `extraction.json` (sha256 `30214199…313d`), as M8's second lecture with Day 4 (Amendment 12 decision 10, step 5). After that, the lecture is used up.

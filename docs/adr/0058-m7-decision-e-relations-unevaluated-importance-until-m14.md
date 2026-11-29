@@ -108,6 +108,7 @@ These rules are left unchanged, and the cost is accepted. Relations that nothing
 - `docs/evidence/m7/session3/day4_stage_v2_compare.json`; `docs/evidence/m7/yt-5vqk6HnITko/heldout/final/run.json` and `calls.jsonl` (40 calls, all attempt 1, no errors).
 - Validity rules: `check_labels` in `backend/src/insightex/extract/extraction_schema.py`; `drop_dangling` and `drop_self_relations` in `backend/src/insightex/extract/calls.py`; format in `backend/src/insightex/extract/prompts.py`.
 - ADR-0048 Amendment 12, decisions 5 and 10.
+- **Fresh lecture baseline (added 29 Nov 2026, commit `9776ba8`):** the production stage (v2, key `1087b3195fc94410`) produced 15 relations on `yt-YyXP7yCfOIU`, after dropping 9 dangling ones, and 0 self-relations. The gold has 0 relations. 48 of 48 windows were valid with no retry, so no window was lost to a relation validity rule. Importance: the model flagged 4 windows, the gold has 2, and both are among the 4; this is information only (`docs/evidence/m7/fresh_lecture/baseline/README.md`).
 
 ## Gate / revisit when
 

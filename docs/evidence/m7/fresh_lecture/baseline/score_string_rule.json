@@ -1,0 +1,2224 @@
+{
+ "lecture_id": "yt-YyXP7yCfOIU",
+ "gold": {
+  "version": "v1",
+  "path": "/home/bilal_aamir/insightex/tools/label_concepts/labels/yt-YyXP7yCfOIU/gold.json",
+  "sha256": "fa801e4e88e75cef898d6a0066274a18ee723d940a82b7c9f7bee34bfa298ffe",
+  "windows": 48
+ },
+ "adjudications": {
+  "path": "/home/bilal_aamir/insightex/tools/label_concepts/labels/yt-YyXP7yCfOIU/adjudications.json",
+  "exists": false,
+  "entries": 0,
+  "sha256": null
+ },
+ "headline_string_rule": {
+  "note": "string rule only on both sides; the adjudicated F1 is never compared with this figure. Gold is made by one annotator (Bilal); a second annotator labelled the shared windows for agreement and review (ADR-0048 Amendment 3).",
+  "inter_annotator_agreement": {
+   "available": true,
+   "kind": "inter-annotator agreement (bilal pre-review vs fatima, shared windows, string rule only)",
+   "windows": [
+    3,
+    7,
+    9,
+    18,
+    19,
+    26,
+    30,
+    34,
+    40,
+    43
+   ],
+   "concept_f1": 0.4,
+   "inputs": {
+    "bilal": {
+     "file": "bilal_pre_review.json",
+     "sha256": "84aec3fc04a6962bc004c73e5748fc844d6b0d58502d61015314bfb645936845"
+    },
+    "fatima": {
+     "file": "fatima.json",
+     "sha256": "d24ee89a1a0e851929f65a0865ed68df739f7cf6073371cf548d582c746fe48e"
+    }
+   }
+  },
+  "model_string_rule_concept_f1": {
+   "armA": 0.061224489795918366
+  },
+  "model_string_rule_concept_f1_on_agreement_windows": {
+   "armA": 0.0
+  }
+ },
+ "arms": [
+  {
+   "name": "armA",
+   "run_dir": "docs/evidence/m7/fresh_lecture/baseline/armA",
+   "extraction_sha256": "30214199e052fe1f34035702c7a80036355e9eea25dcad618bfabd61de06313d",
+   "run_sha256": "b261c91a4269136b80c401aa0884ac04806dd785aa8e453a4b96b61a5c464047",
+   "arm": "armA",
+   "prompt_sha256": "c7e061fce838d935c7335b01746fbec8c708f2d1f3845720c8e5728ac7154648",
+   "validity": {
+    "valid": true,
+    "schema_errors": [],
+    "problems": [],
+    "invalid_windows": [],
+    "missing_windows": [],
+    "retried_windows": [],
+    "valid_empty_after_retry_windows": []
+   },
+   "dropped_relations": 9,
+   "adjudicated": {
+    "micro": {
+     "windows": 48,
+     "concept": {
+      "tp": 3,
+      "pred": 79,
+      "ref": 19,
+      "precision": 0.0379746835443038,
+      "recall": 0.15789473684210525,
+      "f1": 0.061224489795918366
+     },
+     "relation": {
+      "tp": 0,
+      "pred": 15,
+      "ref": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     },
+     "important": {
+      "tp": 2,
+      "pred": 4,
+      "ref": 2,
+      "precision": 0.5,
+      "recall": 1.0,
+      "agreement": 0.9583333333333334
+     }
+    },
+    "pending": 76,
+    "pending_concepts": [
+     {
+      "window_index": 3,
+      "model_label": "cluster"
+     },
+     {
+      "window_index": 7,
+      "model_label": "centroid"
+     },
+     {
+      "window_index": 9,
+      "model_label": "cluster"
+     },
+     {
+      "window_index": 18,
+      "model_label": "data visualization"
+     },
+     {
+      "window_index": 18,
+      "model_label": "data cleaning"
+     },
+     {
+      "window_index": 18,
+      "model_label": "scatter plot"
+     },
+     {
+      "window_index": 19,
+      "model_label": "cluster"
+     },
+     {
+      "window_index": 19,
+      "model_label": "k-means"
+     },
+     {
+      "window_index": 30,
+      "model_label": "scalar.transform"
+     },
+     {
+      "window_index": 34,
+      "model_label": "cluster center"
+     },
+     {
+      "window_index": 40,
+      "model_label": "k means model"
+     },
+     {
+      "window_index": 40,
+      "model_label": "inertia"
+     },
+     {
+      "window_index": 43,
+      "model_label": "elbow plot"
+     },
+     {
+      "window_index": 0,
+      "model_label": "unsupervised learning"
+     },
+     {
+      "window_index": 0,
+      "model_label": "reinforcement learning"
+     },
+     {
+      "window_index": 1,
+      "model_label": "support vector machine"
+     },
+     {
+      "window_index": 1,
+      "model_label": "decision tree"
+     },
+     {
+      "window_index": 1,
+      "model_label": "logistic regression"
+     },
+     {
+      "window_index": 1,
+      "model_label": "clustering"
+     },
+     {
+      "window_index": 2,
+      "model_label": "document classification"
+     },
+     {
+      "window_index": 2,
+      "model_label": "fraud detection"
+     },
+     {
+      "window_index": 2,
+      "model_label": "k-means algorithm"
+     },
+     {
+      "window_index": 4,
+      "model_label": "k-means"
+     },
+     {
+      "window_index": 4,
+      "model_label": "parameter"
+     },
+     {
+      "window_index": 5,
+      "model_label": "cluster"
+     },
+     {
+      "window_index": 5,
+      "model_label": "random point"
+     },
+     {
+      "window_index": 6,
+      "model_label": "centroid"
+     },
+     {
+      "window_index": 8,
+      "model_label": "center of gravity"
+     },
+     {
+      "window_index": 8,
+      "model_label": "cluster"
+     },
+     {
+      "window_index": 10,
+      "model_label": "elbow technique"
+     },
+     {
+      "window_index": 11,
+      "model_label": "sum of squared error"
+     },
+     {
+      "window_index": 11,
+      "model_label": "centroid"
+     },
+     {
+      "window_index": 12,
+      "model_label": "centroid"
+     },
+     {
+      "window_index": 12,
+      "model_label": "sum of squared error"
+     },
+     {
+      "window_index": 13,
+      "model_label": "sum of squared error"
+     },
+     {
+      "window_index": 14,
+      "model_label": "sum of squared error"
+     },
+     {
+      "window_index": 15,
+      "model_label": "elbow"
+     },
+     {
+      "window_index": 15,
+      "model_label": "k means algorithm"
+     },
+     {
+      "window_index": 16,
+      "model_label": "k means"
+     },
+     {
+      "window_index": 17,
+      "model_label": "data frame"
+     },
+     {
+      "window_index": 20,
+      "model_label": "k-means"
+     },
+     {
+      "window_index": 21,
+      "model_label": "fit method"
+     },
+     {
+      "window_index": 21,
+      "model_label": "predict method"
+     },
+     {
+      "window_index": 22,
+      "model_label": "predicted"
+     },
+     {
+      "window_index": 23,
+      "model_label": "cluster center"
+     },
+     {
+      "window_index": 23,
+      "model_label": "cluster"
+     },
+     {
+      "window_index": 24,
+      "model_label": "scatter plot"
+     },
+     {
+      "window_index": 25,
+      "model_label": "scatter plot"
+     },
+     {
+      "window_index": 27,
+      "model_label": "cluster"
+     },
+     {
+      "window_index": 28,
+      "model_label": "minmax scalar"
+     },
+     {
+      "window_index": 28,
+      "model_label": "pre-processing"
+     },
+     {
+      "window_index": 29,
+      "model_label": "scalar"
+     },
+     {
+      "window_index": 31,
+      "model_label": "minmax scalar"
+     },
+     {
+      "window_index": 31,
+      "model_label": "normalize"
+     },
+     {
+      "window_index": 32,
+      "model_label": "scalar.transform"
+     },
+     {
+      "window_index": 33,
+      "model_label": "k-means"
+     },
+     {
+      "window_index": 35,
+      "model_label": "scatter plot"
+     },
+     {
+      "window_index": 36,
+      "model_label": "centroid"
+     },
+     {
+      "window_index": 37,
+      "model_label": "cluster"
+     },
+     {
+      "window_index": 38,
+      "model_label": "elbow plot"
+     },
+     {
+      "window_index": 38,
+      "model_label": "sum of squared error"
+     },
+     {
+      "window_index": 39,
+      "model_label": "k means"
+     },
+     {
+      "window_index": 39,
+      "model_label": "cluster"
+     },
+     {
+      "window_index": 39,
+      "model_label": "error"
+     },
+     {
+      "window_index": 41,
+      "model_label": "sum of square error"
+     },
+     {
+      "window_index": 41,
+      "model_label": "inertia"
+     },
+     {
+      "window_index": 42,
+      "model_label": "sum of squared error"
+     },
+     {
+      "window_index": 44,
+      "model_label": "petal"
+     },
+     {
+      "window_index": 44,
+      "model_label": "sapper"
+     },
+     {
+      "window_index": 44,
+      "model_label": "petal width"
+     },
+     {
+      "window_index": 44,
+      "model_label": "petal length"
+     },
+     {
+      "window_index": 44,
+      "model_label": "feature"
+     },
+     {
+      "window_index": 44,
+      "model_label": "preprocessing method"
+     },
+     {
+      "window_index": 45,
+      "model_label": "elbow plot"
+     },
+     {
+      "window_index": 45,
+      "model_label": "clustering"
+     },
+     {
+      "window_index": 46,
+      "model_label": "cluster"
+     }
+    ],
+    "per_window": [
+     {
+      "window_index": 3,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "cluster"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 7,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "centroid"
+      ],
+      "unmatched_gold": [
+       "K Mean Clustering"
+      ]
+     },
+     {
+      "window_index": 9,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "cluster"
+      ],
+      "unmatched_gold": [
+       "K Mean Clustering"
+      ]
+     },
+     {
+      "window_index": 18,
+      "concept_tp": 0,
+      "concept_pred": 3,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": true,
+      "important_ref": true,
+      "pairs": [],
+      "unmatched_model": [
+       "data visualization",
+       "data cleaning",
+       "scatter plot"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 19,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "cluster",
+       "k-means"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 26,
+      "concept_tp": 0,
+      "concept_pred": 0,
+      "concept_ref": 0,
+      "concept_f1": 1.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 30,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "scalar.transform"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 34,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "cluster center"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 40,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "k means model",
+       "inertia"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 43,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "elbow plot"
+      ],
+      "unmatched_gold": [
+       "Elbow Technique"
+      ]
+     },
+     {
+      "window_index": 0,
+      "concept_tp": 1,
+      "concept_pred": 3,
+      "concept_ref": 1,
+      "concept_f1": 0.5,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [
+       {
+        "model": "supervised learning",
+        "gold": "Supervised Learning",
+        "by": "string"
+       }
+      ],
+      "unmatched_model": [
+       "unsupervised learning",
+       "reinforcement learning"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 1,
+      "concept_tp": 0,
+      "concept_pred": 4,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": true,
+      "important_ref": true,
+      "pairs": [],
+      "unmatched_model": [
+       "support vector machine",
+       "decision tree",
+       "logistic regression",
+       "clustering"
+      ],
+      "unmatched_gold": [
+       "Supervised Learning"
+      ]
+     },
+     {
+      "window_index": 2,
+      "concept_tp": 1,
+      "concept_pred": 4,
+      "concept_ref": 1,
+      "concept_f1": 0.4,
+      "relation_tp": 0,
+      "relation_pred": 2,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [
+       {
+        "model": "clustering",
+        "gold": "Clustering",
+        "by": "string"
+       }
+      ],
+      "unmatched_model": [
+       "document classification",
+       "fraud detection",
+       "k-means algorithm"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 4,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "k-means",
+       "parameter"
+      ],
+      "unmatched_gold": [
+       "K Means Clustering"
+      ]
+     },
+     {
+      "window_index": 5,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "cluster",
+       "random point"
+      ],
+      "unmatched_gold": [
+       "K Means Clustering"
+      ]
+     },
+     {
+      "window_index": 6,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "centroid"
+      ],
+      "unmatched_gold": [
+       "K Means Clustering"
+      ]
+     },
+     {
+      "window_index": 8,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "center of gravity",
+       "cluster"
+      ],
+      "unmatched_gold": [
+       "K Means Clustering"
+      ]
+     },
+     {
+      "window_index": 10,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "elbow technique"
+      ],
+      "unmatched_gold": [
+       "K Means Clustering"
+      ]
+     },
+     {
+      "window_index": 11,
+      "concept_tp": 1,
+      "concept_pred": 3,
+      "concept_ref": 1,
+      "concept_f1": 0.5,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [
+       {
+        "model": "elbow technique",
+        "gold": "Elbow Technique",
+        "by": "string"
+       }
+      ],
+      "unmatched_model": [
+       "sum of squared error",
+       "centroid"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 12,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "centroid",
+       "sum of squared error"
+      ],
+      "unmatched_gold": [
+       "Elbow Technique"
+      ]
+     },
+     {
+      "window_index": 13,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "sum of squared error"
+      ],
+      "unmatched_gold": [
+       "Elbow Technique"
+      ]
+     },
+     {
+      "window_index": 14,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "sum of squared error"
+      ],
+      "unmatched_gold": [
+       "Elbow Technique"
+      ]
+     },
+     {
+      "window_index": 15,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "elbow",
+       "k means algorithm"
+      ],
+      "unmatched_gold": [
+       "Elbow Technique"
+      ]
+     },
+     {
+      "window_index": 16,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "k means"
+      ],
+      "unmatched_gold": [
+       "Usefulness Of K Means"
+      ]
+     },
+     {
+      "window_index": 17,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": true,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "data frame"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 20,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "k-means"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 21,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "fit method",
+       "predict method"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 22,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "predicted"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 23,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "cluster center",
+       "cluster"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 24,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "scatter plot"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 25,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "scatter plot"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 27,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "cluster"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 28,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": true,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "minmax scalar",
+       "pre-processing"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 29,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "scalar"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 31,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "minmax scalar",
+       "normalize"
+      ],
+      "unmatched_gold": [
+       "Min Max Scaler"
+      ]
+     },
+     {
+      "window_index": 32,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "scalar.transform"
+      ],
+      "unmatched_gold": [
+       "Min Max Scaler"
+      ]
+     },
+     {
+      "window_index": 33,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "k-means"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 35,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "scatter plot"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 36,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "centroid"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 37,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "cluster"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 38,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "elbow plot",
+       "sum of squared error"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 39,
+      "concept_tp": 0,
+      "concept_pred": 3,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "k means",
+       "cluster",
+       "error"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 41,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "sum of square error",
+       "inertia"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 42,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "sum of squared error"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 44,
+      "concept_tp": 0,
+      "concept_pred": 6,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 2,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "petal",
+       "sapper",
+       "petal width",
+       "petal length",
+       "feature",
+       "preprocessing method"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 45,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "elbow plot",
+       "clustering"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 46,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "cluster"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 47,
+      "concept_tp": 0,
+      "concept_pred": 0,
+      "concept_ref": 0,
+      "concept_f1": 1.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [],
+      "unmatched_gold": []
+     }
+    ]
+   },
+   "string_rule": {
+    "micro": {
+     "windows": 48,
+     "concept": {
+      "tp": 3,
+      "pred": 79,
+      "ref": 19,
+      "precision": 0.0379746835443038,
+      "recall": 0.15789473684210525,
+      "f1": 0.061224489795918366
+     },
+     "relation": {
+      "tp": 0,
+      "pred": 15,
+      "ref": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+     },
+     "important": {
+      "tp": 2,
+      "pred": 4,
+      "ref": 2,
+      "precision": 0.5,
+      "recall": 1.0,
+      "agreement": 0.9583333333333334
+     }
+    },
+    "per_window": [
+     {
+      "window_index": 3,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "cluster"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 7,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "centroid"
+      ],
+      "unmatched_gold": [
+       "K Mean Clustering"
+      ]
+     },
+     {
+      "window_index": 9,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "cluster"
+      ],
+      "unmatched_gold": [
+       "K Mean Clustering"
+      ]
+     },
+     {
+      "window_index": 18,
+      "concept_tp": 0,
+      "concept_pred": 3,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": true,
+      "important_ref": true,
+      "pairs": [],
+      "unmatched_model": [
+       "data visualization",
+       "data cleaning",
+       "scatter plot"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 19,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "cluster",
+       "k-means"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 26,
+      "concept_tp": 0,
+      "concept_pred": 0,
+      "concept_ref": 0,
+      "concept_f1": 1.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 30,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "scalar.transform"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 34,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "cluster center"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 40,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "k means model",
+       "inertia"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 43,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "elbow plot"
+      ],
+      "unmatched_gold": [
+       "Elbow Technique"
+      ]
+     },
+     {
+      "window_index": 0,
+      "concept_tp": 1,
+      "concept_pred": 3,
+      "concept_ref": 1,
+      "concept_f1": 0.5,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [
+       {
+        "model": "supervised learning",
+        "gold": "Supervised Learning",
+        "by": "string"
+       }
+      ],
+      "unmatched_model": [
+       "unsupervised learning",
+       "reinforcement learning"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 1,
+      "concept_tp": 0,
+      "concept_pred": 4,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": true,
+      "important_ref": true,
+      "pairs": [],
+      "unmatched_model": [
+       "support vector machine",
+       "decision tree",
+       "logistic regression",
+       "clustering"
+      ],
+      "unmatched_gold": [
+       "Supervised Learning"
+      ]
+     },
+     {
+      "window_index": 2,
+      "concept_tp": 1,
+      "concept_pred": 4,
+      "concept_ref": 1,
+      "concept_f1": 0.4,
+      "relation_tp": 0,
+      "relation_pred": 2,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [
+       {
+        "model": "clustering",
+        "gold": "Clustering",
+        "by": "string"
+       }
+      ],
+      "unmatched_model": [
+       "document classification",
+       "fraud detection",
+       "k-means algorithm"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 4,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "k-means",
+       "parameter"
+      ],
+      "unmatched_gold": [
+       "K Means Clustering"
+      ]
+     },
+     {
+      "window_index": 5,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "cluster",
+       "random point"
+      ],
+      "unmatched_gold": [
+       "K Means Clustering"
+      ]
+     },
+     {
+      "window_index": 6,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "centroid"
+      ],
+      "unmatched_gold": [
+       "K Means Clustering"
+      ]
+     },
+     {
+      "window_index": 8,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "center of gravity",
+       "cluster"
+      ],
+      "unmatched_gold": [
+       "K Means Clustering"
+      ]
+     },
+     {
+      "window_index": 10,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "elbow technique"
+      ],
+      "unmatched_gold": [
+       "K Means Clustering"
+      ]
+     },
+     {
+      "window_index": 11,
+      "concept_tp": 1,
+      "concept_pred": 3,
+      "concept_ref": 1,
+      "concept_f1": 0.5,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [
+       {
+        "model": "elbow technique",
+        "gold": "Elbow Technique",
+        "by": "string"
+       }
+      ],
+      "unmatched_model": [
+       "sum of squared error",
+       "centroid"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 12,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "centroid",
+       "sum of squared error"
+      ],
+      "unmatched_gold": [
+       "Elbow Technique"
+      ]
+     },
+     {
+      "window_index": 13,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "sum of squared error"
+      ],
+      "unmatched_gold": [
+       "Elbow Technique"
+      ]
+     },
+     {
+      "window_index": 14,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "sum of squared error"
+      ],
+      "unmatched_gold": [
+       "Elbow Technique"
+      ]
+     },
+     {
+      "window_index": 15,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "elbow",
+       "k means algorithm"
+      ],
+      "unmatched_gold": [
+       "Elbow Technique"
+      ]
+     },
+     {
+      "window_index": 16,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "k means"
+      ],
+      "unmatched_gold": [
+       "Usefulness Of K Means"
+      ]
+     },
+     {
+      "window_index": 17,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": true,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "data frame"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 20,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "k-means"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 21,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "fit method",
+       "predict method"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 22,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "predicted"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 23,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "cluster center",
+       "cluster"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 24,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "scatter plot"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 25,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "scatter plot"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 27,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "cluster"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 28,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": true,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "minmax scalar",
+       "pre-processing"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 29,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "scalar"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 31,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "minmax scalar",
+       "normalize"
+      ],
+      "unmatched_gold": [
+       "Min Max Scaler"
+      ]
+     },
+     {
+      "window_index": 32,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 1,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "scalar.transform"
+      ],
+      "unmatched_gold": [
+       "Min Max Scaler"
+      ]
+     },
+     {
+      "window_index": 33,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "k-means"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 35,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "scatter plot"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 36,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "centroid"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 37,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "cluster"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 38,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "elbow plot",
+       "sum of squared error"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 39,
+      "concept_tp": 0,
+      "concept_pred": 3,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "k means",
+       "cluster",
+       "error"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 41,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "sum of square error",
+       "inertia"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 42,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "sum of squared error"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 44,
+      "concept_tp": 0,
+      "concept_pred": 6,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 2,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "petal",
+       "sapper",
+       "petal width",
+       "petal length",
+       "feature",
+       "preprocessing method"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 45,
+      "concept_tp": 0,
+      "concept_pred": 2,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 1,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "elbow plot",
+       "clustering"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 46,
+      "concept_tp": 0,
+      "concept_pred": 1,
+      "concept_ref": 0,
+      "concept_f1": 0.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [
+       "cluster"
+      ],
+      "unmatched_gold": []
+     },
+     {
+      "window_index": 47,
+      "concept_tp": 0,
+      "concept_pred": 0,
+      "concept_ref": 0,
+      "concept_f1": 1.0,
+      "relation_tp": 0,
+      "relation_pred": 0,
+      "relation_ref": 0,
+      "important_pred": false,
+      "important_ref": false,
+      "pairs": [],
+      "unmatched_model": [],
+      "unmatched_gold": []
+     }
+    ]
+   }
+  }
+ ]
+}
