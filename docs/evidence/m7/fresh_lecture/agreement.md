@@ -45,7 +45,7 @@ The pre-review gold labels have 22 concepts in 22 of the 48 windows, **0 relatio
 
 ## Procedure notes
 
-- **Order departure:** Fatima labelled her 10 windows before freeze A, at the same time as Bilal. The runbook (section 5) put her labelling after it. Sessions, as Bilal states them in `labelling.md`: Bilal from about 15:40 to 17:08, Fatima from about 16:30 to 17:20, on Bilal's machine. Bilal states that `bilal.json` was not edited after Fatima started.
+- **Order departure:** Fatima labelled her 10 windows before freeze A, at the same time as Bilal. The runbook (section 5) put her labelling after it. Sessions, as Bilal states them in `labelling.md`: Bilal from about 15:40 to 17:08, Fatima from about 16:30 to 17:20, on Bilal's machine. Bilal states: "I was still labelling my remaining windows when Fatima started at 16:30 and finished at 17:08. After she started, I did not go back and change any window I had already labelled, and nothing I saw or heard from her session influenced my labels."
 - Both freezes (A, then B) were run on 27 Nov 2026, after both files were complete, with the runbook's commands and messages. `bilal.json` was last written at 17:08 and `fatima.json` at 17:20.
 - Bilal reports that Fatima labelled on his machine without seeing `bilal.json`, and that they did not discuss any window.
 - At the time of freezing, `labelling.md` had no entries. They were added on 27 Nov 2026, after both freezes and this agreement run, from Bilal's statements: self-containment YES; no guide-rule questions; Bilal did not read the no-speech or code-only indices. `labelling_fatima.md` was not created.
