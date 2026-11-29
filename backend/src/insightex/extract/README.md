@@ -22,3 +22,5 @@ M7 Session 2a (17 Oct 2026): the evaluation harness, `insightex extract-eval` (t
 | `cli.py` | `insightex extract-eval arms|run|translate-check|measure`. `run --fresh` reads neither cache, so the cost is measured; `translate-check` translates non-gold windows with a draft translation prompt (refuses gold windows, stores nothing). |
 
 Evidence layout: `docs/evidence/m7/README.md`. The scorer that reads it: `tools/label_concepts/` (`score`, `compare`, `adjudication-sheet`, `adjudicate`).
+
+**Relations and importance are unevaluated (ADR-0058).** The stage writes `relations`, `important` and `cue` (schema v1) unchanged, but stage-v2 relations must not be used by M8, F5, F9 or F10 until a later ADR passes an evaluation, and the importance flag is not shown to users before M14's F4 labels. `stop_list.py` (ADR-0057) is applied offline to the fresh-lecture evaluation only and is not wired into the stage.

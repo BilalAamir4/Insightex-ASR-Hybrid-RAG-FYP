@@ -112,6 +112,7 @@ Each decision has an ADR in `docs/adr/` (index: `docs/adr/README.md`, the decisi
 - **M7 extraction unit:** one window per call, not batches (ADR-0052, C3 tie on Day 4 gold v2.1).
 - **M7 extraction context:** the window alone, no previous-window context (ADR-0053, C4 context arm invalid on Day 4).
 - **M7 production stage:** reload per call (`extract.stage.keep_alive` 0, ADR-0054 decision 2); keeping the model loaded failed ADR-0056's rule and can come back only through a quality check on a fresh lecture.
+- **M7 relations and importance (ADR-0058):** the stage keeps producing both unchanged, but stage-v2 model relations are **unevaluated and must not be used** by M8, F5, F9 or F10 (M8 builds its own edges; its graph builder ignores model relations unless a default-off config switch is turned on by a later ADR with a passing evaluation). Importance is unevaluated until M14's F4 labels and is not shown in any UI before then.
 - **Still open:** textbook (M0b), reranker, Test B and Test C.
 
 ## Working norms

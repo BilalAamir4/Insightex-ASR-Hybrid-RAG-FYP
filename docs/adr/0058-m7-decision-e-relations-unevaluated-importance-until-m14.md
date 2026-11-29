@@ -1,7 +1,7 @@
 # ADR-0058: M7 decision (e): relations kept but unevaluated and unused; importance kept, unevaluated until M14
 
-Status: Proposed
-Date decided: not decided
+Status: Accepted
+Date decided: 2026-11-29
 Date recorded: 2026-11-29
 Module: M7 (production `extract` stage, ADR-0054); constrains M8, M12, M14 and M15
 
@@ -67,9 +67,10 @@ These rules are left unchanged, and the cost is accepted. Relations that nothing
      There is no prompt change, no stage version change and no stage key change.
    - **Relations are marked unevaluated.**
      - **In the docs:** this ADR, the `extract` stage section of `CLAUDE.md` and `docs/BUILD_ORDER.md` (M8, M12, M15), and `backend/src/insightex/extract/README.md`. Each says that model relations are unevaluated and must not be used.
-     - **In the extraction output:** the records stay byte-identical. The marking is carried by this ADR and the stage version that produced them (stage v2, `producer` "extract stage v2"). Any consumer reads stage-v2 relations as unevaluated. Open for review: see "Gate / revisit when".
+     - **In the extraction output:** the records stay byte-identical, with no version bump (decided at review, 29 Nov 2026). The marking is carried by this ADR and the stage version that produced them (stage v2, `producer` "extract stage v2"). Any consumer reads stage-v2 relations as unevaluated.
    - **M8, F5, F9 and F10 must not use model relations** until a later evaluation passes (decision 4):
      - M8 builds graph edges by its own method, decided and evaluated in M8's ADR. Model relations are not used as edges, as merge evidence, or in the duplicate-node rate.
+     - **M8 requirement:** the graph builder ignores model relations unless a config switch is turned on. The switch lives in `config/default.yaml`, read through the typed settings, and is off by default. Turning it on needs a later ADR with a passing evaluation (decision 4). The switch is built in M8.
      - F5 (graph↔timestamp navigation) and F9 (the concept-map viewer) show no model-relation edges.
      - F10 (the prerequisite gap check) does not use model `prerequisite_of` relations.
    - **Measured, reported, not decided.** ADR-0057's baseline run still reports relation counts and the dangling and self-relation drops. Relation P/R/F1 against the fresh gold is not computed as a decision figure, because the gold has none. It is recorded as "n/a, gold has 0 relations".
@@ -97,7 +98,7 @@ These rules are left unchanged, and the cost is accepted. Relations that nothing
 - **The graph starts without model edges.** M8's own edge method has to carry F5, F9 and F10, and their evidence depends on that method's evaluation.
 - **No change to production cost or behaviour.** The same prompt, records and stage key mean every measurement already made stays valid. Relations keep costing output tokens, and the validity rules above, for data nothing uses.
 - **F4 has no user-facing effect until M14.** Thesis claims about importance wait for M17.
-- **Docs to update when Accepted:** `CLAUDE.md`, `docs/BUILD_ORDER.md` (M8, M12, M14, M15 notes) and `backend/src/insightex/extract/README.md`. No code changes.
+- **Docs to update:** `CLAUDE.md`, `docs/BUILD_ORDER.md` (M8, M12, M14, M15 notes) and `backend/src/insightex/extract/README.md`. No code changes in M7; the M8 switch is built in M8.
 
 ## Evidence
 
@@ -110,6 +111,6 @@ These rules are left unchanged, and the cost is accepted. Relations that nothing
 
 ## Gate / revisit when
 
-- **Open for review before acceptance: marking "unevaluated" in the extraction output itself.** This draft keeps the records unchanged, because adding a field would change the stage output, so the key and version too. The alternative is one stage version bump that adds a `relations_evaluated: false` (or similar) field to the extraction document. That re-keys the stage, so the ADR-0057 baseline would run on a new stage version, and the v2-identity evidence would no longer describe production.
-- Accepted together with ADR-0057 before the hold on `yt-YyXP7yCfOIU` is released (Amendment 12 decision 10, step 1).
+- **Marking in the output, decided at review (29 Nov 2026): records unchanged.** The alternative, a stage version bump adding a `relations_evaluated: false` field, was rejected. It would re-key the stage, so the ADR-0057 baseline would run on a new stage version, and the v2-identity evidence would no longer describe production.
+- Accepted after ADR-0057 and before the hold on `yt-YyXP7yCfOIU` is released (Amendment 12 decision 10, step 1).
 - Reopen on decision 4's triggers.

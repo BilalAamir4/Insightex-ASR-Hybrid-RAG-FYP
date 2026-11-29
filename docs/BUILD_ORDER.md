@@ -80,6 +80,7 @@ Adopted October 2026. It replaces the module 1–21 list in the earlier `Insight
     - **M7 Session 3 closed (26 Nov 2026):** handoff 6 (`docs/evidence/m7/Insightex_M7_handoff_6.md`) final after Bilal's review; ADR-0056 Correction (2026-11-26) replaces the unsourced Day 4 v2 cost (179.6 s) with the committed 209.877 s. **Next: M8.**
   Exit: precision/recall against hand-labelled concepts on 2 lectures, and the LLM choice decided. **Met 20 Nov 2026** (`docs/reports/M7_extraction_report.md`).
 - **M8: Concept canonicalisation + graph build.**
+  - **ADR-0058:** model relations are unevaluated and not used as edges, merge evidence or in the duplicate-node rate. The graph builder ignores them unless a config switch (default off) is turned on, which needs a later ADR with a passing evaluation. M8 builds edges by its own method, decided in its ADR.
   Exit: duplicate-node rate measured on 2 lectures, and the graph JSON passes schema checks.
 - **M9: Router + fusion, reranker gate, retrieval eval harness** (Test A on more lectures, plus Test C).
   Exit: the router beats vector-only on graph-shaped queries, or the router is simplified.
@@ -92,10 +93,10 @@ Adopted October 2026. It replaces the module 1–21 list in the earlier `Insight
 
 ## Phase 3: Features (Jan to mid-March)
 
-- **M12:** F3 dyslexia toggle, F5 graph↔timestamp navigation, F9 concept-map viewer.
+- **M12:** F3 dyslexia toggle, F5 graph↔timestamp navigation, F9 concept-map viewer. F5 and F9 show no model-relation edges (ADR-0058).
 - **M13:** F7/F14 quiz, notes and flashcards (one generation service with a role parameter).
-- **M14:** F12 importance-flag review tool (it also produces the F4 precision/recall labels).
-- **M15:** F8 prep mode, F10 prerequisite gap check.
+- **M14:** F12 importance-flag review tool (it also produces the F4 precision/recall labels). Until then the importance flag is unevaluated and not shown in any UI (ADR-0058).
+- **M15:** F8 prep mode, F10 prerequisite gap check. F10 does not use model `prerequisite_of` relations (ADR-0058).
 - **M16:** F11 textbook coverage gap report, F15 highlight reel.
 - **V1–V3:** the Optional visual track, run in parallel in a separate worker env. Covers scene detection, the PP-OCR baseline, the visual form of F6, F13 if built, and PaddleOCR-VL only if the gate let it in.
 
