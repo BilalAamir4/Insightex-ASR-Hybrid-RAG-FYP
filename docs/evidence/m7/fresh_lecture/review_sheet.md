@@ -72,8 +72,8 @@ Inputs: sample manifest sha256 `1307741c2f97c64b4c8f89bfe2abeeb417e11aad2c5a7c51
 
 **Mark 3.1:**
 
-  - Labeller A: [ ] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
-  - Labeller B: [ ] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
+  - Labeller A: [ ] no guide rule broken  [x] breaks a guide rule: No concept was being explained here (Concepts: explained or used substantively)
+  - Labeller B: [x] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
 
 
 ---
@@ -131,8 +131,8 @@ Inputs: sample manifest sha256 `1307741c2f97c64b4c8f89bfe2abeeb417e11aad2c5a7c51
 
 **Mark 18.1:**
 
-  - Labeller A: [ ] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
-  - Labeller B: [ ] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
+  - Labeller A: [ ] no guide rule broken  [x] breaks a guide rule: No concept being explained (Concepts: explained or used substantively)
+  - Labeller B: [x] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
 
 **18.2** Importance: Labeller A false, Labeller B true
 
@@ -159,8 +159,9 @@ Inputs: sample manifest sha256 `1307741c2f97c64b4c8f89bfe2abeeb417e11aad2c5a7c51
 
 **Mark 18.2:**
 
-  - Labeller A: [ ] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
-  - Labeller B: [ ] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
+  - Labeller A: [ ] no guide rule broken  [x] breaks a guide rule: Topics were marked imp by the speaker (Importance: the teacher says it is important)
+  - Labeller B: [x] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
+
 
 
 ---
@@ -218,8 +219,9 @@ Inputs: sample manifest sha256 `1307741c2f97c64b4c8f89bfe2abeeb417e11aad2c5a7c51
 
 **Mark 19.1:**
 
-  - Labeller A: [ ] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
-  - Labeller B: [ ] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
+  - Labeller A: [ ] no guide rule broken  [x] breaks a guide rule: No concept was being explained here (Concepts: explained or used substantively)
+  - Labeller B: [x] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
+
 
 **19.2** Importance: Labeller A true, Labeller B false
 
@@ -246,8 +248,9 @@ Inputs: sample manifest sha256 `1307741c2f97c64b4c8f89bfe2abeeb417e11aad2c5a7c51
 
 **Mark 19.2:**
 
-  - Labeller A: [ ] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
-  - Labeller B: [ ] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
+  - Labeller A: [ ] no guide rule broken  [x] breaks a guide rule: No topic was marked important (Importance: only an explicit teacher signal in this window)
+  - Labeller B: [x] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
+
 
 
 ---
@@ -305,8 +308,9 @@ Inputs: sample manifest sha256 `1307741c2f97c64b4c8f89bfe2abeeb417e11aad2c5a7c51
 
 **Mark 40.1:**
 
-  - Labeller A: [ ] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
-  - Labeller B: [ ] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
+  - Labeller A: [ ] no guide rule broken  [x] breaks a guide rule: No concept being explained (Concepts: explained or used substantively)
+  - Labeller B: [x] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
+
 
 
 ---
@@ -381,5 +385,5 @@ Inputs: sample manifest sha256 `1307741c2f97c64b4c8f89bfe2abeeb417e11aad2c5a7c51
 
 **Mark 43.1:**
 
-  - Labeller A: [ ] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
-  - Labeller B: [ ] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
+  - Labeller A: [ ] no guide rule broken  [x] breaks a guide rule: Canonical label
+  - Labeller B: [x] no guide rule broken  [ ] breaks a guide rule: ________ (name the rule)
