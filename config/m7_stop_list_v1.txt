@@ -1,0 +1,9 @@
+# M7 decision (c) stop list v1 (ADR-0057). Frozen: do not edit; a different list is a new candidate.
+# One concept label per line. A concept whose label has the same matching form (extraction_schema.normalise)
+# as a line below is dropped. Aliases are not checked. Lines starting with # and blank lines are ignored.
+data
+model
+code
+server
+machine learning
+machine learning model
