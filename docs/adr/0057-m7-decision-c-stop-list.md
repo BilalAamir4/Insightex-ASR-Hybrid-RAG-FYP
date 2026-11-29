@@ -123,6 +123,23 @@ They show four kinds of unwanted label:
 - Gold: `tools/label_concepts/labels/yt-YyXP7yCfOIU/gold.json` (counts in `docs/evidence/m7/fresh_lecture/labelling.md`).
 - Rules of use: ADR-0048 Amendment 12, decisions 5 and 10.
 
+## Outcome (2026-11-29): no filter
+
+This records the outcome of the accepted rule (decision 5); it is not a new decision, and the status stays Accepted. It is recorded here, as ADR-0056 did, rather than in a new ADR as decision 5 and the gate say.
+
+- **Result: no filter.** Arm B dropped 0 concepts and 0 relations, so its records are identical to Arm A's. Correct removals (wins) are 0 and wrong removals (losses) are 0. The net, wins − losses = 0, is below the required 3. This holds whatever the adjudication says: adjudication decides which Arm A concepts are matched, and with nothing removed, neither wins nor losses can change. The production stage stays as it is: the filter is not wired in, and `stop_list.py` stays committed as the tested candidate.
+- **Adjudication was not done.** Bilal decided this on 29 Nov 2026, before any score for this lecture was computed or shown. The sheet `tools/label_concepts/labels/yt-YyXP7yCfOIU/adjudication_sheets/c-stop-list-20261129T150347Z.json` (76 entries, seed 20261129, sha256 `8e42f99b…0efe`) stays committed and unadjudicated.
+  - **Why:** no adjudication result could change the outcome, and the final configuration already has an adjudicated figure from the held-out lecture (concept F1 0.204, `docs/reports/M7_extraction_report.md`).
+  - **It cannot be adjudicated later.** Arm A's string-rule score is computed after this decision, so any later adjudication would be made with the score known and would not be blind.
+- **Departure from the accepted rules.** This departs from decision 4 here (both arms are scored under adjudication, and the sheet's decisions are frozen before any score is shown) and from ADR-0048 Amendment 12 decision 10 step 3 (both arms are scored with a blind pooled sheet, decided before any score is shown).
+  - **Why it is accepted:** the adjudication's only use in (c) was the pass rule, which is already settled by the counts. Skipping it changes no figure that (c) decides.
+  - **What it costs:** this lecture has no adjudicated concept figure. Its Arm A concept score is string rule only and is reported as "string rule, not adjudicated" (`docs/evidence/m7/fresh_lecture/baseline/README.md`).
+- **Evidence:** commit `9776ba8` (`docs/evidence/m7/fresh_lecture/baseline/`).
+  - The hold was released 2026-11-29T14:54:21Z.
+  - Arm A: production stage v2, key `1087b3195fc94410`; 48 of 48 windows ok, 0 failed, 0 retried; 9 dangling relations dropped, 0 self-relations; 79 concepts and 15 relations kept; 410.1 s; VRAM 4,790 MiB above baseline; `extraction.json` sha256 `30214199…313d`.
+  - Arm B: `stop_list v1` applied offline, with both recorded hashes checked; 0 concepts and 0 relations dropped; `extraction.json` sha256 `e0e5274b…861f` (only `producer.name` differs).
+- **What this says:** on this lecture, the model produced none of the guide's six generic words as a concept label. The rule's effect elsewhere is untested, and the lecture is not used again for (c).
+
 ## Gate / revisit when
 
 - Decided once, by decision 5's rule, after the baseline run and frozen adjudication. The outcome goes in a new ADR.
