@@ -1,6 +1,12 @@
 # ADR-0059: M8 concept canonicalisation, graph build and the duplicate-node gate
 
 Status: Proposed
+
+**On hold (2026-12-03).**
+- M8 is paused for extraction-improvement work.
+- The method (decisions 1 to 10) still stands. It assumes the current frozen extractions: Day 4 key `a92d9cabba3b68fe` (extraction `7a2b02a4…413e`) and fresh `yt-YyXP7yCfOIU` extraction `30214199…313d`. If extraction changes, decision 5's inputs and the Day 4 export must be revisited before acceptance.
+- ADR-0019 stays Proposed. It is superseded only when this ADR is accepted.
+- Review state: see "Review state (2026-12-03)" below the Outcome section. Resume point: `docs/evidence/m8/Insightex_M8_handoff_1.md`.
 Date decided: not yet (drafted 2026-11-29 from Bilal's planning draft; for review)
 Date recorded: 2026-11-29
 Module: M8. Settles decision (d), canonical names (handoffs 5 to 7).
@@ -225,3 +231,18 @@ All arms are deterministic given their config. Items are processed in first-appe
 ## Outcome
 
 To be filled after the Day 4 comparison (the arm and its parameters), and after the fresh measurement (D, W and counts, measured once).
+
+## Review state (2026-12-03)
+
+**Pending, not yet reviewed by Bilal.** These four points were added to Bilal's draft on 29 Nov 2026 (commit `99b1421`):
+1. Model aliases are hidden from the grouper (decision 2, guide rule 6).
+2. The non-Latin label fallback (decision 6) and limitation 7.
+3. W ≤ 0.05 means zero wrong merges on Day 4 (decision 3).
+4. Pairwise F1 over same-cluster item pairs as the fresh-lecture agreement figure (decision 2).
+
+**Open question (undecided):** whether to amend decision 4 so that `yt-B7TQYJLfYZQ` (extraction key `4ae313af114e2305`, not an evaluation lecture) is also clustered, to give τ and τ_low tuning more than Day 4's 17 items.
+
+**Day 4 export state:**
+- `tools/cluster_concepts/labels/sha256-de27cb67c2acbedebd0c2c7416932b8a/items.json` (sha256 `8c3bf064…ea70`) stays committed as is. It is tied to extraction `7a2b02a4…413e`.
+- Day 4 has **not** been clustered, and tag `m8-day4-clusters-frozen` does not exist.
+- If extraction changes, a new export replaces it as a new file; the old file is never rewritten.
