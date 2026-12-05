@@ -41,7 +41,7 @@ from insightex.extract.prompts import extraction_format
 
 SCHEMA_V2_VERSION = 2
 EVIDENCE = "evidence"
-QUOTE_NORMALISATION_VERSION = 2  # 2: in-order token share (ADR-0060 acceptance); 1: substring + min words
+QUOTE_NORMALISATION_VERSION = 3  # 3: + min tokens, tokens outside the name; 2: in-order share; 1: substring
 
 
 def quote_tokens(text: str) -> list[str]:
@@ -62,16 +62,41 @@ def in_order_matches(quote: list[str], window: list[str]) -> int:
     return prev[-1]
 
 
-def check_quote(quote: str, window_text: str, min_token_share: float, max_chars: int) -> tuple[str | None, float]:
-    """(None when the quote passes, else its reason: too_long, no_tokens or below_share; the in-order share of its
-    tokens in the window)."""
-    if len(quote) > max_chars:
-        return "too_long", 0.0
+@dataclass(frozen=True)
+class QuoteRule:
+    min_token_share: float  # share of the quote's tokens that must appear in order in the window
+    max_chars: int  # a longer raw quote fails
+    min_tokens: int  # the quote's token count must be at least this
+    min_tokens_outside_name: int  # quote tokens that are not name/alias tokens and not stopwords
+    stopwords: frozenset[str]  # normalised tokens ignored when counting tokens outside the name
+
+
+def outside_name_tokens(quote: list[str], label: str, aliases: list[str], stopwords: frozenset[str]) -> int:
+    """Quote tokens (counted with repeats) that are not tokens of the label or any alias and not stopwords."""
+    name = set(quote_tokens(label))
+    for a in aliases:
+        name.update(quote_tokens(a))
+    return sum(1 for t in quote if t not in name and t not in stopwords)
+
+
+def check_quote(quote: str, label: str, aliases: list[str], window_text: str,
+                rule: QuoteRule) -> tuple[list[str], float]:
+    """(every rule the quote fails, in order too_long, no_tokens, too_short, name_only, below_share, empty when it
+    passes; the in-order share of its tokens in the window)."""
+    if len(quote) > rule.max_chars:
+        return ["too_long"], 0.0
     q = quote_tokens(quote)
     if not q:
-        return "no_tokens", 0.0
+        return ["no_tokens"], 0.0
+    reasons = []
+    if len(q) < rule.min_tokens:
+        reasons.append("too_short")
+    if outside_name_tokens(q, label, aliases, rule.stopwords) < rule.min_tokens_outside_name:
+        reasons.append("name_only")
     share = in_order_matches(q, quote_tokens(window_text)) / len(q)
-    return (None if share + 1e-12 >= min_token_share else "below_share"), share
+    if share + 1e-12 < rule.min_token_share:
+        reasons.append("below_share")
+    return reasons, share
 
 
 def extraction_format_v2(target_indices: list[int], max_chars: int) -> dict[str, Any]:
@@ -110,7 +135,7 @@ def _evidence_errors(item: dict[str, Any], where: str) -> list[str]:
 
 
 def parse_reply_v2(content: str | None, error: str | None, plan: CallPlan, lecture_id: str,
-                   grid: dict[int, WindowText], min_token_share: float, max_chars: int) -> dict[int, XiWindowOutcome]:
+                   grid: dict[int, WindowText], rule: QuoteRule) -> dict[int, XiWindowOutcome]:
     if content is None:
         return {t: XiWindowOutcome(None, [error or "no reply"]) for t in plan.targets}
     try:
@@ -142,13 +167,15 @@ def parse_reply_v2(content: str | None, error: str | None, plan: CallPlan, lectu
                 if not isinstance(c, dict):
                     kept.append(c)
                     continue
-                reason, share = check_quote(c[EVIDENCE], w.text, min_token_share, max_chars)
+                aliases = [a for a in c.get("aliases") or [] if isinstance(a, str)]
+                reasons, share = check_quote(c[EVIDENCE], str(c.get("label", "")), aliases, w.text, rule)
                 shares.append(round(share, 4))
-                if reason is None:
+                if not reasons:
                     kept.append(c)
                 else:
                     unquoted += 1
-                    failures.append({"label": str(c.get("label")), "reason": reason, "share": round(share, 4)})
+                    failures.append({"label": str(c.get("label")), "reason": reasons[0], "reasons": reasons,
+                                     "share": round(share, 4)})
             item["concepts"] = kept
         dropped = drop_dangling(item)
         dropped_self = drop_self_relations(item)

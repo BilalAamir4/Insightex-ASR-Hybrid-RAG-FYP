@@ -28,6 +28,9 @@ prompt_v5:                          # E2 draft prompt; NOT frozen. Session 2 pin
 evidence_quote:                     # E2 quote check (ADR-0060 decision 4, revised at acceptance 2026-12-05); a schema v2 rule, applied after parsing
   min_token_share: 0.8              # share of the quote's tokens that must appear in order in the window (longest common subsequence)
   max_chars: 300                    # characters; a longer raw quote fails (Gemini ignores maxLength, so it is checked here). The 12-word limit is in the prompt only
+  min_tokens: 4                     # tokens; a shorter quote fails (Bilal 2026-12-05)
+  min_tokens_outside_name: 2        # tokens (with repeats) that are neither label/alias tokens nor stopwords; fewer fails (Bilal 2026-12-05)
+  stopwords: [a, an, the, of, and, is]  # ignored when counting tokens outside the name (Bilal's list; English only)
 
 lenient_rule:                       # secondary score only (ADR-0060 decision 7); `score --lenient` refuses while approved is false
   approved: true                    # L1 approved by Bilal 2026-12-05; fixed from now on

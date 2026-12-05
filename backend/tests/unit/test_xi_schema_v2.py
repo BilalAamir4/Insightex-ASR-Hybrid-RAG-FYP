@@ -25,23 +25,35 @@ def test_in_order_matches_is_the_longest_common_subsequence():
     assert v2.in_order_matches(list("dcba"), list("abcd")) == 1  # order counts
 
 
-@pytest.mark.parametrize("quote,reason", [
-    ("gradient descent ek optimisation method", None),                 # exact
-    ("Gradient  descent, ek optimisation METHOD!", None),              # case, punctuation, spacing
-    ("gradient descent ek naya optimisation method", None),            # 5 of 6 in order = 83%
-    ("gradient descent ek bohat naya optimisation method", "below_share"),  # 5 of 7 = 71%
-    ("method optimisation ek descent gradient", "below_share"),        # wrong order: 1 of 5
-    ("gradient descent", None),                                        # a bare name passes (no minimum length)
-    ("x" * 301, "too_long"),
-    ("...", "no_tokens"),
+RULE = v2.QuoteRule(0.8, 300, 4, 2, frozenset({"a", "an", "the", "of", "and", "is"}))
+
+
+@pytest.mark.parametrize("quote,label,aliases,reasons", [
+    ("gradient descent ek optimisation method", "gradient descent", [], []),        # exact; 3 outside the name
+    ("Gradient  descent, ek optimisation METHOD!", "gradient descent", [], []),     # case, punctuation, spacing
+    ("gradient descent ek naya optimisation method", "gradient descent", [], []),   # 5 of 6 in order = 83%
+    ("gradient descent ek bohat naya optimisation method", "x", [], ["below_share"]),  # 5 of 7 = 71%
+    ("method optimisation ek descent gradient", "x", [], ["below_share"]),          # wrong order
+    ("gradient descent", "gradient descent", [], ["too_short", "name_only"]),       # a bare name
+    ("descent", "gradient descent", [], ["too_short", "name_only"]),                # part of the name
+    ("gradient descent ek optimisation", "gradient descent", ["optimisation"], ["name_only"]),  # alias tokens count as name
+    ("loss ko step by", "loss", [], []),                                            # 3 outside: ko, step, by
+    ("x" * 301, "x", [], ["too_long"]),
+    ("...", "x", [], ["no_tokens"]),
 ])
-def test_check_quote(quote, reason):
-    assert v2.check_quote(quote, TEXT, 0.8, 300)[0] == reason
+def test_check_quote(quote, label, aliases, reasons):
+    assert v2.check_quote(quote, label, aliases, TEXT, RULE)[0] == reasons
+
+
+def test_stopwords_do_not_count_outside_the_name():
+    window = "batch learning is the old way of training"
+    assert v2.check_quote("batch learning is the", "batch learning", [], window, RULE)[0] == ["name_only"]
+    assert v2.check_quote("batch learning is the old way", "batch learning", [], window, RULE)[0] == []
 
 
 def test_share_exactly_80_percent_passes():
-    got, share = v2.check_quote("gradient descent ek optimisation zzz", TEXT, 0.8, 300)
-    assert got is None and share == 0.8
+    got, share = v2.check_quote("gradient descent ek optimisation zzz", "gd", [], TEXT, RULE)
+    assert got == [] and share == 0.8
 
 
 def test_format_v2_is_v1_plus_evidence():
@@ -64,10 +76,11 @@ def test_unquoted_concept_dropped_and_its_relation_counted_once_as_dangling():
                 {"label": "loss function", "aliases": ["loss"], "evidence": "the loss is minimised by the model"}]
     rel = [{"head": "loss function", "type": "part_of", "tail": "gradient descent"},
            {"head": "gradient descent", "type": "part_of", "tail": "gradient descent"}]
-    out = v2.parse_reply_v2(reply(concepts, rel), None, CallPlan((3,), ()), "lec", GRID, 0.8, 300)[3]
+    out = v2.parse_reply_v2(reply(concepts, rel), None, CallPlan((3,), ()), "lec", GRID, RULE)[3]
     assert out.valid and out.dropped_unquoted == 1 and out.dropped_relations == 1 and out.dropped_self_relations == 1
     assert [c["label"] for c in out.record["concepts"]] == ["gradient descent"]
-    assert out.quote_failures == [{"label": "loss function", "reason": "below_share", "share": 0.2857}]  # loss, by: 2 of 7
+    assert out.quote_failures == [{"label": "loss function", "reason": "below_share", "reasons": ["below_share"],
+                                  "share": 0.2857}]  # loss, by: 2 of 7
     assert out.quote_shares == [1.0, 0.2857]
     doc = v2.to_v1_document({"schema_version": 2, "lecture_id": "lec", "producer": {"kind": "model", "name": "x"},
                              "windows": [out.record]})
@@ -76,7 +89,7 @@ def test_unquoted_concept_dropped_and_its_relation_counted_once_as_dangling():
 
 def test_missing_evidence_is_a_window_error_for_the_retry():
     out = v2.parse_reply_v2(reply([{"label": "gradient descent", "aliases": []}]), None, CallPlan((3,), ()), "lec",
-                            GRID, 0.8, 300)[3]
+                            GRID, RULE)[3]
     assert not out.valid and out.category == "schema_invalid" and "evidence" in out.errors[0]
 
 

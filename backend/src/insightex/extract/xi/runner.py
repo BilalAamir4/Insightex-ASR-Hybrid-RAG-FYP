@@ -38,14 +38,22 @@ from insightex.extract.xi.config import XiArm, XiConfig
 from insightex.extract.xi.schema_v2 import (
     QUOTE_NORMALISATION_VERSION,
     SCHEMA_V2_VERSION,
+    QuoteRule,
     XiWindowOutcome,
     extraction_format_v2,
     parse_reply_v2,
+    quote_tokens,
     to_v1_document,
 )
 
 log = logging.getLogger(__name__)
 XI_RUNNER_VERSION = 1
+
+
+def quote_rule(q) -> QuoteRule:
+    """The schema v2 quote rule from `evidence_quote:` in config/xi_experiments.yaml."""
+    return QuoteRule(q.min_token_share, q.max_chars, q.min_tokens, q.min_tokens_outside_name,
+                     frozenset(t for w in q.stopwords for t in quote_tokens(w)))
 
 
 class XiError(Exception):
@@ -186,7 +194,7 @@ def run_xi_arm(ctx: h.RunContext, cfg: XiConfig, arm: XiArm, prompts: h.Prompts,
 def _parse(arm: XiArm, cfg: XiConfig, entry: dict, plan: CallPlan, lecture_id: str, grid: dict) -> dict:
     if arm.schema_ == 2:
         q = cfg.evidence_quote
-        return parse_reply_v2(entry["content"], entry["error"], plan, lecture_id, grid, q.min_token_share, q.max_chars)
+        return parse_reply_v2(entry["content"], entry["error"], plan, lecture_id, grid, quote_rule(q))
     return parse_reply(entry["content"], entry["error"], plan, lecture_id, grid, drop_self=True)
 
 
@@ -200,8 +208,8 @@ def _add_xi_fields(run: dict, cfg: XiConfig, arm: XiArm, prompt_frozen: bool, ou
         "prompt_frozen": prompt_frozen,
         "validity_rule": "dangling and self-pointing relations dropped and counted (production rule, ADR-0055); "
                          "every other v1 rule is a window error with one retry",
-        "quote_rule": ({"normalisation_version": QUOTE_NORMALISATION_VERSION, "min_token_share": cfg.evidence_quote.min_token_share,
-                        "max_chars": cfg.evidence_quote.max_chars} if arm.schema_ == 2 else None),
+        "quote_rule": ({"normalisation_version": QUOTE_NORMALISATION_VERSION, **cfg.evidence_quote.model_dump()}
+                       if arm.schema_ == 2 else None),
         "gemini": ({k: getattr(cfg.gemini, k) for k in ("model", "thinking_level", "thinking_token_allowance")}
                    if arm.provider == "gemini" else None),
     }

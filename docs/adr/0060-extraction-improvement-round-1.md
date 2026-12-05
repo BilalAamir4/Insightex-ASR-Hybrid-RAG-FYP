@@ -98,10 +98,11 @@ In config: `adr_accepted`, `lenient_rule.approved` and `adoption.approved` are t
 - **The quote check (revised at acceptance; replaces the Session 1 substring rule)**, a reply-handling rule like the dangling-relation drop:
   - **Normalisation**, applied to the quote and to the window text: NFKC; case-fold; every punctuation character (Unicode P\*) becomes a space; whitespace runs collapse to one space, trimmed. **Tokens** are the space-separated pieces.
   - **Pass:** at least **80%** of the quote's tokens appear **in order** in the window's tokens: the longest common subsequence of the quote's tokens and the window's tokens is at least 0.8 × the number of quote tokens. A quote with no tokens fails. A raw quote longer than 300 characters fails (Gemini ignores `maxLength`).
+  - **Two more rules (Bilal, 2026-12-05, after the first rerun let name-only quotes through):** the quote has **at least 4 tokens**, and **at least 2 of its tokens (counted with repeats) are outside the concept's own label and aliases** (same normalisation), not counting the stopwords a, an, the, of, and, is. A quote must pass all three rules; every rule it fails is recorded (`too_short`, `name_only`, `below_share`).
   - **The 12-word limit is in the prompt**, not in the validator.
   - **Fail:** the concept is dropped and counted (`dropped_unquoted`, with the reason and the in-order share per concept in `run.json`; no quote text). Not a window error.
   - **Order per record:** evidence field present and a string (else a schema error, so the window gets the retry) → quote check → dangling relations (relations of dropped concepts end here) → self-relations → v1 validator on the projection. Each item is counted once, under the first rule.
-  - **What it cannot check:** that the phrase explains the concept rather than just naming it. With no minimum length, a phrase that is only the concept's name passes; the smoke rerun reports how often that happens.
+  - **What it cannot check:** that the phrase explains the concept. A phrase naming two concepts (e.g. "batch versus online learning") passes for each, because the other's name counts as outside its own (smoke rerun 2).
 
 ### 5. The dev set, and the departures from ADR-0048
 

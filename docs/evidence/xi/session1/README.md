@@ -65,3 +65,24 @@ Quote shares: all 8 quotes 1.00 (copied exactly). Session 1's rule dropped 4 of 
 - window 0: 6 concepts kept; quote lengths 4, 4, 1, 1, 1, 1 words. The two 4-word quotes are the same phrase (the lecture's title phrase naming both concepts); the four 1-word quotes are part of the concept's name. None shows an explanation: these are the passing mentions the guide excludes, and the revised rule cannot catch them (a name-only quote passes; ADR-0060 decision 4 "What it cannot check").
 - window 5: 2 concepts kept; quote lengths 18 and 12 words. The 18-word quote breaks the prompt's 12-word limit, which the validator does not enforce (by decision).
 - The 4 dangling relations in window 0 point at concepts the reply never listed (model output; not caused by the quote check).
+
+## v5 smoke rerun 2: plus minimum length and tokens outside the name (2026-12-05; v5 NOT frozen)
+
+Rules added (Bilal): at least 4 tokens; at least 2 tokens (with repeats) outside the concept's own label and aliases, ignoring a, an, the, of, and, is; 80% in-order kept; `QUOTE_NORMALISATION_VERSION` 3. Prompt v5 unchanged (`4e81e884…8bf4`), so all 5 replies came from the cache (5 of 5 hits): **the same model output as rerun 1, only the rule differs.** Summary `smoke/E2-v5.json` (rerun 1 kept as `smoke/E2-v5_rule2.json`). Raw: `<data>/eval_cache/xi/smoke/20261205T164427Z-E2-v5`.
+
+Synthetic 18, 20, 21: 3/3 valid, 0 concepts. Day 4 reserved 0, 5: 2/2 valid, 0 retries, 8 proposed, **4 dropped** (all window 0), 4 dangling relations dropped (window 0, as before).
+
+| Window | Concept | Quote tokens | Outside own name | Kept? | Rules failed |
+|---|---|---|---|---|---|
+| 0 | batch learning | 4 | 2 | kept | none |
+| 0 | online learning | 4 | 2 | kept | none |
+| 0 | supervised learning | 1 | 0 | dropped | too_short, name_only |
+| 0 | unsupervised learning | 1 | 0 | dropped | too_short, name_only |
+| 0 | semi-supervised learning | 2 | 0 | dropped | too_short, name_only |
+| 0 | reinforcement learning | 1 | 0 | dropped | too_short, name_only |
+| 5 | batch learning | 18 | 17 | kept | none |
+| 5 | incremental learning | 12 | 9 | kept | none |
+
+Not implemented, computed on the same replies for Bilal's decision: counting tokens outside **every** concept name and alias in the window record gives 1 for both window 0 title-phrase concepts (dropped) and 16 and 9 in window 5 (kept).
+
+**Prompt-example overlap:** prompt v5's (and v2's) Example 1 is an English gloss of Day 4 window 0, Example 2 of window 3, Example 3 of window 5 (the guide's reserved example windows). The smoke test on windows 0 and 5 is partly testing on the examples.
