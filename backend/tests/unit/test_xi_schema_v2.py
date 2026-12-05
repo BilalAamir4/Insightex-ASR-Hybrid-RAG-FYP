@@ -1,0 +1,78 @@
+"""Schema v2 draft (ADR-0060 E2): quote normalisation, the quote check, the v2 format, parsing and the v1 projection.
+Synthetic text only."""
+
+import json
+
+import pytest
+
+from insightex.extract.calls import CallPlan, WindowText
+from insightex.extract.extraction_schema import check_document
+from insightex.extract.prompts import extraction_format
+from insightex.extract.xi import schema_v2 as v2
+
+TEXT = "Gradient descent ek optimisation method hai, jo loss ko step by step kam karta hai. یہ ماڈل ‌سیکھتا ہے۔"
+GRID = {3: WindowText(3, 90.0, 120.0, TEXT)}
+
+
+def test_quote_normalise_rules():
+    assert v2.quote_normalise("  Loss,  ko-step!! ") == "loss ko step"
+    assert v2.quote_normalise("يك") == "یک"  # Arabic yeh/kaf folded to Urdu forms
+    assert v2.quote_normalise("ماڈل‌سیکھتا") == "ماڈلسیکھتا"  # ZWNJ (Cf) removed
+    assert v2.quote_normalise("بَ") == "ب"  # Arabic diacritic removed
+
+
+@pytest.mark.parametrize("quote,ok", [
+    ("gradient descent ek optimisation method", True),
+    ("Gradient  descent, ek optimisation METHOD!", True),
+    ("jo loss ko step by step kam karta", True),
+    ("gradient descent", False),  # fewer than 4 words: only names it
+    ("gradient descent is an optimisation method", False),  # not in the window
+    ("x" * 301, False),
+])
+def test_check_quote(quote, ok):
+    assert (v2.check_quote(quote, TEXT, 4, 300) is None) is ok
+
+
+def test_format_v2_is_v1_plus_evidence():
+    f1, f2 = extraction_format([3]), v2.extraction_format_v2([3], 300)
+    c2 = f2["properties"]["windows"]["items"]["properties"]["concepts"]["items"]
+    assert c2["required"] == ["label", "aliases", "evidence"] and c2["properties"]["evidence"]["maxLength"] == 300
+    del c2["properties"]["evidence"]
+    c2["required"] = ["label", "aliases"]
+    assert f2 == f1  # nothing else differs
+    assert "evidence" not in json.dumps(extraction_format([3]))  # v1 builder untouched
+
+
+def reply(concepts, relations=()):
+    return json.dumps({"windows": [{"window_index": 3, "concepts": concepts, "relations": list(relations),
+                                    "important": False, "cue": None, "is_recap": False}]})
+
+
+def test_unquoted_concept_dropped_and_its_relation_counted_once_as_dangling():
+    concepts = [{"label": "gradient descent", "aliases": [], "evidence": "Gradient descent ek optimisation method hai"},
+                {"label": "loss function", "aliases": ["loss"], "evidence": "loss is minimised by the model"}]
+    rel = [{"head": "loss function", "type": "part_of", "tail": "gradient descent"},
+           {"head": "gradient descent", "type": "part_of", "tail": "gradient descent"}]
+    out = v2.parse_reply_v2(reply(concepts, rel), None, CallPlan((3,), ()), "lec", GRID, 4, 300)[3]
+    assert out.valid and out.dropped_unquoted == 1 and out.dropped_relations == 1 and out.dropped_self_relations == 1
+    assert [c["label"] for c in out.record["concepts"]] == ["gradient descent"]
+    assert out.quote_failures == [{"label": "loss function", "reason": "quote not found in the window text"}]
+    doc = v2.to_v1_document({"schema_version": 2, "lecture_id": "lec", "producer": {"kind": "model", "name": "x"},
+                             "windows": [out.record]})
+    assert check_document(doc) == [] and "evidence" not in json.dumps(doc)
+
+
+def test_missing_evidence_is_a_window_error_for_the_retry():
+    out = v2.parse_reply_v2(reply([{"label": "gradient descent", "aliases": []}]), None, CallPlan((3,), ()), "lec",
+                            GRID, 4, 300)[3]
+    assert not out.valid and out.category == "schema_invalid" and "evidence" in out.errors[0]
+
+
+def test_schema_v2_json_is_v1_plus_evidence():
+    from pathlib import Path
+
+    import insightex.extract as pkg
+    base = Path(pkg.__file__).parent
+    s1 = json.loads((base / "extraction.schema.json").read_text())
+    s2 = json.loads((base / "xi" / "extraction_v2.schema.json").read_text())
+    assert "evidence" in json.dumps(s2) and "evidence" not in json.dumps(s1)

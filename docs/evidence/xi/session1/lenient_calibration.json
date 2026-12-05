@@ -1,0 +1,29 @@
+{
+ "what": "BGE-M3 cosine on gold-only name pairs (no model output); ADR-0060 decision 6",
+ "model": "BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181",
+ "text_version": 1,
+ "positive_pairs": 2,
+ "negative_pairs": 87,
+ "positive_quantiles": {
+  "0.0": 0.7824,
+  "0.1": 0.7824,
+  "0.25": 0.7824,
+  "0.5": 0.7824,
+  "0.75": 0.7824,
+  "1.0": 0.798
+ },
+ "negative_quantiles": {
+  "0.0": 0.3176,
+  "0.5": 0.4861,
+  "0.9": 0.7254,
+  "0.99": 0.8684,
+  "1.0": 0.9508
+ },
+ "proposed_threshold_rule": "the smallest 0.01 step above the highest different-concept cosine",
+ "proposed_threshold": 0.96,
+ "positives_at_or_above_proposed": 0,
+ "lexical_rule_L1": {
+  "positives_matched": 0,
+  "negatives_matched": 1
+ }
+}

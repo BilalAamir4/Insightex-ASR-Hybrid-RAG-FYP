@@ -1,0 +1,99 @@
+{
+ "at": "20261205T161825Z",
+ "arm": {
+  "name": "E1-gemini",
+  "experiment": "E1",
+  "provider": "gemini",
+  "model": "gemini-3.6-flash",
+  "prompt": "v2",
+  "schema": 1,
+  "context": "none",
+  "input": "original",
+  "batch_k": 1
+ },
+ "prompt_frozen": true,
+ "model_override": "gemini-3.6-flash",
+ "prompt_sha256": "c7e061fce838d935c7335b01746fbec8c708f2d1f3845720c8e5728ac7154648",
+ "parts": [
+  {
+   "lecture": "synthetic-adr0049",
+   "targets": [
+    18,
+    20,
+    21
+   ],
+   "model_digest": "gemini-api:gemini-3.6-flash",
+   "server_version": "gemini-api v1beta client 1",
+   "self_test": {
+    "skipped": "API arm: the Gemini API does not truncate prompts silently; the post-call check (prompt_eval_count + num_predict <= num_ctx) guards it"
+   },
+   "validity": {
+    "windows": 3,
+    "invalid_windows": 0,
+    "needed_retry_windows": 0,
+    "recovered_by_retry": 0,
+    "valid_empty_after_retry": 0,
+    "prompt_overflow_calls": 0,
+    "calls": 3,
+    "cache_hits": 0,
+    "dropped_dangling": 0,
+    "dropped_self": 0,
+    "dropped_unquoted": 0,
+    "tokens": {
+     "prompt": 5748,
+     "output": 140,
+     "thoughts": 0
+    },
+    "error_kinds": []
+   },
+   "max_prompt_eval_count": 1918,
+   "wall_s": 60.3,
+   "vram": {
+    "not_applicable": "API arm: no local GPU use"
+   },
+   "model_versions": [
+    "gemini-3.6-flash"
+   ]
+  },
+  {
+   "lecture": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+   "targets": [
+    0,
+    5
+   ],
+   "model_digest": "gemini-api:gemini-3.6-flash",
+   "server_version": "gemini-api v1beta client 1",
+   "self_test": {
+    "skipped": "API arm: the Gemini API does not truncate prompts silently; the post-call check (prompt_eval_count + num_predict <= num_ctx) guards it"
+   },
+   "validity": {
+    "windows": 2,
+    "invalid_windows": 0,
+    "needed_retry_windows": 0,
+    "recovered_by_retry": 0,
+    "valid_empty_after_retry": 0,
+    "prompt_overflow_calls": 0,
+    "calls": 2,
+    "cache_hits": 0,
+    "dropped_dangling": 0,
+    "dropped_self": 0,
+    "dropped_unquoted": 0,
+    "tokens": {
+     "prompt": 3774,
+     "output": 226,
+     "thoughts": 45
+    },
+    "error_kinds": []
+   },
+   "max_prompt_eval_count": 1891,
+   "wall_s": 27.5,
+   "vram": {
+    "not_applicable": "API arm: no local GPU use"
+   },
+   "model_versions": [
+    "gemini-3.6-flash"
+   ]
+  }
+ ],
+ "raw_evidence_dir": "/home/bilal_aamir/insightex-data/eval_cache/xi/smoke/20261205T161825Z-E1-gemini"
+}

@@ -1,0 +1,127 @@
+{
+ "at": "20261205T162219Z",
+ "arm": {
+  "name": "E2-v5",
+  "experiment": "E2",
+  "provider": "ollama",
+  "model": "gemma4:e4b",
+  "prompt": "v5",
+  "schema": 2,
+  "context": "none",
+  "input": "original",
+  "batch_k": 1
+ },
+ "prompt_frozen": false,
+ "model_override": null,
+ "prompt_sha256": "9ca1312e6ae49768c298955dbdbd38bf7110c2daab315fe5445ab36607ccc526",
+ "parts": [
+  {
+   "lecture": "synthetic-adr0049",
+   "targets": [
+    18,
+    20,
+    21
+   ],
+   "model_digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+   "server_version": "0.40.2",
+   "self_test": {
+    "refused": true,
+    "prompt_tokens": 2950
+   },
+   "validity": {
+    "windows": 3,
+    "invalid_windows": 0,
+    "needed_retry_windows": 0,
+    "recovered_by_retry": 0,
+    "valid_empty_after_retry": 0,
+    "prompt_overflow_calls": 0,
+    "calls": 3,
+    "cache_hits": 0,
+    "dropped_dangling": 0,
+    "dropped_self": 0,
+    "dropped_unquoted": 0,
+    "tokens": {
+     "prompt": 6702,
+     "output": 120,
+     "thoughts": 0
+    },
+    "error_kinds": []
+   },
+   "max_prompt_eval_count": 2236,
+   "wall_s": 51.7,
+   "vram": {
+    "baseline_mib": 2464,
+    "peak_mib": 7347,
+    "peak_above_baseline_mib": 4883,
+    "phases": {
+     "self_test": {
+      "peak_mib": 7190,
+      "peak_above_baseline_mib": 4726
+     },
+     "extraction": {
+      "peak_mib": 7347,
+      "peak_above_baseline_mib": 4883
+     }
+    },
+    "samples": 173,
+    "interval_s": 0.2,
+    "note": "nvidia-smi memory.used of the whole GPU (includes the Windows desktop)"
+   },
+   "model_versions": []
+  },
+  {
+   "lecture": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+   "targets": [
+    0,
+    5
+   ],
+   "model_digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+   "server_version": "0.40.2",
+   "self_test": {
+    "refused": true,
+    "prompt_tokens": 2950
+   },
+   "validity": {
+    "windows": 2,
+    "invalid_windows": 0,
+    "needed_retry_windows": 0,
+    "recovered_by_retry": 0,
+    "valid_empty_after_retry": 0,
+    "prompt_overflow_calls": 0,
+    "calls": 2,
+    "cache_hits": 0,
+    "dropped_dangling": 4,
+    "dropped_self": 0,
+    "dropped_unquoted": 4,
+    "tokens": {
+     "prompt": 4410,
+     "output": 467,
+     "thoughts": 0
+    },
+    "error_kinds": []
+   },
+   "max_prompt_eval_count": 2209,
+   "wall_s": 26.2,
+   "vram": {
+    "baseline_mib": 2568,
+    "peak_mib": 7333,
+    "peak_above_baseline_mib": 4765,
+    "phases": {
+     "self_test": {
+      "peak_mib": 7079,
+      "peak_above_baseline_mib": 4511
+     },
+     "extraction": {
+      "peak_mib": 7333,
+      "peak_above_baseline_mib": 4765
+     }
+    },
+    "samples": 81,
+    "interval_s": 0.2,
+    "note": "nvidia-smi memory.used of the whole GPU (includes the Windows desktop)"
+   },
+   "model_versions": []
+  }
+ ],
+ "raw_evidence_dir": "/home/bilal_aamir/insightex-data/eval_cache/xi/smoke/20261205T162219Z-E2-v5"
+}

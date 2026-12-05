@@ -1,0 +1,54 @@
+# Extraction-improvement experiments E1-E3 (ADR-0060, Proposed). Read by `python -m insightex.extract.xi`.
+# Kept out of config/default.yaml on purpose: this round must not change production code (core/config.py) or the
+# production `extract:` keys. Every value below is evaluation-only; production stays fully local (Gemma via Ollama).
+
+adr_accepted: false                 # true only after Bilal accepts ADR-0060; `run` refuses scored runs while false (smoke is allowed)
+
+gemini:                             # E1 diagnostic only; never production (ADR-0060 decision 2)
+  model: gemini-3.8-flash           # exact model code; newest stable Flash per ai.google.dev/gemini-api/docs/models, checked 2026-12-05
+  base_url: https://generativelanguage.googleapis.com/v1beta  # REST base; the key goes in the x-goog-api-key header, never in a URL
+  api_key_env: GEMINI_API_KEY       # environment variable holding the key; else read from the git-ignored repo-root .env
+  thinking_level: low               # lowest level gemini-3.8-flash accepts (thinking cannot be off; "minimal" is refused): the closest to think false
+  thinking_token_allowance: 4096    # tokens; added to num_predict for maxOutputTokens, so thinking cannot eat the visible-output cap
+  request_timeout_s: 120            # seconds per HTTP request
+  transport_retries: 5              # HTTP 429/500/502/503/504 or connection errors retried this many times (not a harness attempt)
+  backoff_initial_s: 2.0            # seconds; first wait before a transport retry, doubled each time
+  backoff_max_s: 60.0               # seconds; cap on one wait
+  min_interval_s: 1.0               # seconds; minimum gap between two requests (stays under free-tier per-minute limits)
+
+paths:
+  cache_dir: null                   # raw replies of every xi arm; null = <paths.data_dir>/eval_cache/xi. Never under /mnt/
+  usage_log: null                   # JSONL of every Gemini HTTP call (tokens, finish reason; no text, no key); null = <cache_dir>/gemini_usage.jsonl
+  evidence_dir: docs/evidence/xi    # run directories <evidence_dir>/<lecture_id>/<experiment>/<arm>/
+
+prompt_v5:                          # E2 draft prompt; NOT frozen. Session 2 pins its sha256 here before the scored run
+  file: config/prompts/xi_extraction_v5.txt
+  sha256: null                      # null = draft: `smoke` may use it, `run` refuses it
+
+evidence_quote:                     # E2 quote check (ADR-0060 decision 4); a schema v2 rule, applied after parsing
+  min_words: 4                      # words (whitespace-separated, after normalisation); shorter quotes cannot show an explanation
+  max_chars: 300                    # characters; longer quotes are a schema error (Gemini ignores maxLength, so it is checked here)
+
+lenient_rule:                       # secondary score only (ADR-0060 decision 6); PROPOSED, not approved: `score --lenient` refuses until approved
+  approved: false
+  method: lexical                   # lexical = L1 (proposed: plural, word order, articles, acronyms; no threshold) | cosine = L2 (BGE-M3; not recommended, see calibration)
+  model_repo: BAAI/bge-m3
+  model_revision: 5617a9f61b028005a4858fdac845db406aefb181  # the index stage's pinned snapshot
+  threshold: null                   # cosine (L2 only); fixed by Bilal from `tools/eval_extraction/xi_score.py calibrate` (gold-only pairs) before any run
+
+adoption:                           # ADR-0060 decision 7, PROPOSED defaults (Bilal approves; then fixed). Gemini (E1) is never adopted
+  approved: false
+  min_pooled_f1_gain: 0.03          # pooled string-rule concept F1 (108 windows), candidate minus the current config
+  max_lecture_f1_drop: 0.02         # no lecture's string-rule concept F1 may fall by more than this
+  max_pooled_recall_drop: null      # optional guard (proposed for discussion, off): pooled recall may not fall by more than this
+  require_all_valid: true           # 100% valid windows after one retry, on every lecture
+
+# Arms (ADR-0060 decision 1). One variable changes per experiment. Every arm: original-language input, one window per
+# call, the ADR-0049 call rules, and the production validity rule (dangling and self-relations dropped, ADR-0055).
+# prompt: v2 (frozen M7 prompt, extract.prompt_file) or v5 (prompt_v5 above); schema: 1 or 2 (v2 draft, E2).
+# null in E3 = "the adopted config from E2"; the arm refuses to run until set from E2's committed decision.
+arms:
+  - {name: A-baseline, experiment: A, provider: ollama, model: "gemma4:e4b", prompt: v2, schema: 1, context: none}
+  - {name: E1-gemini, experiment: E1, provider: gemini, model: null, prompt: v2, schema: 1, context: none}  # model: gemini.model
+  - {name: E2-v5, experiment: E2, provider: ollama, model: "gemma4:e4b", prompt: v5, schema: 2, context: none}
+  - {name: E3-context, experiment: E3, provider: ollama, model: "gemma4:e4b", prompt: null, schema: null, context: previous}

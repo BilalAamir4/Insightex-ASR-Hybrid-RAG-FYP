@@ -1,0 +1,51 @@
+# Extraction improvement, Session 1 (5 Dec 2026): plan, ADR-0060 draft, adapters, smoke tests
+
+Counts and validity only: no labels, no model output, no scores of any E arm. ADR: `docs/adr/0060-extraction-improvement-round-1.md` (Proposed). Branch `xi-s1-plan-adapters`, not merged.
+
+## Baseline recomputation (already-reported figures, no new model output)
+
+`tools/eval_extraction/xi_score.py score --name A-baseline` on the three committed baseline runs reproduces the M7 string-rule figures exactly: Day 4 8/25/25 (F1 0.320), held-out 11/103/34 (0.161), fresh 3/79/19 (0.061). **Pooled: 22/207/78, P 0.106, R 0.282, F1 0.154**; concepts per window 1.92 (model) vs 0.72 (gold).
+
+## Lenient rule calibration (gold only)
+
+`lenient_calibration.json` (`xi_score.py calibrate`; BGE-M3 `5617a9f6…`, CPU fp32). It reads gold labels only.
+- Same-concept pairs (gold label vs gold alias): 2, cosine 0.782 and 0.798.
+- Different-concept pairs (distinct gold labels within a lecture): 87, max 0.951, 99th percentile 0.868.
+- The 0.951 pair is one concept spelled two ways in the fresh gold, so it is not truly different. The next are pairs the guide keeps apart (0.868, 0.855).
+- **A cosine threshold cannot separate them, so L2 is not proposed.** The lexical rule L1 merges only that spelling pair, matches neither alias pair (synonyms), and needs no threshold.
+
+## Smoke tests (validity only)
+
+Inputs: the ADR-0049 synthetic windows 18, 20, 21 (`docs/evidence/m7/session3/keepalive/adr0049_case.json`, checked to share no text with Day 4) and Day 4 reserved windows 0 and 5 (not gold; the CLI refuses gold windows). One window per call. Raw run files stay outside the repo, under `<data_dir>/eval_cache/xi/smoke/`.
+
+| | E1 Gemini (prompt v2, schema 1) | E2 Gemma (draft prompt v5, schema 2) |
+|---|---|---|
+| Summary file | `smoke/E1-gemini_gemini-3.6-flash.json` | `smoke/E2-v5.json` |
+| Model | `gemini-3.6-flash` (`--model` override; see below), served version `gemini-3.6-flash` | `gemma4:e4b` `dc35e8d9…`, Ollama 0.40.2 (`check_ollama_frozen.py` OK) |
+| Windows valid | 5 of 5 | 5 of 5 |
+| Needed retry / recovered / empty after retry | 0 / 0 / 0 | 0 / 0 / 0 |
+| Prompt overflow / truncated | 0 / 0 | 0 / 0 |
+| Self-test | skipped (API; reason in run.json) | refused as designed (2,950 tokens at num_ctx 2048) |
+| Largest prompt | 1,918 tokens | 2,236 tokens |
+| Tokens (prompt / output / thought) | 9,522 / 366 / 45 | 11,112 / 587 / 0 |
+| Dropped: dangling / self / unquoted | 0 / 0 / n.a. | 4 / 0 / 4 |
+| VRAM above baseline | n.a. | 4,883 MiB (synthetic), 4,765 MiB (Day 4) |
+
+**E2 quote check on Day 4 windows 0 and 5:** 8 concepts proposed, 4 kept, 4 dropped, all as "quote not found". The 4 dropped concepts share one 23-word quote in window 0, 18 of whose words occur as one contiguous run in the window: a near copy, not a script change (the quote is mostly Latin, like the window). Window 0 is the guide's passing-mention example. No check setting was changed after this.
+
+**Request format confirmed on the live API:** `responseJsonSchema` with the harness `format`, `responseMimeType`, `thinkingConfig.thinkingLevel: low`, `seed`, `temperature`, `systemInstruction`, merged user parts. No HTTP 400.
+
+**`gemini-3.8-flash` was unavailable on 5 Dec 2026** (usage log): 8 calls, 2 HTTP 503 "This model is currently experiencing high demand" and 6 read timeouts at 120 s; a two-word probe also timed out at 60 s while `gemini-3.6-flash` answered in 1.9 s. The model list call (HTTP 200) confirmed the key and that `gemini-3.8-flash` exists. Two probe calls made by hand (the model list and one bare request per model) are not in the usage log.
+
+## Estimate for the full E1 run (108 gold windows, one call each)
+
+From the Gemma baseline runs (`python -m insightex.extract.xi estimate`: Day 4 and held-out 1,899 prompt and 78 output tokens per call; the fresh stage records no per-call counts) and the Gemini smoke (1,904 prompt, 73 output tokens per call):
+
+| | Per call | 108 calls |
+|---|---|---|
+| Prompt tokens | ~1,900 | **~206,000** |
+| Visible output tokens | ~75 | **~8,000** |
+| Thought tokens | 9 on `gemini-3.6-flash` at `low`; unknown on `gemini-3.8-flash` | ~1,000 on 3.6; at most 108 × 4,096 = 442,000 (the allowance) |
+| Calls | 1 (+ a retry for an invalid window; 0 in every baseline run) | **108**, up to ~119 at a 10% retry rate |
+
+Cost at the published `gemini-3.8-flash` paid price until 31 Dec 2026 ($0.75 input, $3.75 output incl. thinking, per 1M tokens): input ≈ $0.15, output ≈ $0.03 to $1.69 depending on thinking; **about $0.2 to $1.9** (double from 1 Jan 2027). Free tier: no charge, but the content may be used by Google (ADR-0060 decision 2). `gemini-3.6-flash` prices were not checked.

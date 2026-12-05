@@ -35,3 +35,8 @@ dist/
 /models/
 # M1 verification run output (copy a run you want to keep into docs/measurements/)
 tools/m1_verify/results/
+
+# Secrets: API keys live only in the environment or in a git-ignored .env (ADR-0060)
+.env
+*.env
+!env/insightex_env.sh
