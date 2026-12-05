@@ -28,31 +28,47 @@ def test_in_order_matches_is_the_longest_common_subsequence():
 RULE = v2.QuoteRule(0.8, 300, 4, 2, frozenset({"a", "an", "the", "of", "and", "is"}))
 
 
-@pytest.mark.parametrize("quote,label,aliases,reasons", [
-    ("gradient descent ek optimisation method", "gradient descent", [], []),        # exact; 3 outside the name
-    ("Gradient  descent, ek optimisation METHOD!", "gradient descent", [], []),     # case, punctuation, spacing
-    ("gradient descent ek naya optimisation method", "gradient descent", [], []),   # 5 of 6 in order = 83%
-    ("gradient descent ek bohat naya optimisation method", "x", [], ["below_share"]),  # 5 of 7 = 71%
-    ("method optimisation ek descent gradient", "x", [], ["below_share"]),          # wrong order
-    ("gradient descent", "gradient descent", [], ["too_short", "name_only"]),       # a bare name
-    ("descent", "gradient descent", [], ["too_short", "name_only"]),                # part of the name
-    ("gradient descent ek optimisation", "gradient descent", ["optimisation"], ["name_only"]),  # alias tokens count as name
-    ("loss ko step by", "loss", [], []),                                            # 3 outside: ko, step, by
-    ("x" * 301, "x", [], ["too_long"]),
-    ("...", "x", [], ["no_tokens"]),
+def names(*ns):
+    return v2.window_name_tokens([{"label": n, "aliases": []} for n in ns])
+
+
+@pytest.mark.parametrize("quote,ns,reasons", [
+    ("gradient descent ek optimisation method", ["gradient descent"], []),        # exact; 3 outside the names
+    ("Gradient  descent, ek optimisation METHOD!", ["gradient descent"], []),     # case, punctuation, spacing
+    ("gradient descent ek naya optimisation method", ["gradient descent"], []),   # 5 of 6 in order = 83%
+    ("gradient descent ek bohat naya optimisation method", ["x"], ["below_share"]),  # 5 of 7 = 71%
+    ("method optimisation ek descent gradient", ["x"], ["below_share"]),          # wrong order
+    ("gradient descent", ["gradient descent"], ["too_short", "name_only"]),       # a bare name
+    ("descent", ["gradient descent"], ["too_short", "name_only"]),                # part of the name
+    ("gradient descent ek optimisation", ["gradient descent", "optimisation"], ["name_only"]),  # another concept's name
+    ("loss ko step by", ["loss"], []),                                            # 3 outside: ko, step, by
+    ("x" * 301, ["x"], ["too_long"]),
+    ("...", ["x"], ["no_tokens"]),
 ])
-def test_check_quote(quote, label, aliases, reasons):
-    assert v2.check_quote(quote, label, aliases, TEXT, RULE)[0] == reasons
+def test_check_quote(quote, ns, reasons):
+    assert v2.check_quote(quote, names(*ns), TEXT, RULE)[0] == reasons
+
+
+def test_window_names_include_aliases_and_every_concept():
+    got = v2.window_name_tokens([{"label": "Batch learning", "aliases": ["offline learning"]},
+                                 {"label": "online learning", "aliases": []}, "junk"])
+    assert got == {"batch", "learning", "offline", "online"}
+
+
+def test_a_title_phrase_naming_two_concepts_is_evidence_for_neither():
+    window = "today batch versus online learning"
+    ns = names("batch learning", "online learning")
+    assert v2.check_quote("batch versus online learning", ns, window, RULE)[0] == ["name_only"]  # only "versus"
 
 
 def test_stopwords_do_not_count_outside_the_name():
     window = "batch learning is the old way of training"
-    assert v2.check_quote("batch learning is the", "batch learning", [], window, RULE)[0] == ["name_only"]
-    assert v2.check_quote("batch learning is the old way", "batch learning", [], window, RULE)[0] == []
+    assert v2.check_quote("batch learning is the", names("batch learning"), window, RULE)[0] == ["name_only"]
+    assert v2.check_quote("batch learning is the old way", names("batch learning"), window, RULE)[0] == []
 
 
 def test_share_exactly_80_percent_passes():
-    got, share = v2.check_quote("gradient descent ek optimisation zzz", "gd", [], TEXT, RULE)
+    got, share = v2.check_quote("gradient descent ek optimisation zzz", names("gd"), TEXT, RULE)
     assert got == [] and share == 0.8
 
 

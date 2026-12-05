@@ -41,7 +41,7 @@ from insightex.extract.prompts import extraction_format
 
 SCHEMA_V2_VERSION = 2
 EVIDENCE = "evidence"
-QUOTE_NORMALISATION_VERSION = 3  # 3: + min tokens, tokens outside the name; 2: in-order share; 1: substring
+QUOTE_NORMALISATION_VERSION = 4  # 4: outside every name in the window; 3: outside own name; 2: share; 1: substring
 
 
 def quote_tokens(text: str) -> list[str]:
@@ -67,22 +67,30 @@ class QuoteRule:
     min_token_share: float  # share of the quote's tokens that must appear in order in the window
     max_chars: int  # a longer raw quote fails
     min_tokens: int  # the quote's token count must be at least this
-    min_tokens_outside_name: int  # quote tokens that are not name/alias tokens and not stopwords
+    min_tokens_outside_name: int  # quote tokens outside every concept name/alias in the window, not stopwords
     stopwords: frozenset[str]  # normalised tokens ignored when counting tokens outside the name
 
 
-def outside_name_tokens(quote: list[str], label: str, aliases: list[str], stopwords: frozenset[str]) -> int:
-    """Quote tokens (counted with repeats) that are not tokens of the label or any alias and not stopwords."""
-    name = set(quote_tokens(label))
-    for a in aliases:
-        name.update(quote_tokens(a))
-    return sum(1 for t in quote if t not in name and t not in stopwords)
+def window_name_tokens(concepts: list[Any]) -> frozenset[str]:
+    """Tokens of every label and alias of every concept the reply lists for the window (before any drop)."""
+    names: set[str] = set()
+    for c in concepts:
+        if isinstance(c, dict):
+            for n in [c.get("label"), *(c.get("aliases") or [])]:
+                if isinstance(n, str):
+                    names.update(quote_tokens(n))
+    return frozenset(names)
 
 
-def check_quote(quote: str, label: str, aliases: list[str], window_text: str,
-                rule: QuoteRule) -> tuple[list[str], float]:
+def outside_name_tokens(quote: list[str], names: frozenset[str], stopwords: frozenset[str]) -> int:
+    """Quote tokens (counted with repeats) that are not name tokens and not stopwords."""
+    return sum(1 for t in quote if t not in names and t not in stopwords)
+
+
+def check_quote(quote: str, names: frozenset[str], window_text: str, rule: QuoteRule) -> tuple[list[str], float]:
     """(every rule the quote fails, in order too_long, no_tokens, too_short, name_only, below_share, empty when it
-    passes; the in-order share of its tokens in the window)."""
+    passes; the in-order share of its tokens in the window). `names` = `window_name_tokens` of the window's concepts
+    (Bilal 2026-12-05: a phrase naming two concepts of the window is evidence for neither)."""
     if len(quote) > rule.max_chars:
         return ["too_long"], 0.0
     q = quote_tokens(quote)
@@ -91,7 +99,7 @@ def check_quote(quote: str, label: str, aliases: list[str], window_text: str,
     reasons = []
     if len(q) < rule.min_tokens:
         reasons.append("too_short")
-    if outside_name_tokens(q, label, aliases, rule.stopwords) < rule.min_tokens_outside_name:
+    if outside_name_tokens(q, names, rule.stopwords) < rule.min_tokens_outside_name:
         reasons.append("name_only")
     share = in_order_matches(q, quote_tokens(window_text)) / len(q)
     if share + 1e-12 < rule.min_token_share:
@@ -163,12 +171,12 @@ def parse_reply_v2(content: str | None, error: str | None, plan: CallPlan, lectu
         unquoted, failures, shares = 0, [], []
         if not structural and isinstance(item.get("concepts"), list):
             kept = []
+            names = window_name_tokens(item["concepts"])
             for c in item["concepts"]:
                 if not isinstance(c, dict):
                     kept.append(c)
                     continue
-                aliases = [a for a in c.get("aliases") or [] if isinstance(a, str)]
-                reasons, share = check_quote(c[EVIDENCE], str(c.get("label", "")), aliases, w.text, rule)
+                reasons, share = check_quote(c[EVIDENCE], names, w.text, rule)
                 shares.append(round(share, 4))
                 if not reasons:
                     kept.append(c)

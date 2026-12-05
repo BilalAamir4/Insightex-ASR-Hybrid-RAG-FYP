@@ -86,3 +86,40 @@ Synthetic 18, 20, 21: 3/3 valid, 0 concepts. Day 4 reserved 0, 5: 2/2 valid, 0 r
 Not implemented, computed on the same replies for Bilal's decision: counting tokens outside **every** concept name and alias in the window record gives 1 for both window 0 title-phrase concepts (dropped) and 16 and 9 in window 5 (kept).
 
 **Prompt-example overlap:** prompt v5's (and v2's) Example 1 is an English gloss of Day 4 window 0, Example 2 of window 3, Example 3 of window 5 (the guide's reserved example windows). The smoke test on windows 0 and 5 is partly testing on the examples.
+
+## v5 smoke rerun 3: names counted over the whole window; new smoke windows (2026-12-05; v5 NOT frozen, stopped)
+
+Rule (Bilal): a quote needs at least 4 tokens, at least 2 tokens outside **every** label and alias the reply lists for the window (stopwords a, an, the, of, and, is ignored), and at least 80% of its tokens in order in the window; `QUOTE_NORMALISATION_VERSION` 4. Prompt v5 draft unchanged (`4e81e884…8bf4`). Frozen check OK (Ollama 0.40.2, `gemma4:e4b` `dc35e8d9…`).
+
+**Smoke windows (Bilal's choice):**
+- held-out `yt-5vqk6HnITko` windows 4, 11, 16, 22, 28, 34, 41, 46: the 8 of 48 not in its 40-window gold sample; in no label file (sample, bilal, fatima, bilal_pre_review, gold); longest word run shared with prompt v5: 1–2 words; no example concept named. New model calls (0 of 8 from the cache). Summary `smoke/E2-v5_heldout_nongold.json`, raw `<data>/eval_cache/xi/smoke/20261205T164705Z-E2-v5`.
+- **prompt-example windows** Day 4 0 and 5 (prompt Examples 1 and 3 are glosses of them; shared runs of 5 words): cached replies, the same model output as reruns 1 and 2. Summary `smoke/E2-v5_prompt_example_windows.json`, raw `…/20261205T164830Z-E2-v5`. Rerun 2's summary is kept as `smoke/E2-v5_rule3.json`.
+- synthetic ADR-0049 18, 20, 21 (both runs): valid, 0 concepts.
+
+Validity: every window valid, 0 retries, 0 overflow. Dangling relations dropped: held-out 2, Day 4 4 (window 0).
+
+**Held-out non-gold windows: concepts per window before → after the filter:** 4: 1 → 1; 11: 5 → 4; 16: 2 → 2; 22: 4 → 1; 28: 1 → 1; 34: 5 → 1; 41: 1 → 1; 46: 1 → 1. Total 20 → 12 (8 dropped), 2.50 → 1.50 per window.
+
+| Window | Concept | Quote tokens | Result | Rules failed |
+|---|---|---|---|---|
+| 4 | confusion matrix | 6 | kept | |
+| 11 | true positive | 9 | kept | |
+| 11 | true negative | 8 | kept | |
+| 11 | false negative | 4 | kept | |
+| 11 | false positive | 3 | dropped | too_short, name_only |
+| 11 | accuracy | 11 | kept | |
+| 16 | accuracy | 14 | kept | |
+| 16 | imbalance data set | 8 | kept | |
+| 22 | false positive | 2 | dropped | too_short, name_only |
+| 22 | recall | 6 | dropped | below_share (romanised copy of an Urdu-script phrase) |
+| 22 | true positive | 9 | kept | |
+| 22 | false negative | 5 | dropped | name_only (a formula of concept names) |
+| 28 | confusion matrix | 5 | kept | |
+| 34 | confusion matrix | 6 | kept | |
+| 34 | true positive / true negative / false positive / false negative | 2 each | dropped (4) | too_short, name_only |
+| 41 | beta | 8 | kept | |
+| 46 | performance matrix | 5 | kept | |
+
+**Prompt-example windows: before → after:** window 0: 6 → 0 (batch learning and online learning: name_only, the shared title phrase; supervised, unsupervised, semi-supervised, reinforcement learning: too_short, name_only); window 5: 2 → 2 (batch learning 18 tokens, incremental learning 12 tokens, kept). Gemma proposed these 6 window 0 concepts although prompt Example 1, a gloss of window 0, has none.
+
+**Stop-rule reading (Bilal's rule 4):** stopped, not frozen. Window 22 explains recall (its formula and "out of all the actual results how many of them are correctly predicted"), but the model's quote was a romanised copy, so the concept was dropped: a real explanation dropped. Also seen: window 11's false negative / false positive got the same treatment in the window but different quote lengths (kept / dropped); name-plus-Urdu-function-word quotes pass (windows 28, 46).
