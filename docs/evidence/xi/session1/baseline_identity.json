@@ -1,0 +1,37 @@
+{
+ "what": "ADR-0060 decision 6 baseline identity check",
+ "prompt_sha256": "c7e061fce838d935c7335b01746fbec8c708f2d1f3845720c8e5728ac7154648",
+ "lectures": {
+  "sha256-de27cb67c2acbedebd0c2c7416932b8a": {
+   "run": "docs/evidence/m7/sha256-de27cb67c2acbedebd0c2c7416932b8a/C1/C1-gemma4-e4b",
+   "harness_version": 7,
+   "targets": 20,
+   "first_attempt_calls": 20,
+   "keys_equal": 20,
+   "keys_differ": [],
+   "passed": true
+  },
+  "yt-5vqk6HnITko": {
+   "run": "docs/evidence/m7/yt-5vqk6HnITko/heldout/final",
+   "harness_version": 8,
+   "targets": 40,
+   "first_attempt_calls": 40,
+   "keys_equal": 40,
+   "keys_differ": [],
+   "passed": true
+  },
+  "yt-YyXP7yCfOIU": {
+   "run": "docs/evidence/m7/fresh_lecture/baseline/armA (production stage v2)",
+   "recorded_key": "1087b3195fc94410",
+   "today_key": "1087b3195fc94410",
+   "key_equal": true,
+   "windows": 48,
+   "stage_request_equals_xi_request": 48,
+   "stage_keep_alive": 0,
+   "harness_keep_alive": 0,
+   "request_files_changed_since_run_commit": [],
+   "passed": true
+  }
+ },
+ "passed": true
+}
