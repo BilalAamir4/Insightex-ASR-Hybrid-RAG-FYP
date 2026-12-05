@@ -48,20 +48,19 @@ def test_lenient_extra_only_on_string_rule_leftovers_and_one_to_one():
 
 
 def test_adoption_rule():
-    def score(name, f1s, recall=0.3, valid=True, pooled=None):
-        return {"name": name, "valid": valid, "pooled": {"f1": pooled if pooled is not None else sum(f1s) / 3,
-                                                         "recall": recall},
-                "lectures": {k: {"string_rule": {"f1": v}} for k, v in zip(("day4", "heldout", "fresh"), f1s)}}
-    rule = {"approved": False, "min_pooled_f1_gain": 0.03, "max_lecture_f1_drop": 0.02, "max_pooled_recall_drop": None,
-            "require_all_valid": True}
-    cur = score("A", [0.32, 0.16, 0.06], pooled=0.154)
-    d = x.adoption_decision(cur, score("E2-v5", [0.31, 0.25, 0.12], pooled=0.20), rule)
-    assert d["decision"] == "adopt" and d["rule_status"] == "PROPOSED, not approved"
-    assert x.adoption_decision(cur, score("E2-v5", [0.28, 0.25, 0.12], pooled=0.20), rule)["decision"] == "keep_current"
-    assert x.adoption_decision(cur, score("E2-v5", [0.32, 0.17, 0.07], pooled=0.17), rule)["decision"] == "keep_current"
-    assert x.adoption_decision(cur, score("E2-v5", [0.4, 0.3, 0.2], valid=False, pooled=0.3), rule)["decision"] \
-        == "keep_current"
-    assert x.adoption_decision(cur, score("E1-gemini", [0.5, 0.5, 0.5], pooled=0.5), rule)["decision"] == "keep_current"
+    def score(name, tps, pooled, recall=0.3, valid=True):
+        return {"name": name, "valid": valid, "pooled": {"f1": pooled, "recall": recall},
+                "lectures": {k: {"string_rule": {"tp": t, "f1": 0.0}} for k, t in zip(("day4", "heldout", "fresh"), tps)}}
+    rule = x.load_config()["adoption"]
+    assert rule["approved"] is True and rule["max_lecture_tp_loss"] == 1 and rule["min_pooled_f1_gain"] == 0.03
+    cur = score("A", [8, 11, 3], 0.154)
+    d = x.adoption_decision(cur, score("E2-v5", [7, 13, 6], 0.20), rule)  # Day 4 loses one match: allowed
+    assert d["decision"] == "adopt" and d["rule_status"] == "approved" and d["lecture_tp_loss"]["day4"] == 1
+    assert x.adoption_decision(cur, score("E2-v5", [6, 14, 6], 0.20), rule)["decision"] == "keep_current"  # loses 2
+    assert x.adoption_decision(cur, score("E2-v5", [8, 11, 3], 0.18), rule)["decision"] == "keep_current"  # +0.026
+    assert x.adoption_decision(cur, score("E2-v5", [8, 11, 3], 0.184), rule)["decision"] == "adopt"  # +0.030
+    assert x.adoption_decision(cur, score("E2-v5", [9, 12, 4], 0.3, valid=False), rule)["decision"] == "keep_current"
+    assert x.adoption_decision(cur, score("E1-gemini", [20, 20, 10], 0.5), rule)["decision"] == "keep_current"
 
 
 def test_score_lecture_on_a_synthetic_run(tmp_path, monkeypatch):
@@ -83,7 +82,9 @@ def test_score_lecture_on_a_synthetic_run(tmp_path, monkeypatch):
 
 
 def test_lenient_refused_until_approved(monkeypatch):
-    assert x.load_config()["lenient_rule"]["approved"] is False
+    cfg = x.load_config()
+    assert cfg["lenient_rule"]["approved"] is True and cfg["lenient_rule"]["method"] == "lexical"
+    monkeypatch.setattr(x, "load_config", lambda: {**cfg, "lenient_rule": {**cfg["lenient_rule"], "approved": False}})
     with pytest.raises(SystemExit, match="not approved"):
         x.main(["score", "--name", "A", "--lenient", "--run", "day4=a", "--run", "heldout=b", "--run", "fresh=c"])
 

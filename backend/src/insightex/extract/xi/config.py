@@ -61,7 +61,7 @@ class LenientCfg(_S):
 class AdoptionCfg(_S):
     approved: bool
     min_pooled_f1_gain: float
-    max_lecture_f1_drop: float
+    max_lecture_tp_loss: int
     max_pooled_recall_drop: float | None
     require_all_valid: bool
 

@@ -114,8 +114,11 @@ def test_api_arm_never_fresh_and_unset_arm_refused():
         xr.load_arm_prompts(s, cfg, cfg.arm("E3-context"), allow_draft=True)
 
 
-def test_scored_run_refused_until_adr_accepted(capsys):
-    assert load_xi_config().adr_accepted is False
+def test_scored_run_refused_until_adr_accepted(capsys, monkeypatch):
+    import insightex.extract.xi.__main__ as cli
+    cfg = load_xi_config()
+    assert cfg.adr_accepted is True and cfg.gemini.model == "gemini-3.6-flash"
+    monkeypatch.setattr(cli, "load_xi_config", lambda: cfg.model_copy(update={"adr_accepted": False}))
     assert xi_main(["run", "--arm", "E1-gemini", "--lecture", "yt-YyXP7yCfOIU"]) == 2
     assert "not accepted" in capsys.readouterr().err
 

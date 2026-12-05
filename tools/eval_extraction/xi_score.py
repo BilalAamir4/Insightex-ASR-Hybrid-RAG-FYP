@@ -264,20 +264,23 @@ def adoption_decision(current: dict[str, Any], candidate: dict[str, Any], rule: 
     gain = candidate["pooled"]["f1"] - current["pooled"]["f1"]
     drops = {k: current["lectures"][k]["string_rule"]["f1"] - candidate["lectures"][k]["string_rule"]["f1"]
              for k in current["lectures"]}
+    tp_loss = {k: current["lectures"][k]["string_rule"]["tp"] - candidate["lectures"][k]["string_rule"]["tp"]
+               for k in current["lectures"]}
     recall_drop = current["pooled"]["recall"] - candidate["pooled"]["recall"]
     checks = {
         "all_valid": (not rule["require_all_valid"]) or candidate["valid"],
         "pooled_f1_gain": gain >= rule["min_pooled_f1_gain"] - 1e-12,
-        "no_lecture_drop": all(d <= rule["max_lecture_f1_drop"] + 1e-12 for d in drops.values()),
+        "no_lecture_loses_matches": all(n <= rule["max_lecture_tp_loss"] for n in tp_loss.values()),
         "pooled_recall": rule["max_pooled_recall_drop"] is None or recall_drop <= rule["max_pooled_recall_drop"] + 1e-12,
     }
     gemini = "gemini" in candidate["name"].lower() or candidate["name"].startswith("E1")
     adopt = all(checks.values()) and not gemini
-    return {"rule": {k: rule[k] for k in ("min_pooled_f1_gain", "max_lecture_f1_drop", "max_pooled_recall_drop",
+    return {"rule": {k: rule[k] for k in ("min_pooled_f1_gain", "max_lecture_tp_loss", "max_pooled_recall_drop",
                                           "require_all_valid")},
             "rule_status": "approved" if rule["approved"] else "PROPOSED, not approved",
             "current": current["name"], "candidate": candidate["name"],
-            "pooled_f1_gain": gain, "lecture_f1_drop": drops, "pooled_recall_drop": recall_drop, "checks": checks,
+            "pooled_f1_gain": gain, "lecture_f1_drop": drops, "lecture_tp_loss": tp_loss,
+            "pooled_recall_drop": recall_drop, "checks": checks,
             "decision": "adopt" if adopt else "keep_current",
             "reason": ("E1 (Gemini) is a diagnostic and is never adopted" if gemini else
                        "all checks pass" if adopt else

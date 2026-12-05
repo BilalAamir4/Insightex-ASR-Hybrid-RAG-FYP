@@ -1,11 +1,24 @@
 # ADR-0060: Extraction improvement, round 1: experiments E1-E3 on a pooled 108-window dev set
 
-Status: Proposed
-Date decided: not yet (drafted 2026-12-05, Session 1, for Bilal's review). **No scored run may happen before acceptance**: `config/xi_experiments.yaml` has `adr_accepted: false`, and `python -m insightex.extract.xi run` refuses until it is true.
+Status: Accepted
+Date decided: 2026-12-05 (accepted by Bilal after review of the Session 1 draft, with the changes listed in "Acceptance" below; drafted 2026-12-05)
 Date recorded: 2026-12-05
 Module: M7 (extraction), done before M8 resumes (M8 on hold since 2026-12-03, ADR-0059)
 
 Related: ADR-0048 (schema v1, gold, gate rules; this ADR departs from sections 2, 6 and 7 for this round, see decision 5), ADR-0049 (harness call rules), ADR-0050 to ADR-0053 (the M7 final configuration), ADR-0054 and ADR-0055 (production stage, self-relations dropped), ADR-0057, ADR-0058, ADR-0059 (Proposed, on hold).
+
+## Acceptance (2026-12-05)
+
+Bilal accepted this ADR with these changes, which the text below already includes:
+1. **Lenient rule:** L1 (lexical) approved; the cosine rule L2 is dropped (decision 7).
+2. **Adoption rule:** 100% valid windows and a pooled string-rule F1 gain of at least 0.03 approved; the per-lecture guard "no lecture's F1 drops by more than 0.02" is replaced by **"no lecture loses more than one matched concept"** (decision 8).
+3. **Quote check revised before the v5 freeze** (decision 4): a short exact phrase of at most 12 words, and an in-order token rule (at least 80% of the quote's tokens). The v5 smoke test is re-run with it and shown to Bilal before v5 is frozen.
+4. **E1 model:** `gemini-3.6-flash`; E1 runs before 2026-12-31 (decision 2).
+5. **Free-tier key** and the data sent to Google (decision 2); the fresh lecture stays in the dev set, with an M8 open item (decision 5); string-rule figures are compared only with string-rule figures (Context).
+6. **Fresh baseline:** identity check only; it is re-run through the xi runner only if the check fails (decision 6).
+7. Conflicts 1, 3, 4, 5, 6 and 9 of the Session 1 report are accepted as recorded here.
+
+In config: `adr_accepted`, `lenient_rule.approved` and `adoption.approved` are true; `gemini.model` is `gemini-3.6-flash`; `adoption.max_lecture_tp_loss` is 1.
 
 ## Context
 
@@ -18,7 +31,8 @@ Related: ADR-0048 (schema v1, gold, gate rules; this ADR departs from sections 2
   | Fresh `yt-YyXP7yCfOIU` | 48 | 3 / 79 / 19 | 0.038 | 0.158 | **0.061** | none |
   | **Pooled** | **108** | **22 / 207 / 78** | **0.106** | **0.282** | **0.154** | n/a |
 
-  Recomputed on 2026-12-05 with `tools/eval_extraction/xi_score.py score` from the committed runs; equal to the M7 report, handoff 7 and ADR-0057. **0.204 is the held-out adjudicated figure; its string-rule figure is 0.161.**
+  Recomputed on 2026-12-05 with `tools/eval_extraction/xi_score.py score` from the committed runs; equal to the M7 report, handoff 7 and ADR-0057.
+- **String rule is compared only with string rule.** This round reports string-rule figures (decision 7), so the untuned figures they sit next to are the string-rule column: Day 4 0.320, **held-out 0.161**, fresh 0.061, pooled 0.154. The held-out adjudicated 0.204 is shown for the record and is never compared with a string-rule figure.
 - **The main failure is over-labelling:** 1.92 model concepts per window against 0.72 in gold (pooled). The read-throughs (M7 report limitation 20) add naming and granularity mismatches (confusion-matrix cells, descriptive gold labels).
 - **Bilal decided on 2026-12-03 to 2026-12-05,** before this ADR:
   - the dev set is all three gold lectures pooled (108 windows), which overrides the M7 rule that the held-out lecture is used up;
@@ -43,14 +57,15 @@ Related: ADR-0048 (schema v1, gold, gate rules; this ADR departs from sections 2
 
 ### 2. E1: the Gemini diagnostic
 
-- **Model.** Proposed `gemini-3.8-flash`, the newest stable Flash listed in the Gemini API docs (checked 2026-12-05). The exact model code and the date are recorded in `run.json` (`arm.model`, per call `metrics.model_version`).
-  - **Open point for Bilal:** on 2026-12-05 `gemini-3.8-flash` did not answer at all (HTTP 503 "high demand" and 60–120 s read timeouts, about 10 minutes, even for a two-word prompt). `gemini-3.6-flash` answered in about 2 s. The smoke test therefore ran on `gemini-3.6-flash` (`--model`, recorded). Choose one: run E1 on `gemini-3.8-flash` when it answers, or fix `gemini-3.6-flash` now. Once E1 has run, the model stays fixed.
+- **Model: `gemini-3.6-flash`** (Bilal, 2026-12-05). E1 runs before 2026-12-31. The exact model code and the run date are recorded in `run.json` (`arm.model`, `created_at`, per call `metrics.model_version`).
+  - Why not `gemini-3.8-flash`, the newest stable Flash in the docs: on 2026-12-05 it did not answer (HTTP 503 "high demand" and 60–120 s read timeouts for about 10 minutes, even for a two-word prompt), while `gemini-3.6-flash` answered in about 2 s and passed the smoke test.
+  - The model stays fixed once E1 has run.
 - **Same request as Gemma.** The harness builds the request with the frozen prompt v2, schema v1 `format`, the original transcript, one window, no context, temperature 0 and seed 42. `GeminiModelClient` (`backend/src/insightex/extract/xi/gemini.py`) maps it to REST `generateContent`:
   - `system` → `systemInstruction`; consecutive `user` messages (first attempt + retry template) → one `user` content with one part each;
   - `format` → `generationConfig.responseJsonSchema` unchanged, `responseMimeType: application/json`. Gemini ignores keywords it does not support (for example `minLength`/`maxLength`); every reply is validated locally by the same v1 validator, so the rule is the same;
   - the same one retry in the same unit with the frozen retry template and the errors (the harness's `retry_messages`).
 - **Recorded departures from ADR-0049 (cannot be avoided on an API):**
-  1. **Thinking cannot be off** on gemini-3.8-flash (the docs: `minimal` is refused). `thinkingLevel` is the lowest accepted, `low`. Thought tokens are logged per call.
+  1. **Thinking is not off.** On gemini-3.8-flash it cannot be (the docs: `minimal` is refused); for `gemini-3.6-flash` the same setting is used: `thinkingLevel` `low`, accepted by the API in the smoke test (45 thought tokens over 5 calls). Thought tokens are logged per call.
   2. **Output cap:** `maxOutputTokens` = 1024 + `thinking_token_allowance` (4096), so thinking cannot use up the visible allowance; a reply whose visible output exceeds 1024 tokens, or that stops at MAX_TOKENS, is a truncated attempt, as for Gemma.
   3. **No truncation self-test, no `truncate`, no `keep_alive`, no reload, no VRAM.** The API does not cut prompts silently; the post-call check (`promptTokenCount` + 1024 ≤ `num_ctx` 8192) still applies. `run.json` records the self-test as skipped with this reason.
   4. **Not reproducible.** API models change under the same name, and temperature 0 with a seed is not a determinism guarantee there. Recorded as a limitation; mitigated by decision 2's run-once rule.
@@ -58,7 +73,10 @@ Related: ADR-0048 (schema v1, gold, gate rules; this ADR departs from sections 2
 - **Run once, cached.** Every reply is stored in the reply cache (`<data_dir>/eval_cache/xi`) under the harness's own key (full request + `gemini-api:<model>` + harness version 8 + attempt). A Gemini arm never runs `--fresh`, so a rerun reads the cache and makes no call.
 - **Usage log.** Every HTTP call (including transport retries) appends one line to `<cache_dir>/gemini_usage.jsonl`: time, model, served model version, HTTP status, finish reason, prompt/output/thought tokens. No text, no key.
 - **E1 is never adopted** and never becomes production (decision 8). Production stays fully local (Gemma via Ollama).
-- **Data sent to Google.** Only window transcripts and the frozen prompt; no names, no user data (ADR-0034 privacy rule). The held-out and fresh lectures are public YouTube lectures (links in their workspaces). **Day 4 was ingested as an upload** (`source.json`: kind upload, title "lecture_test"); that it is the public CampusX YouTube lecture rests on the M7 report's description, not on the workspace. **Free tier:** the model page says free-tier content is used to improve Google's products (paid content is not). The smoke response reported `serviceTier: standard`; which billing tier the key is on is not verified. Bilal confirms this is acceptable before E1.
+- **Data sent to Google** (confirmed by Bilal, 2026-12-05):
+  - Only window transcripts and the frozen prompt are sent; no names and no user data (ADR-0034 privacy rule).
+  - **The key is a free-tier key.** Google may use free-tier content to improve its products (Gemini model page). Bilal accepts this.
+  - **The lectures are public teaching videos.** The held-out and fresh lectures are public YouTube lectures (their workspaces hold the links). **Day 4's public origin rests on the M7 report** (CampusX, "Day 4, batch vs online learning"): its workspace records an upload (`source.json`: kind upload, title "lecture_test"), not a link.
 
 ### 3. Common run rules (A, E2, E3; E1 where applicable)
 
@@ -72,23 +90,25 @@ Related: ADR-0048 (schema v1, gold, gate rules; this ADR departs from sections 2
 
 ### 4. E2: prompt v5 and schema v2 (precision)
 
-- **Prompt v5** (`config/prompts/xi_extraction_v5.txt`, draft, not frozen) = prompt v2 with one added EVIDENCE section and an `evidence` field in the worked examples' outputs. Everything else is word for word v2 (diff in Session 1 evidence).
-  - **The freeze:** v5 is frozen (its sha256 pinned in `prompt_v5.sha256`) after a validity check on non-gold input only (the ADR-0049 synthetic windows and Day 4 reserved windows 0, 3 and 5), **before** any run on a gold window. No iteration on gold windows. A change after the freeze is a new version and E2 is re-run.
+- **Prompt v5** (`config/prompts/xi_extraction_v5.txt`, draft until frozen) = prompt v2 with one added EVIDENCE section and an `evidence` field in the worked examples' outputs. Everything else is word for word v2.
+  - **Evidence wording (revised at acceptance):** one short exact phrase copied from the window, **at most 12 words, not a full sentence**, showing the window explaining or substantively using the concept.
+  - **The freeze:** v5 is frozen (its sha256 pinned in `prompt_v5.sha256`) only after Bilal has seen the smoke rerun under the revised rule (non-gold input only: the ADR-0049 synthetic windows and Day 4 reserved windows 0 and 5), **before** any run on a gold window. No iteration on gold windows. A change after the freeze is a new version and E2 is re-run.
 - **Schema v2 draft** (`backend/src/insightex/extract/xi/extraction_v2.schema.json`, `schema_v2.py`): v1 plus a required concept field `evidence` (string, at most 300 characters). Schema v1 and its validator are unchanged.
   - **v1 stays readable:** each E2 run writes `extraction.json` as a v1 document (evidence removed), which the M7 scorer and `xi_score` read like any run, and `extraction_v2.json` (schema_version 2) with the quotes.
-- **The quote check** (a reply-handling rule, like the dangling-relation drop):
-  - **Normalisation** `quote_normalise`, applied to the quote and to the window text: (1) NFKC, then case-fold; (2) Arabic-script variants folded to the Urdu forms Whisper writes: U+064A and U+0649 → U+06CC, U+0643 → U+06A9; (3) Arabic diacritics (U+0610–U+061A, U+064B–U+065F, U+0670, U+06D6–U+06ED) and format characters (Cf, e.g. ZWNJ) removed; (4) every punctuation (P\*) and symbol (S\*) character becomes a space; (5) whitespace runs collapse to one space, trimmed.
-  - **Pass:** the normalised quote is a substring of the normalised window text **and** has at least 4 words (space-separated tokens), and the raw quote is at most 300 characters.
-  - **Fail:** the concept is dropped and counted (`dropped_unquoted`, with the reason per concept in `run.json`; no quote text). Not a window error.
+- **The quote check (revised at acceptance; replaces the Session 1 substring rule)**, a reply-handling rule like the dangling-relation drop:
+  - **Normalisation**, applied to the quote and to the window text: NFKC; case-fold; every punctuation character (Unicode P\*) becomes a space; whitespace runs collapse to one space, trimmed. **Tokens** are the space-separated pieces.
+  - **Pass:** at least **80%** of the quote's tokens appear **in order** in the window's tokens: the longest common subsequence of the quote's tokens and the window's tokens is at least 0.8 × the number of quote tokens. A quote with no tokens fails. A raw quote longer than 300 characters fails (Gemini ignores `maxLength`).
+  - **The 12-word limit is in the prompt**, not in the validator.
+  - **Fail:** the concept is dropped and counted (`dropped_unquoted`, with the reason and the in-order share per concept in `run.json`; no quote text). Not a window error.
   - **Order per record:** evidence field present and a string (else a schema error, so the window gets the retry) → quote check → dangling relations (relations of dropped concepts end here) → self-relations → v1 validator on the projection. Each item is counted once, under the first rule.
-  - **What it cannot check:** that the quote explains the concept rather than just naming it. The 4-word minimum stops a bare name; the rest is the prompt's job.
+  - **What it cannot check:** that the phrase explains the concept rather than just naming it. With no minimum length, a phrase that is only the concept's name passes; the smoke rerun reports how often that happens.
 
 ### 5. The dev set, and the departures from ADR-0048
 
 - **Pooled dev set (Bilal, 2026-12-05):** Day 4 gold v2.1 (20 windows, `53248bbb…7d2c`), held-out gold (40, `8c92dd27…23f7`), fresh gold (48, `fa801e4e…8ffe`): 108 windows, 78 gold concepts. `xi_score` refuses a gold file whose sha256 differs.
 - **This overrides, for this round:**
   - **ADR-0048 section 2 and M7 report limitation 24:** "the held-out lecture is used once … any change after seeing its output must not be evaluated on it". The held-out lecture is now dev data. Its M7 figures (0.161 string, 0.204 adjudicated) stay the only untuned held-out result.
-  - **ADR-0048 Amendment 12 decision 10 and ADR-0059:** the fresh lecture was reserved for M8's duplicate-node rate, then used up. Using it as dev data here is decided by Bilal; the consequence for M8 is in Consequences.
+  - **ADR-0048 Amendment 12 decision 10 and ADR-0059:** the fresh lecture was reserved for M8's duplicate-node rate, then used up. **It stays in the dev set** (Bilal, 2026-12-05). **Open item for when M8 resumes:** M8 needs a different lecture for its duplicate-node rate, and ADR-0059 must be amended then (see Consequences).
   - **ADR-0048 section 6:** the primary metric there is adjudicated F1. Here the primary is the string rule, with no adjudication (decision 6).
   - **ADR-0048 section 7:** the per-window net-wins rule is replaced by decision 8 for this round.
 - **No test lecture.** Every score after this round is reported as **tuned on the dev set**, as a limitation, always next to the untuned M7 table in Context.
@@ -99,31 +119,30 @@ Related: ADR-0048 (schema v1, gold, gate rules; this ADR departs from sections 2
   - Day 4: `docs/evidence/m7/sha256-de27…/C1/C1-gemma4-e4b` (harness 7; ADR-0051 showed its requests equal harness 8's);
   - held-out: `docs/evidence/m7/yt-5vqk6HnITko/heldout/final` (harness 8, Ollama 0.40.2);
   - fresh: `docs/evidence/m7/fresh_lecture/baseline/armA` (production stage v2, key `1087b3195fc94410`, `extraction.json` `30214199…313d`).
-- **Identity check (Session 2, before E1):** for each lecture, rebuild every first-attempt request with today's code (arm `A-baseline`) and compare it with the recorded request (the cache key recomputed under the run's harness version; for the fresh stage run, ADR-0054's byte-identical request test).
-- **Proposed extra:** re-run the fresh baseline once through the xi runner (`A-baseline`, about 7 minutes, local) so all three lectures have harness-style `calls.jsonl`. Its window records must equal the stage's (producer line aside); if they differ, report it and use the xi run for every comparison.
+- **Identity check (before E1; the fresh lecture is re-run through the xi runner only if its check fails, Bilal 2026-12-05):** for each lecture, rebuild every first-attempt request with today's code (arm `A-baseline`) and compare it with the recorded request (the cache key recomputed under the run's harness version; for the fresh stage run, ADR-0054's byte-identical request test).
+- **If a check fails:** that lecture's baseline is re-run once through the xi runner (`A-baseline`) and the re-run is used for every comparison; the difference is reported.
 
 ### 7. Scoring
 
 - **Primary: the ADR-0048 string rule**, one-to-one, no adjudication. Micro concept P/R/F1 **pooled over the 108 windows**, with a per-lecture breakdown (P/R/F1 and matched/model/gold counts) and **concepts per window** (model and gold), so over-labelling is visible. Tool: `tools/eval_extraction/xi_score.py score`.
-- **Secondary (reported, never decides): one lenient rule, proposed here, approved by Bilal before any run, then fixed.**
-  - **Proposed: L1, lexical.** On the concepts the string rule left unmatched in a window, one-to-one: two concepts match if some name of each (label or alias) gives the same key, where the key is NFKC + case-fold, punctuation and symbols as spaces, the tokens "a", "an", "the", "of" dropped, a final single "s" removed from tokens of 4+ letters (not "ss"), and tokens sorted; or if a single-token name of 2–6 Latin letters is the initials of the other's multi-token name (stop words dropped). No threshold, deterministic. It targets the naming mismatches (plural, word order, acronym) and keeps broader/narrower ideas apart, as the guide does.
-  - **Rejected alternative: L2, BGE-M3 cosine with a fixed threshold.** Calibrated on gold-only name pairs (`docs/evidence/xi/session1/lenient_calibration.json`, no model output read): the only 2 same-concept pairs (label vs gold alias) score 0.78–0.80, while different-concept gold label pairs reach 0.87 ("batch learning" / "problem of batch learning") and 0.86 ("accuracy" / "precision"). No threshold separates them: any value that admits the real alias pairs would merge concepts the guide keeps apart. L2 stays implemented (`method: cosine`) but is not proposed.
+- **Secondary (reported, never decides): one lenient rule, approved by Bilal on 2026-12-05 before any run, now fixed.**
+  - **Approved: L1, lexical.** On the concepts the string rule left unmatched in a window, one-to-one: two concepts match if some name of each (label or alias) gives the same key, where the key is NFKC + case-fold, punctuation and symbols as spaces, the tokens "a", "an", "the", "of" dropped, a final single "s" removed from tokens of 4+ letters (not "ss"), and tokens sorted; or if a single-token name of 2–6 Latin letters is the initials of the other's multi-token name (stop words dropped). No threshold, deterministic. It targets the naming mismatches (plural, word order, acronym) and keeps broader/narrower ideas apart, as the guide does.
+  - **Rejected and dropped: L2, BGE-M3 cosine with a fixed threshold.** Calibrated on gold-only name pairs (`docs/evidence/xi/session1/lenient_calibration.json`, no model output read): the only 2 same-concept pairs (label vs gold alias) score 0.78–0.80, while different-concept gold label pairs reach 0.87 ("batch learning" / "problem of batch learning") and 0.86 ("accuracy" / "precision"). No threshold separates them: any value that admits the real alias pairs would merge concepts the guide keeps apart. The code path stays (`method: cosine`) but is not used.
   - **L1 on the same gold pairs:** 0 of the 87 different-concept pairs merged, apart from one pair that is the same concept spelled two ways in the fresh gold ("k mean clustering" / "k means clustering"). It matches neither of the 2 alias pairs (they are synonyms, not variants).
-  - `score --lenient` refuses until `lenient_rule.approved` is true, so no lenient score exists before approval.
+  - `score --lenient` refuses while `lenient_rule.approved` is false; no lenient score existed before approval.
 - **Not computed:** adjudication, relation and importance scores (ADR-0058), a significance test. A paired bootstrap over windows could be added as information if Bilal wants one.
 
-### 8. Adoption rule (proposed defaults; Bilal approves, then fixed in `config/xi_experiments.yaml` `adoption:`)
+### 8. Adoption rule (approved by Bilal 2026-12-05; fixed in `config/xi_experiments.yaml` `adoption:`)
 
 A candidate (E2 against A; E3 against the adopted configuration) is adopted only if **all** hold; otherwise it is a tie and the simpler configuration is kept:
 
 1. **100% valid:** every one of the 108 windows valid after one retry (decision 3's rule);
 2. **pooled string-rule concept F1 gain ≥ 0.03;**
-3. **no lecture's string-rule F1 drops by more than 0.02;**
-4. (optional, off unless Bilal turns it on) pooled recall drops by no more than a fixed amount.
+3. **no lecture loses more than one matched concept** (string rule) against the current configuration.
 
-E1 (Gemini) is never adopted, whatever its score. "Simpler" = A over E2 (no evidence field, no quote check), and window-only over context.
+No pooled recall guard (not chosen). E1 (Gemini) is never adopted, whatever its score. "Simpler" = A over E2 (no evidence field, no quote check), and window-only over context.
 
-**What the thresholds mean in concepts** (at the baseline set sizes):
+**What the gain threshold means** (at the baseline set sizes):
 
 | | Gold | Model (A) | One more matched concept = F1 |
 |---|---|---|---|
@@ -133,8 +152,7 @@ E1 (Gemini) is never adopted, whatever its score. "Simpler" = A over E2 (no evid
 | Fresh | 19 | 79 | +0.020 |
 
 - **+0.03 pooled** ≈ 5 more matched concepts at the same sizes (22 → 27), or about 47 fewer model concepts at the same matches (207 → 160).
-- **−0.02 per lecture is finer than one Day 4 concept** (0.04). Under it, Day 4 may not lose a single match unless the model's count there also falls. Bilal may prefer "no lecture loses more than one matched concept"; either is fixed before the run.
-- F1 already balances precision and recall, but a precision-only change can raise pooled F1 while losing matches on one lecture: guard 3 (and optional guard 4) cover that.
+- **Guard 3** is counted in matched concepts so it means the same on every lecture; the Session 1 draft's "−0.02 F1" was finer than one Day 4 concept (0.04).
 
 ### 9. Keys and secrets
 
@@ -161,14 +179,14 @@ E1 (Gemini) is never adopted, whatever its score. "Simpler" = A over E2 (no evid
 3. **The fresh lecture's role for M8 changes** (below).
 4. **Gold limitations carried over:** single annotator, low inter-annotator agreement (0.190 held-out, 0.400 fresh, none for Day 4 v2.1), Day 4 v2.1 not blind to qwen3.5 output, descriptive held-out labels (M7 limitation 25).
 5. **String rule without adjudication** under-credits naming variants; the lenient secondary is a partial check.
-6. **E1:** not reproducible, thinking on (low), free-tier data use (if the key is free tier), a different model family from production.
+6. **E1:** not reproducible, thinking on (low), free-tier key (Google may use the content), a different model family from production, and not the newest Flash (`gemini-3.6-flash`).
 7. **Small effects are not distinguishable from noise:** one pooled match is 0.007 F1; there is no significance test.
-8. **E2's quote check needs exact copying of Urdu-script text.** A model that romanises or paraphrases loses concepts it may have got right (recall risk), shown in `dropped_unquoted`.
+8. **E2's quote check needs close copying.** The 80% in-order rule tolerates a few changed words, but a model that romanises Urdu-script text or paraphrases loses concepts it may have got right (recall risk), shown in `dropped_unquoted`. With no minimum length, a phrase that only names the concept passes.
 
 **Impact on M8 (ADR-0059, on hold):**
 - If E2 or E3 is adopted, the production stage changes (prompt, schema v2 records or a projection, possibly context): a new ADR and a stage version bump, so every lecture is re-extracted.
 - Then, before M8 resumes: the Day 4 extraction (key `a92d9cabba3b68fe`, `7a2b02a4…413e`) and the fresh extraction (`30214199…313d`) are regenerated, the M8 Day 4 export (17 items, `items.json` `8c3bf064…ea70`) is redone as a new file, and ADR-0059 decision 5's inputs are revisited.
-- **The fresh lecture is dev data now.** ADR-0059's plan to measure the duplicate-node rate on it, "after which it is used up", and its grouper-blinding rule (decision 2: the grouper never sees canonicaliser output) need revisiting: anyone reading E-arm output on it has seen model labels for it. M8 may need another lecture for its second measurement (handoff 1, section 4, open decision).
+- **The fresh lecture is dev data now (decided).** **Open item for when M8 resumes:** M8 needs a different lecture for its duplicate-node rate (handoff 1, section 4), and **ADR-0059 must be amended then** (its decision 2 reference and grouper-blinding rule, and decision 5's fresh-lecture inputs), because anyone reading E-arm output on the fresh lecture will have seen model labels for it.
 
 **Code (this session, branch `xi-s1-plan-adapters`, not merged):** `backend/src/insightex/extract/xi/` (config, Gemini client, schema v2 draft, runner, CLI), `config/xi_experiments.yaml`, `config/prompts/xi_extraction_v5.txt` (draft), `tools/eval_extraction/xi_score.py`, `scripts/check_staged_secrets.py` and the pre-commit hook, tests. No production file changed.
 
@@ -181,6 +199,7 @@ E1 (Gemini) is never adopted, whatever its score. "Simpler" = A over E2 (no evid
 
 ## Gate / revisit when
 
-- **Acceptance:** Bilal approves decisions 1–9, the E1 model (decision 2), the free-tier question, the lenient rule (decision 7) and the adoption thresholds (decision 8). Then `adr_accepted`, `lenient_rule.approved` and `adoption.approved` are set to true in one commit, before any scored run.
-- **Session 2:** baseline identity check, E1 run, prompt v5 freeze (non-gold check), E2 run, scores, E2 decision.
-- **Session 3:** E3 on the adopted configuration, the round's report and a handoff back to M8.
+- **Accepted 2026-12-05** (see "Acceptance"); `adr_accepted`, `lenient_rule.approved` and `adoption.approved` set to true in config.
+- **Before the v5 freeze:** the revised quote check is implemented and the v5 smoke test re-run on the same 5 non-gold windows; Bilal sees how many concepts are dropped and why, then v5 is frozen (or revised again, still on non-gold input only).
+- **Session 2:** baseline identity check (fresh re-run only on failure), E1 on `gemini-3.6-flash` before 2026-12-31, E2 run, scores, E2 decision.
+- **Session 3:** E3 on the adopted configuration, the round's report and a handoff back to M8, which opens the M8 item above (another lecture for the duplicate-node rate, an ADR-0059 amendment).
