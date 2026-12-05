@@ -21,9 +21,9 @@ paths:
   usage_log: null                   # JSONL of every Gemini HTTP call (tokens, finish reason; no text, no key); null = <cache_dir>/gemini_usage.jsonl
   evidence_dir: docs/evidence/xi    # run directories <evidence_dir>/<lecture_id>/<experiment>/<arm>/
 
-prompt_v5:                          # E2 draft prompt; NOT frozen. Session 2 pins its sha256 here before the scored run
+prompt_v5:                          # E2 prompt, FROZEN 2026-12-05 by Bilal after the 4th smoke iteration (ADR-0060 decision 4); a change is a new version and E2 is re-run
   file: config/prompts/xi_extraction_v5.txt
-  sha256: null                      # null = draft: `smoke` may use it, `run` refuses it
+  sha256: 521afb25bc117e5adc3985b677c04c4f2a83f6048bfeeca4796871f6e7818892  # null = draft: `smoke` may use it, `run` refuses it
 
 evidence_quote:                     # E2 quote check (ADR-0060 decision 4, revised at acceptance 2026-12-05); a schema v2 rule, applied after parsing
   min_token_share: 0.8              # share of the quote's tokens that must appear in order in the window (longest common subsequence)

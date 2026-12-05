@@ -123,3 +123,15 @@ Validity: every window valid, 0 retries, 0 overflow. Dangling relations dropped:
 **Prompt-example windows: before → after:** window 0: 6 → 0 (batch learning and online learning: name_only, the shared title phrase; supervised, unsupervised, semi-supervised, reinforcement learning: too_short, name_only); window 5: 2 → 2 (batch learning 18 tokens, incremental learning 12 tokens, kept). Gemma proposed these 6 window 0 concepts although prompt Example 1, a gloss of window 0, has none.
 
 **Stop-rule reading (Bilal's rule 4):** stopped, not frozen. Window 22 explains recall (its formula and "out of all the actual results how many of them are correctly predicted"), but the model's quote was a romanised copy, so the concept was dropped: a real explanation dropped. Also seen: window 11's false negative / false positive got the same treatment in the window but different quote lengths (kept / dropped); name-plus-Urdu-function-word quotes pass (windows 28, 46).
+
+## v5 smoke iteration 4: prompt reworded once, then FROZEN (2026-12-05)
+
+Bilal chose option 3 once with a hard stop (past his earlier "last iteration" rule, by his decision; ADR-0060 decision 4). Two lines added to the prompt's EVIDENCE section, nothing else changed (schema and validator rules unchanged): "Copy the phrase exactly as written in the transcript, in the same script; never romanise or translate it." and "Choose the part that explains the concept (a definition, formula or example), not the sentence that only names the topic." New prompt sha256 `521afb25…7892`, all calls new (0 cache hits). Summaries `smoke/E2-v5_heldout_nongold.json`, `smoke/E2-v5_prompt_example_windows.json` (iteration 3's kept with suffix `_rule4`). Raw `<data>/eval_cache/xi/smoke/20261205T165256Z-E2-v5` (held-out) and `…/20261205T165439Z-E2-v5` (Day 4).
+
+Validity: every window valid (synthetic 3, held-out 8, Day 4 2), 0 retries. Dangling relations dropped: held-out 2, Day 4 4.
+
+Held-out non-gold, before → after the filter: 4: 1 → 1; 11: 5 → 4; 16: 1 → 1; 22: 4 → 1; 28: 1 → 1; 34: 5 → 1; 41: 1 → 1; 46: 1 → 1. Total 19 → 11. The same concepts and quotes as iteration 3, except window 16 (now 1 concept, accuracy, quote "accuracy parameter نہیں use کرتے", kept; imbalance data set no longer proposed). Quotes below 80% in order: 1 (window 22 recall, "if we recall ka baat karein": romanised again). Other quotes: every token found in the window.
+
+Prompt-example windows: window 0: 6 → 0 (same concepts and drops as iteration 3); window 5: 2 → 2 (same quotes, kept). Not found: 0.
+
+**Prompt v5 frozen at `521afb25bc117e5adc3985b677c04c4f2a83f6048bfeeca4796871f6e7818892`** (config `prompt_v5.sha256`), as Bilal decided before the run (output valid, no retry increase).

@@ -87,10 +87,12 @@ def test_e1_v1_self_relation_dropped_retry_carries_errors_and_cache_reused(tmp_p
 def test_e2_v2_schema_with_draft_prompt(tmp_path):
     cfg = load_xi_config()
     arm = cfg.arm("E2-v5")
+    assert cfg.prompt_v5.sha256 == "521afb25bc117e5adc3985b677c04c4f2a83f6048bfeeca4796871f6e7818892"  # frozen
+    draft = cfg.model_copy(update={"prompt_v5": cfg.prompt_v5.model_copy(update={"sha256": None})})
     with pytest.raises(xr.XiError, match="draft"):
-        xr.load_arm_prompts(load_settings(), cfg, arm, allow_draft=False)
-    prompts, frozen = xr.load_arm_prompts(load_settings(), cfg, arm, allow_draft=True)
-    assert not frozen and "EVIDENCE" in prompts.extraction.text
+        xr.load_arm_prompts(load_settings(), draft, arm, allow_draft=False)
+    prompts, frozen = xr.load_arm_prompts(load_settings(), cfg, arm, allow_draft=False)
+    assert frozen and "EVIDENCE" in prompts.extraction.text
 
     def respond(i, attempt):
         return json.dumps({"windows": [record(i, [

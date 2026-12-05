@@ -1,5 +1,5 @@
 {
- "at": "20261205T164830Z",
+ "at": "20261205T165439Z",
  "arm": {
   "name": "E2-v5",
   "experiment": "E2",
@@ -13,7 +13,7 @@
  },
  "prompt_frozen": false,
  "model_override": null,
- "prompt_sha256": "4e81e884264ddceb3efc619dc70552d389f6b26b020caa70084e110a47ab8bf4",
+ "prompt_sha256": "521afb25bc117e5adc3985b677c04c4f2a83f6048bfeeca4796871f6e7818892",
  "parts": [
   {
    "lecture": "synthetic-adr0049",
@@ -47,23 +47,23 @@
     },
     "error_kinds": []
    },
-   "max_prompt_eval_count": 2239,
-   "wall_s": 7.5,
+   "max_prompt_eval_count": 2289,
+   "wall_s": 7.2,
    "vram": {
-    "baseline_mib": 2551,
-    "peak_mib": 7187,
-    "peak_above_baseline_mib": 4636,
+    "baseline_mib": 2532,
+    "peak_mib": 7047,
+    "peak_above_baseline_mib": 4515,
     "phases": {
      "self_test": {
-      "peak_mib": 7187,
-      "peak_above_baseline_mib": 4636
+      "peak_mib": 7047,
+      "peak_above_baseline_mib": 4515
      },
      "extraction": {
-      "peak_mib": 2557,
-      "peak_above_baseline_mib": 6
+      "peak_mib": 2536,
+      "peak_above_baseline_mib": 4
      }
     },
-    "samples": 27,
+    "samples": 26,
     "interval_s": 0.2,
     "note": "nvidia-smi memory.used of the whole GPU (includes the Windows desktop)"
    },
@@ -89,39 +89,39 @@
     "valid_empty_after_retry": 0,
     "prompt_overflow_calls": 0,
     "calls": 2,
-    "cache_hits": 2,
+    "cache_hits": 0,
     "dropped_dangling": 4,
     "dropped_self": 0,
     "dropped_unquoted": 6,
     "tokens": {
-     "prompt": 0,
-     "output": 0,
+     "prompt": 4516,
+     "output": 381,
      "thoughts": 0
     },
     "error_kinds": []
    },
-   "max_prompt_eval_count": 2212,
-   "wall_s": 7.6,
+   "max_prompt_eval_count": 2262,
+   "wall_s": 26.1,
    "vram": {
-    "baseline_mib": 2655,
-    "peak_mib": 7077,
-    "peak_above_baseline_mib": 4422,
+    "baseline_mib": 2536,
+    "peak_mib": 7297,
+    "peak_above_baseline_mib": 4761,
     "phases": {
      "self_test": {
-      "peak_mib": 7077,
-      "peak_above_baseline_mib": 4422
+      "peak_mib": 7163,
+      "peak_above_baseline_mib": 4627
      },
      "extraction": {
-      "peak_mib": 2574,
-      "peak_above_baseline_mib": -81
+      "peak_mib": 7297,
+      "peak_above_baseline_mib": 4761
      }
     },
-    "samples": 28,
+    "samples": 81,
     "interval_s": 0.2,
     "note": "nvidia-smi memory.used of the whole GPU (includes the Windows desktop)"
    },
    "model_versions": []
   }
  ],
- "raw_evidence_dir": "/home/bilal_aamir/insightex-data/eval_cache/xi/smoke/20261205T164830Z-E2-v5"
+ "raw_evidence_dir": "/home/bilal_aamir/insightex-data/eval_cache/xi/smoke/20261205T165439Z-E2-v5"
 }

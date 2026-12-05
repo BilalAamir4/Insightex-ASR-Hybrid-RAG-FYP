@@ -26,6 +26,8 @@ A window can have no concepts. Then return an empty list.
 EVIDENCE
 Every concept has an "evidence" field: one short exact phrase, copied from this window's text, that shows the window explaining the concept or using it substantively (what it is, how it works, why it is used, or a property or problem of it). A phrase that only names the concept is not evidence.
 - Keep it short: at most 12 words, not a full sentence.
+- Copy the phrase exactly as written in the transcript, in the same script; never romanise or translate it.
+- Choose the part that explains the concept (a definition, formula or example), not the sentence that only names the topic.
 - Copy the phrase exactly as the text writes it, in the same script and spelling, with no translation, no romanisation, no "..." and no words added or left out. It must be one continuous stretch of the window's text.
 - If you cannot find such a phrase in this window, the window does not explain the concept: leave the concept out.
 - One phrase per concept. Copy only from this window's own text.
