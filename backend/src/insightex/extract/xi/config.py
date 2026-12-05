@@ -46,7 +46,7 @@ class PromptV5Cfg(_S):
 
 
 class QuoteCfg(_S):
-    min_words: int
+    min_token_share: float
     max_chars: int
 
 

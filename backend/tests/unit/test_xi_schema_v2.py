@@ -14,23 +14,34 @@ TEXT = "Gradient descent ek optimisation method hai, jo loss ko step by step kam
 GRID = {3: WindowText(3, 90.0, 120.0, TEXT)}
 
 
-def test_quote_normalise_rules():
-    assert v2.quote_normalise("  Loss,  ko-step!! ") == "loss ko step"
-    assert v2.quote_normalise("يك") == "یک"  # Arabic yeh/kaf folded to Urdu forms
-    assert v2.quote_normalise("ماڈل‌سیکھتا") == "ماڈلسیکھتا"  # ZWNJ (Cf) removed
-    assert v2.quote_normalise("بَ") == "ب"  # Arabic diacritic removed
+def test_quote_tokens_rules():
+    assert v2.quote_tokens("  Loss,  ko-step!! ") == ["loss", "ko", "step"]
+    assert v2.quote_tokens("ＧＲＡＤＩＥＮＴ") == ["gradient"]  # NFKC + case-fold
+    assert v2.quote_tokens("ماڈل۔ سیکھتا") == ["ماڈل", "سیکھتا"]  # Urdu full stop (P*) is a separator
 
 
-@pytest.mark.parametrize("quote,ok", [
-    ("gradient descent ek optimisation method", True),
-    ("Gradient  descent, ek optimisation METHOD!", True),
-    ("jo loss ko step by step kam karta", True),
-    ("gradient descent", False),  # fewer than 4 words: only names it
-    ("gradient descent is an optimisation method", False),  # not in the window
-    ("x" * 301, False),
+def test_in_order_matches_is_the_longest_common_subsequence():
+    assert v2.in_order_matches(list("abcd"), list("xaybzd")) == 3
+    assert v2.in_order_matches(list("dcba"), list("abcd")) == 1  # order counts
+
+
+@pytest.mark.parametrize("quote,reason", [
+    ("gradient descent ek optimisation method", None),                 # exact
+    ("Gradient  descent, ek optimisation METHOD!", None),              # case, punctuation, spacing
+    ("gradient descent ek naya optimisation method", None),            # 5 of 6 in order = 83%
+    ("gradient descent ek bohat naya optimisation method", "below_share"),  # 5 of 7 = 71%
+    ("method optimisation ek descent gradient", "below_share"),        # wrong order: 1 of 5
+    ("gradient descent", None),                                        # a bare name passes (no minimum length)
+    ("x" * 301, "too_long"),
+    ("...", "no_tokens"),
 ])
-def test_check_quote(quote, ok):
-    assert (v2.check_quote(quote, TEXT, 4, 300) is None) is ok
+def test_check_quote(quote, reason):
+    assert v2.check_quote(quote, TEXT, 0.8, 300)[0] == reason
+
+
+def test_share_exactly_80_percent_passes():
+    got, share = v2.check_quote("gradient descent ek optimisation zzz", TEXT, 0.8, 300)
+    assert got is None and share == 0.8
 
 
 def test_format_v2_is_v1_plus_evidence():
@@ -50,13 +61,14 @@ def reply(concepts, relations=()):
 
 def test_unquoted_concept_dropped_and_its_relation_counted_once_as_dangling():
     concepts = [{"label": "gradient descent", "aliases": [], "evidence": "Gradient descent ek optimisation method hai"},
-                {"label": "loss function", "aliases": ["loss"], "evidence": "loss is minimised by the model"}]
+                {"label": "loss function", "aliases": ["loss"], "evidence": "the loss is minimised by the model"}]
     rel = [{"head": "loss function", "type": "part_of", "tail": "gradient descent"},
            {"head": "gradient descent", "type": "part_of", "tail": "gradient descent"}]
-    out = v2.parse_reply_v2(reply(concepts, rel), None, CallPlan((3,), ()), "lec", GRID, 4, 300)[3]
+    out = v2.parse_reply_v2(reply(concepts, rel), None, CallPlan((3,), ()), "lec", GRID, 0.8, 300)[3]
     assert out.valid and out.dropped_unquoted == 1 and out.dropped_relations == 1 and out.dropped_self_relations == 1
     assert [c["label"] for c in out.record["concepts"]] == ["gradient descent"]
-    assert out.quote_failures == [{"label": "loss function", "reason": "quote not found in the window text"}]
+    assert out.quote_failures == [{"label": "loss function", "reason": "below_share", "share": 0.2857}]  # loss, by: 2 of 7
+    assert out.quote_shares == [1.0, 0.2857]
     doc = v2.to_v1_document({"schema_version": 2, "lecture_id": "lec", "producer": {"kind": "model", "name": "x"},
                              "windows": [out.record]})
     assert check_document(doc) == [] and "evidence" not in json.dumps(doc)
@@ -64,7 +76,7 @@ def test_unquoted_concept_dropped_and_its_relation_counted_once_as_dangling():
 
 def test_missing_evidence_is_a_window_error_for_the_retry():
     out = v2.parse_reply_v2(reply([{"label": "gradient descent", "aliases": []}]), None, CallPlan((3,), ()), "lec",
-                            GRID, 4, 300)[3]
+                            GRID, 0.8, 300)[3]
     assert not out.valid and out.category == "schema_invalid" and "evidence" in out.errors[0]
 
 

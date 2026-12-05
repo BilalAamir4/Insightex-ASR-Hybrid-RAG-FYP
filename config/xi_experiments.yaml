@@ -25,9 +25,9 @@ prompt_v5:                          # E2 draft prompt; NOT frozen. Session 2 pin
   file: config/prompts/xi_extraction_v5.txt
   sha256: null                      # null = draft: `smoke` may use it, `run` refuses it
 
-evidence_quote:                     # E2 quote check (ADR-0060 decision 4); a schema v2 rule, applied after parsing
-  min_words: 4                      # words (whitespace-separated, after normalisation); shorter quotes cannot show an explanation
-  max_chars: 300                    # characters; longer quotes are a schema error (Gemini ignores maxLength, so it is checked here)
+evidence_quote:                     # E2 quote check (ADR-0060 decision 4, revised at acceptance 2026-12-05); a schema v2 rule, applied after parsing
+  min_token_share: 0.8              # share of the quote's tokens that must appear in order in the window (longest common subsequence)
+  max_chars: 300                    # characters; a longer raw quote fails (Gemini ignores maxLength, so it is checked here). The 12-word limit is in the prompt only
 
 lenient_rule:                       # secondary score only (ADR-0060 decision 7); `score --lenient` refuses while approved is false
   approved: true                    # L1 approved by Bilal 2026-12-05; fixed from now on

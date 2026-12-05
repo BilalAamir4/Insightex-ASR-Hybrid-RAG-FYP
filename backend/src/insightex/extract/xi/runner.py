@@ -186,7 +186,7 @@ def run_xi_arm(ctx: h.RunContext, cfg: XiConfig, arm: XiArm, prompts: h.Prompts,
 def _parse(arm: XiArm, cfg: XiConfig, entry: dict, plan: CallPlan, lecture_id: str, grid: dict) -> dict:
     if arm.schema_ == 2:
         q = cfg.evidence_quote
-        return parse_reply_v2(entry["content"], entry["error"], plan, lecture_id, grid, q.min_words, q.max_chars)
+        return parse_reply_v2(entry["content"], entry["error"], plan, lecture_id, grid, q.min_token_share, q.max_chars)
     return parse_reply(entry["content"], entry["error"], plan, lecture_id, grid, drop_self=True)
 
 
@@ -200,7 +200,7 @@ def _add_xi_fields(run: dict, cfg: XiConfig, arm: XiArm, prompt_frozen: bool, ou
         "prompt_frozen": prompt_frozen,
         "validity_rule": "dangling and self-pointing relations dropped and counted (production rule, ADR-0055); "
                          "every other v1 rule is a window error with one retry",
-        "quote_rule": ({"normalisation_version": QUOTE_NORMALISATION_VERSION, "min_words": cfg.evidence_quote.min_words,
+        "quote_rule": ({"normalisation_version": QUOTE_NORMALISATION_VERSION, "min_token_share": cfg.evidence_quote.min_token_share,
                         "max_chars": cfg.evidence_quote.max_chars} if arm.schema_ == 2 else None),
         "gemini": ({k: getattr(cfg.gemini, k) for k in ("model", "thinking_level", "thinking_token_allowance")}
                    if arm.provider == "gemini" else None),
@@ -212,6 +212,7 @@ def _add_xi_fields(run: dict, cfg: XiConfig, arm: XiArm, prompt_frozen: bool, ou
         if isinstance(o, XiWindowOutcome):
             by_t[t]["dropped_unquoted"] = o.dropped_unquoted if o.valid else 0
             by_t[t]["quote_failures"] = o.quote_failures if o.valid else []
+            by_t[t]["quote_shares"] = o.quote_shares if o.valid else []
     tot = run["totals"]
     tot["dropped_self_relations"] = sum(w.get("dropped_self_relations", 0) for w in run["windows"])
     tot["dropped_unquoted"] = sum(w.get("dropped_unquoted", 0) for w in run["windows"])

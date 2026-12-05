@@ -12,17 +12,13 @@ every v1 validator rule) is unchanged. The v1 validator and both of its byte-ide
   dangling relations (drop; relations of dropped concepts end here) -> self-relations (drop, the production rule of
   ADR-0055) -> the v1 validator on the projection. Each dropped item is counted once, under the first rule.
 
-Quote normalisation `quote_normalise` (applied to both the quote and the window text; the quote must then be a
-substring of the window, and have at least `min_words` words):
-  1. Unicode NFKC, then case-fold;
-  2. Arabic-script letter variants folded to the Urdu forms Whisper writes: U+064A and U+0649 -> U+06CC (yeh),
-     U+0643 -> U+06A9 (keheh);
-  3. removed: Arabic diacritics (U+0610-U+061A, U+064B-U+065F, U+0670, U+06D6-U+06ED) and format characters (Cf,
-     e.g. the zero-width non-joiner);
-  4. every punctuation (P*) and symbol (S*) character becomes a space;
-  5. whitespace runs collapse to one space; leading and trailing space is removed.
-Words are the space-separated tokens after step 5. A quote longer than `max_chars` (before normalisation) or with no
-words fails too.
+Quote check (revised at ADR-0060 acceptance, 2026-12-05; version 2):
+  normalisation `quote_tokens`, applied to the quote and to the window text: Unicode NFKC; case-fold; every
+  punctuation character (Unicode P*) becomes a space; whitespace runs collapse; tokens are the space-separated
+  pieces. The quote passes when the longest common subsequence of its tokens and the window's tokens covers at least
+  `min_token_share` (0.8) of the quote's tokens ("at least 80% of the quote's tokens appear in order in the
+  window"). A quote with no tokens, or longer than `max_chars` raw characters, fails. The 12-word limit is in the
+  prompt only.
 """
 
 from __future__ import annotations
@@ -45,38 +41,37 @@ from insightex.extract.prompts import extraction_format
 
 SCHEMA_V2_VERSION = 2
 EVIDENCE = "evidence"
-QUOTE_NORMALISATION_VERSION = 1
-_ARABIC_FOLD = {"ي": "ی", "ى": "ی", "ك": "ک"}
-_ARABIC_MARKS = [(0x0610, 0x061A), (0x064B, 0x065F), (0x0670, 0x0670), (0x06D6, 0x06ED)]
+QUOTE_NORMALISATION_VERSION = 2  # 2: in-order token share (ADR-0060 acceptance); 1: substring + min words
 
 
-def _is_arabic_mark(ch: str) -> bool:
-    o = ord(ch)
-    return any(a <= o <= b for a, b in _ARABIC_MARKS)
-
-
-def quote_normalise(text: str) -> str:
-    out = []
+def quote_tokens(text: str) -> list[str]:
+    chars = []
     for ch in unicodedata.normalize("NFKC", text).casefold():
-        ch = _ARABIC_FOLD.get(ch, ch)
-        cat = unicodedata.category(ch)
-        if cat == "Cf" or _is_arabic_mark(ch):
-            continue
-        out.append(" " if cat[0] in ("P", "S") or ch.isspace() else ch)
-    return " ".join("".join(out).split())
+        chars.append(" " if unicodedata.category(ch)[0] == "P" else ch)
+    return "".join(chars).split()
 
 
-def check_quote(quote: str, window_text: str, min_words: int, max_chars: int) -> str | None:
-    """None when the quote passes; otherwise the reason it fails."""
+def in_order_matches(quote: list[str], window: list[str]) -> int:
+    """Length of the longest common subsequence of two token lists (tokens that appear in the same order)."""
+    prev = [0] * (len(window) + 1)
+    for q in quote:
+        cur = [0] * (len(window) + 1)
+        for k, w in enumerate(window, 1):
+            cur[k] = prev[k - 1] + 1 if q == w else max(prev[k], cur[k - 1])
+        prev = cur
+    return prev[-1]
+
+
+def check_quote(quote: str, window_text: str, min_token_share: float, max_chars: int) -> tuple[str | None, float]:
+    """(None when the quote passes, else its reason: too_long, no_tokens or below_share; the in-order share of its
+    tokens in the window)."""
     if len(quote) > max_chars:
-        return f"quote longer than {max_chars} characters"
-    q = quote_normalise(quote)
-    n = len(q.split())
-    if n < min_words:
-        return f"quote has {n} word(s), fewer than {min_words}"
-    if q not in quote_normalise(window_text):
-        return "quote not found in the window text"
-    return None
+        return "too_long", 0.0
+    q = quote_tokens(quote)
+    if not q:
+        return "no_tokens", 0.0
+    share = in_order_matches(q, quote_tokens(window_text)) / len(q)
+    return (None if share + 1e-12 >= min_token_share else "below_share"), share
 
 
 def extraction_format_v2(target_indices: list[int], max_chars: int) -> dict[str, Any]:
@@ -102,7 +97,8 @@ def to_v1_document(doc: dict[str, Any]) -> dict[str, Any]:
 @dataclass
 class XiWindowOutcome(WindowOutcome):
     dropped_unquoted: int = 0
-    quote_failures: list[dict[str, str]] = field(default_factory=list)  # {label, reason}; no quote text
+    quote_failures: list[dict[str, Any]] = field(default_factory=list)  # {label, reason, share}; no quote text
+    quote_shares: list[float] = field(default_factory=list)  # in-order share of every quote, kept or not
 
 
 def _evidence_errors(item: dict[str, Any], where: str) -> list[str]:
@@ -114,7 +110,7 @@ def _evidence_errors(item: dict[str, Any], where: str) -> list[str]:
 
 
 def parse_reply_v2(content: str | None, error: str | None, plan: CallPlan, lecture_id: str,
-                   grid: dict[int, WindowText], min_words: int, max_chars: int) -> dict[int, XiWindowOutcome]:
+                   grid: dict[int, WindowText], min_token_share: float, max_chars: int) -> dict[int, XiWindowOutcome]:
     if content is None:
         return {t: XiWindowOutcome(None, [error or "no reply"]) for t in plan.targets}
     try:
@@ -139,22 +135,26 @@ def parse_reply_v2(content: str | None, error: str | None, plan: CallPlan, lectu
         item = {k: v for k, v in found[0].items() if k != "window_index"}
         w = grid[t]
         structural = _evidence_errors(item, f"window {t}")
-        unquoted, failures = 0, []
+        unquoted, failures, shares = 0, [], []
         if not structural and isinstance(item.get("concepts"), list):
             kept = []
             for c in item["concepts"]:
-                reason = (check_quote(c[EVIDENCE], w.text, min_words, max_chars)
-                          if isinstance(c, dict) else None)
+                if not isinstance(c, dict):
+                    kept.append(c)
+                    continue
+                reason, share = check_quote(c[EVIDENCE], w.text, min_token_share, max_chars)
+                shares.append(round(share, 4))
                 if reason is None:
                     kept.append(c)
                 else:
                     unquoted += 1
-                    failures.append({"label": str(c.get("label")), "reason": reason})
+                    failures.append({"label": str(c.get("label")), "reason": reason, "share": round(share, 4)})
             item["concepts"] = kept
         dropped = drop_dangling(item)
         dropped_self = drop_self_relations(item)
         rec = {"window": {"lecture_id": lecture_id, "window_index": t, "start_s": w.start_s, "end_s": w.end_s}, **item}
         errors = structural + check_window_record(to_v1(rec), f"window {t}")
         out[t] = XiWindowOutcome(rec, errors, dropped, dropped_self, category="schema_invalid" if errors else None,
-                                 dropped_unquoted=unquoted, quote_failures=failures)
+                                 dropped_unquoted=unquoted, quote_failures=failures,
+                                 quote_shares=shares)
     return out

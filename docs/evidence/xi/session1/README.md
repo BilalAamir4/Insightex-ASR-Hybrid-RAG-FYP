@@ -49,3 +49,19 @@ From the Gemma baseline runs (`python -m insightex.extract.xi estimate`: Day 4 a
 | Calls | 1 (+ a retry for an invalid window; 0 in every baseline run) | **108**, up to ~119 at a 10% retry rate |
 
 Cost at the published `gemini-3.8-flash` paid price until 31 Dec 2026 ($0.75 input, $3.75 output incl. thinking, per 1M tokens): input ≈ $0.15, output ≈ $0.03 to $1.69 depending on thinking; **about $0.2 to $1.9** (double from 1 Jan 2027). Free tier: no charge, but the content may be used by Google (ADR-0060 decision 2). `gemini-3.6-flash` prices were not checked.
+
+## v5 smoke rerun under the revised quote rule (2026-12-05, after acceptance; v5 NOT frozen)
+
+Rule (ADR-0060 decision 4 as accepted): prompt asks for a short exact phrase, at most 12 words, not a full sentence; validator passes a quote when at least 80% of its tokens (NFKC, case-fold, punctuation to space, whitespace collapsed) appear in order in the window (longest common subsequence); `QUOTE_NORMALISATION_VERSION` 2. Draft prompt v5 sha256 `4e81e884…8bf4`. Same 5 non-gold windows as Session 1 (synthetic ADR-0049 18, 20, 21; Day 4 reserved 0, 5), `gemma4:e4b` digest `dc35e8d9…`, Ollama 0.40.2 (frozen check OK). Summary `smoke/E2-v5.json`; the Session 1 run is kept as `smoke/E2-v5_rule1.json`. Raw output (not committed): `<data>/eval_cache/xi/smoke/20261205T163821Z-E2-v5`.
+
+| Part | Windows valid | Retries | Concepts proposed | Dropped by quote check | Dangling relations dropped | Max prompt tokens | VRAM peak above baseline |
+|---|---|---|---|---|---|---|---|
+| Synthetic (18, 20, 21) | 3/3 | 0 | 0 | 0 | 0 | 2,239 | 4,793 MiB |
+| Day 4 reserved (0, 5) | 2/2 | 0 | 8 | **0** | 4 (window 0) | 2,212 | 4,745 MiB |
+
+Quote shares: all 8 quotes 1.00 (copied exactly). Session 1's rule dropped 4 of 8 on the same windows.
+
+**Why nothing was dropped, per concept (Day 4 window 0 is the guide's passing-mention example):**
+- window 0: 6 concepts kept; quote lengths 4, 4, 1, 1, 1, 1 words. The two 4-word quotes are the same phrase (the lecture's title phrase naming both concepts); the four 1-word quotes are part of the concept's name. None shows an explanation: these are the passing mentions the guide excludes, and the revised rule cannot catch them (a name-only quote passes; ADR-0060 decision 4 "What it cannot check").
+- window 5: 2 concepts kept; quote lengths 18 and 12 words. The 18-word quote breaks the prompt's 12-word limit, which the validator does not enforce (by decision).
+- The 4 dangling relations in window 0 point at concepts the reply never listed (model output; not caused by the quote check).

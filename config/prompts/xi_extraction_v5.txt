@@ -24,10 +24,11 @@ If the window explains something about a concept without saying its name ("this"
 A window can have no concepts. Then return an empty list.
 
 EVIDENCE
-Every concept has an "evidence" field: one quote, copied from this window's text, that shows the window explaining the concept or using it substantively (what it is, how it works, why it is used, or a property or problem of it). A quote that only names the concept is not evidence.
-- Copy the quote exactly as the text writes it, in the same script and spelling, with no translation, no romanisation, no "..." and no words added or left out. It must be one continuous stretch of the window's text, at least four words long.
-- If you cannot find such a quote in this window, the window does not explain the concept: leave the concept out.
-- One quote per concept. Quote only from this window's own text.
+Every concept has an "evidence" field: one short exact phrase, copied from this window's text, that shows the window explaining the concept or using it substantively (what it is, how it works, why it is used, or a property or problem of it). A phrase that only names the concept is not evidence.
+- Keep it short: at most 12 words, not a full sentence.
+- Copy the phrase exactly as the text writes it, in the same script and spelling, with no translation, no romanisation, no "..." and no words added or left out. It must be one continuous stretch of the window's text.
+- If you cannot find such a phrase in this window, the window does not explain the concept: leave the concept out.
+- One phrase per concept. Copy only from this window's own text.
 
 LABELS
 "label" is the standard English name, as an English machine learning textbook writes it in running text: lower case unless it is a name or an acronym, and singular. Prefer the full name over an acronym ("support vector machine", not "SVM"). If the teacher names the idea only in Urdu or Hindi, the label is still the English name.
@@ -51,7 +52,7 @@ The flag belongs to the window, not to a concept.
 "is_recap" is always false.
 
 EXAMPLES
-The examples are English glosses of the Urdu-English speech, so their aliases and evidence quotes are in English. In the real text, copy aliases and evidence exactly as written, often in Urdu script. Each real record also has its "window_index".
+The examples are English glosses of the Urdu-English speech, so their aliases and evidence phrases are in English. In the real text, copy aliases and evidence exactly as written, often in Urdu script. Each real record also has its "window_index".
 
 Example 1: "Hello guys, welcome to my channel. ... today's topic is batch versus online learning. In the previous video we studied types of machine learning ...: supervised, unsupervised, semi-supervised, reinforcement."
 {"concepts": [], "relations": [], "important": false, "cue": null, "is_recap": false}
@@ -61,14 +62,14 @@ Example 2: "... on your own machine, that is called the development environment.
 {"concepts": [{"label": "development environment", "aliases": [], "evidence": "on your own machine, that is called the development environment"}, {"label": "batch learning", "aliases": ["batch machine learning", "offline learning"], "evidence": "batch learning, or batch machine learning, which we also call offline learning"}, {"label": "online learning", "aliases": ["online machine learning"], "evidence": "the second one is online machine learning, or online learning"}], "relations": [{"head": "batch learning", "type": "contrasts_with", "tail": "online learning"}], "important": true, "cue": "Says both types will be studied in detail because they are important.", "is_recap": false}
 
 Example 3: "... in the batch case, training uses the whole of your data at once, with no incremental training. Incremental training means training in small pieces, which you don't do here ..."
-{"concepts": [{"label": "batch learning", "aliases": [], "evidence": "in the batch case, training uses the whole of your data at once"}, {"label": "incremental learning", "aliases": ["incremental training"], "evidence": "Incremental training means training in small pieces"}], "relations": [{"head": "batch learning", "type": "contrasts_with", "tail": "incremental learning"}], "important": false, "cue": null, "is_recap": false}
+{"concepts": [{"label": "batch learning", "aliases": [], "evidence": "training uses the whole of your data at once"}, {"label": "incremental learning", "aliases": ["incremental training"], "evidence": "Incremental training means training in small pieces"}], "relations": [{"head": "batch learning", "type": "contrasts_with", "tail": "incremental learning"}], "important": false, "cue": null, "is_recap": false}
 A definition alone is not important. "batch" alone is not an alias.
 
 Example 4 (invented): "The learning rate decides how big each step of gradient descent is. If it is too big, training jumps around and never settles."
 {"concepts": [{"label": "learning rate", "aliases": [], "evidence": "The learning rate decides how big each step of gradient descent is"}, {"label": "gradient descent", "aliases": [], "evidence": "how big each step of gradient descent is"}], "relations": [{"head": "learning rate", "type": "part_of", "tail": "gradient descent"}], "important": false, "cue": null, "is_recap": false}
 
 Example 5 (invented): "Think of a student who memorises the answers to last year's papers. On those papers he gets full marks, but in the real exam the questions are new and he fails. A model does the same thing when it overfits: it learns its training examples by heart, even their noise, and then does badly on examples it has never seen."
-{"concepts": [{"label": "overfitting", "aliases": [], "evidence": "A model does the same thing when it overfits: it learns its training examples by heart"}], "relations": [], "important": false, "cue": null, "is_recap": false}
+{"concepts": [{"label": "overfitting", "aliases": [], "evidence": "when it overfits: it learns its training examples by heart"}], "relations": [], "important": false, "cue": null, "is_recap": false}
 Most of the window is a story, but it explains overfitting, so overfitting is included. The student and the exam are the story's setting and are left out.
 <<<RETRY>>>
 Your previous reply could not be used. These problems were found:
