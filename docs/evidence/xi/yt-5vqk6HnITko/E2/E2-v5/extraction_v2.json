@@ -1,0 +1,982 @@
+{
+ "schema_version": 2,
+ "lecture_id": "yt-5vqk6HnITko",
+ "producer": {
+  "kind": "model",
+  "name": "xi E2-v5 (gemma4:e4b)"
+ },
+ "windows": [
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 0,
+    "start_s": 0.0,
+    "end_s": 30.0
+   },
+   "concepts": [
+    {
+     "label": "logistic regression",
+     "aliases": [],
+     "evidence": "logistic regression کا یہ ایک specific binary classification problem statement کو solve کرتا ہے"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 1,
+    "start_s": 30.0,
+    "end_s": 60.0
+   },
+   "concepts": [
+    {
+     "label": "performance metrics",
+     "aliases": [],
+     "evidence": "اس میں کیسے type کے performance metrics لگا سکتے ہیں"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 2,
+    "start_s": 60.0,
+    "end_s": 90.0
+   },
+   "concepts": [
+    {
+     "label": "precision",
+     "aliases": [],
+     "evidence": "precision کیوں use ہوتا ہے"
+    },
+    {
+     "label": "recall",
+     "aliases": [],
+     "evidence": "recall کیوں use ہوتا ہے"
+    },
+    {
+     "label": "f beta score",
+     "aliases": [],
+     "evidence": "f beta score کیوں use ہوتا ہے"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 3,
+    "start_s": 90.0,
+    "end_s": 120.0
+   },
+   "concepts": [
+    {
+     "label": "confusion matrix",
+     "aliases": [],
+     "evidence": "confusion matrix جب بھی میں بات کروں یہ ایک 2 cross 2 matrix ہوتا ہے"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 5,
+    "start_s": 150.0,
+    "end_s": 180.0
+   },
+   "concepts": [
+    {
+     "label": "predicted",
+     "aliases": [],
+     "evidence": "model نے predict کیا ہے 1"
+    },
+    {
+     "label": "actual",
+     "aliases": [],
+     "evidence": "actual میں جب 0 ہے"
+    },
+    {
+     "label": "correct prediction",
+     "aliases": [],
+     "evidence": "my model भी 1 predict کیا ہے مطلب یہ correct prediction ہے"
+    },
+    {
+     "label": "wrong prediction",
+     "aliases": [],
+     "evidence": "یہ غلط prediction ہے"
+    }
+   ],
+   "relations": [
+    {
+     "head": "actual",
+     "type": "contrasts_with",
+     "tail": "predicted"
+    }
+   ],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 6,
+    "start_s": 180.0,
+    "end_s": 210.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 7,
+    "start_s": 210.0,
+    "end_s": 240.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 8,
+    "start_s": 240.0,
+    "end_s": 270.0
+   },
+   "concepts": [
+    {
+     "label": "confusion matrix",
+     "aliases": [],
+     "evidence": "اب اسے ہم لوگ بولتے ہیں confusion matrix"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 9,
+    "start_s": 270.0,
+    "end_s": 300.0
+   },
+   "concepts": [
+    {
+     "label": "confusion matrix",
+     "aliases": [],
+     "evidence": "confusion matrix بناوں گا"
+    }
+   ],
+   "relations": [],
+   "important": true,
+   "cue": "बहुत ही important چیز है",
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 10,
+    "start_s": 300.0,
+    "end_s": 330.0
+   },
+   "concepts": [
+    {
+     "label": "true positive",
+     "aliases": [],
+     "evidence": "جب بھی بھی میرا 1 اور 1 ہوتا ہے اس کا مرلے بھی correct prediction تو اس کو ہم لوگ بولیں گے true positive"
+    },
+    {
+     "label": "true negative",
+     "aliases": [],
+     "evidence": "اور کبھی بھی جب 0 اور 0 ہوتا ہے تو ہم لوگ اس کو بولیں گے true negative"
+    },
+    {
+     "label": "false negative",
+     "aliases": [],
+     "evidence": "جب بھی بھی یہاں predicted میں 0 اور یہاں پہ 1 ہوتا ہے اس کو ہم لوگ بولتے ہیں false negative"
+    },
+    {
+     "label": "false positive",
+     "aliases": [],
+     "evidence": "اور اس کو ہم لوگ بولتے ہیں false positive"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 12,
+    "start_s": 360.0,
+    "end_s": 390.0
+   },
+   "concepts": [
+    {
+     "label": "accuracy",
+     "aliases": [],
+     "evidence": "accuracy is equal to TP plus TN divided by TP plus FP plus FN plus TN"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 13,
+    "start_s": 390.0,
+    "end_s": 420.0
+   },
+   "concepts": [
+    {
+     "label": "accuracy",
+     "aliases": [],
+     "evidence": "میرا accuracy ہو گیا اس model کا"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 14,
+    "start_s": 420.0,
+    "end_s": 450.0
+   },
+   "concepts": [
+    {
+     "label": "accuracy",
+     "aliases": [],
+     "evidence": "true positive plus true negative divided by TP plus FP plus FN plus TN ہوتا ہے تو اس سے آپ کو accuracy ملے گا"
+    },
+    {
+     "label": "precision",
+     "aliases": [],
+     "evidence": "we cover precision recall F beta score"
+    },
+    {
+     "label": "recall",
+     "aliases": [],
+     "evidence": "we cover precision recall F beta score"
+    },
+    {
+     "label": "f beta score",
+     "aliases": [],
+     "evidence": "we cover precision recall F beta score"
+    }
+   ],
+   "relations": [],
+   "important": true,
+   "cue": "important چیز ہم لوگ نے یہ دو topic cover کر لیا",
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 15,
+    "start_s": 450.0,
+    "end_s": 480.0
+   },
+   "concepts": [
+    {
+     "label": "imbalance data set",
+     "aliases": [],
+     "evidence": "imbalance data set میں ہم لوگ directly accuracy نہیں apply کر سکتے ہیں"
+    }
+   ],
+   "relations": [],
+   "important": true,
+   "cue": "اب ہمیشہ یاد رکھیں imbalance data set میں ہم لوگ directly accuracy نہیں apply کر سکتے ہیں",
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 17,
+    "start_s": 510.0,
+    "end_s": 540.0
+   },
+   "concepts": [
+    {
+     "label": "imbalance data set",
+     "aliases": [],
+     "evidence": "imbalance data set والا چیز"
+    }
+   ],
+   "relations": [],
+   "important": true,
+   "cue": "because of imbalance data set",
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 18,
+    "start_s": 540.0,
+    "end_s": 570.0
+   },
+   "concepts": [
+    {
+     "label": "precision",
+     "aliases": [],
+     "evidence": "میں specifically لکھ دیتا ہوں precision"
+    },
+    {
+     "label": "recall",
+     "aliases": [],
+     "evidence": "اس کے بعد ہو گیا recall"
+    },
+    {
+     "label": "confusion matrix",
+     "aliases": [],
+     "evidence": "میں confusion matrix ادھر پھر سے بنا دیتا ہوں"
+    },
+    {
+     "label": "true positive",
+     "aliases": [],
+     "evidence": "اس کو بولتا ہے true positive"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 19,
+    "start_s": 570.0,
+    "end_s": 600.0
+   },
+   "concepts": [
+    {
+     "label": "precision",
+     "aliases": [],
+     "evidence": "precision ہم لوگ basically formula ایسے define کرتے ہیں"
+    },
+    {
+     "label": "true positive",
+     "aliases": [],
+     "evidence": "true positive divided by true positive plus true positive plus false positive"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 20,
+    "start_s": 600.0,
+    "end_s": 630.0
+   },
+   "concepts": [
+    {
+     "label": "precision",
+     "aliases": [],
+     "evidence": "precision کیا بولتا ہے out of all the predicted results"
+    },
+    {
+     "label": "false positive",
+     "aliases": [],
+     "evidence": "false positive کو ہم لوگ یہاں پہ لے ہیں"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 21,
+    "start_s": 630.0,
+    "end_s": 660.0
+   },
+   "concepts": [
+    {
+     "label": "true positive",
+     "aliases": [],
+     "evidence": "true positive وہی چیز بتاتا ہے"
+    },
+    {
+     "label": "false positive",
+     "aliases": [],
+     "evidence": "false positive ہمیشہ یاد رکھیں"
+    },
+    {
+     "label": "confusion matrix",
+     "aliases": [],
+     "evidence": "confusion matrix میں ہمارا main aim ہونا چاہیے"
+    },
+    {
+     "label": "false negative",
+     "aliases": [],
+     "evidence": "false negative کو کم کرنا"
+    },
+    {
+     "label": "true negative",
+     "aliases": [],
+     "evidence": "true negative کو زیادہ کرنا"
+    },
+    {
+     "label": "precision",
+     "aliases": [],
+     "evidence": "precision specifically جب میں بات کرو تو یہ اس کا formula ہو گیا"
+    }
+   ],
+   "relations": [
+    {
+     "head": "true positive",
+     "type": "part_of",
+     "tail": "confusion matrix"
+    },
+    {
+     "head": "false positive",
+     "type": "part_of",
+     "tail": "confusion matrix"
+    },
+    {
+     "head": "false negative",
+     "type": "part_of",
+     "tail": "confusion matrix"
+    },
+    {
+     "head": "true negative",
+     "type": "part_of",
+     "tail": "confusion matrix"
+    }
+   ],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 23,
+    "start_s": 690.0,
+    "end_s": 720.0
+   },
+   "concepts": [
+    {
+     "label": "false negative",
+     "aliases": [],
+     "evidence": "false negative کو کم کرنا"
+    },
+    {
+     "label": "true positive",
+     "aliases": [],
+     "evidence": "true positive کو high کرنا"
+    },
+    {
+     "label": "precision",
+     "aliases": [],
+     "evidence": "یہ آپ کا precision اور recall ہو گیا"
+    },
+    {
+     "label": "recall",
+     "aliases": [],
+     "evidence": "یہ آپ کا precision اور recall ہو گیا"
+    },
+    {
+     "label": "domain expertise",
+     "aliases": [],
+     "evidence": "domain expertise اس کے لیے چاہیے"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 24,
+    "start_s": 720.0,
+    "end_s": 750.0
+   },
+   "concepts": [
+    {
+     "label": "spam classification",
+     "aliases": [],
+     "evidence": "spam classification میں basically ہم لوگ spam کریں گے ایک email کو"
+    },
+    {
+     "label": "precision",
+     "aliases": [],
+     "evidence": "either precision میں focus کرنا ہے"
+    },
+    {
+     "label": "recall",
+     "aliases": [],
+     "evidence": "یا recall میں focus کرنا ہے"
+    },
+    {
+     "label": "false positive",
+     "aliases": [],
+     "evidence": "false positive کو کم کرنا important ہے"
+    },
+    {
+     "label": "false negative",
+     "aliases": [],
+     "evidence": "false negative کو کم کرنا important ہے"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 25,
+    "start_s": 750.0,
+    "end_s": 780.0
+   },
+   "concepts": [
+    {
+     "label": "model",
+     "aliases": [],
+     "evidence": "my model predict کرتا ہے کہ یہ spam ہے"
+    }
+   ],
+   "relations": [],
+   "important": true,
+   "cue": "because آپ بہت سارا important mail miss کر سکتے ہیں",
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 26,
+    "start_s": 780.0,
+    "end_s": 810.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 27,
+    "start_s": 810.0,
+    "end_s": 840.0
+   },
+   "concepts": [
+    {
+     "label": "model",
+     "aliases": [],
+     "evidence": "میرا model predict کر رہا ہے یہ spam ہے"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 29,
+    "start_s": 870.0,
+    "end_s": 900.0
+   },
+   "concepts": [
+    {
+     "label": "precision",
+     "aliases": [],
+     "evidence": "آپ use کرئے گا precision"
+    },
+    {
+     "label": "hyperparameter tuning",
+     "aliases": [],
+     "evidence": "میں continuously hyperparameter tuning کروں گا"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 30,
+    "start_s": 900.0,
+    "end_s": 930.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 31,
+    "start_s": 930.0,
+    "end_s": 960.0
+   },
+   "concepts": [
+    {
+     "label": "blunder",
+     "aliases": [],
+     "evidence": "تو یہ بھی ایک بہت بڑا blunder ہو گیا"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 32,
+    "start_s": 960.0,
+    "end_s": 990.0
+   },
+   "concepts": [
+    {
+     "label": "model",
+     "aliases": [],
+     "evidence": "میرا model accurately predict کر رہا ہے"
+    }
+   ],
+   "relations": [],
+   "important": true,
+   "cue": "جو کافی important scenario ہے",
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 33,
+    "start_s": 990.0,
+    "end_s": 1020.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 35,
+    "start_s": 1050.0,
+    "end_s": 1080.0
+   },
+   "concepts": [
+    {
+     "label": "false negative",
+     "aliases": [],
+     "evidence": "false negative کم کرنے کی tension میں رہنا چاہیے"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 36,
+    "start_s": 1080.0,
+    "end_s": 1110.0
+   },
+   "concepts": [
+    {
+     "label": "false negative",
+     "aliases": [],
+     "evidence": "false negative کو کم کرنا ہے"
+    },
+    {
+     "label": "recall",
+     "aliases": [],
+     "evidence": "recall اور recall کا formula کیا ہے tp divided by tp plus ff"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 37,
+    "start_s": 1110.0,
+    "end_s": 1140.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 38,
+    "start_s": 1140.0,
+    "end_s": 1170.0
+   },
+   "concepts": [
+    {
+     "label": "precision",
+     "aliases": [],
+     "evidence": "both precision اور recall میں focus کرنا چاہیے"
+    },
+    {
+     "label": "recall",
+     "aliases": [],
+     "evidence": "both precision اور recall میں focus کرنا چاہیے"
+    },
+    {
+     "label": "false positive",
+     "aliases": [],
+     "evidence": "false positive اور false negative دونوں کو کم کرنے میں focus کرنا ہے"
+    },
+    {
+     "label": "false negative",
+     "aliases": [],
+     "evidence": "false positive اور false negative دونوں کو کم کرنے میں focus کرنا ہے"
+    }
+   ],
+   "relations": [
+    {
+     "head": "false positive",
+     "type": "contrasts_with",
+     "tail": "false negative"
+    }
+   ],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 39,
+    "start_s": 1170.0,
+    "end_s": 1200.0
+   },
+   "concepts": [
+    {
+     "label": "f beta score",
+     "aliases": [],
+     "evidence": "F beta score ہوتا کیا ہے"
+    },
+    {
+     "label": "precision",
+     "aliases": [],
+     "evidence": "precision multiplied by recall divided by beta square multiplied by precision plus recall"
+    },
+    {
+     "label": "recall",
+     "aliases": [],
+     "evidence": "precision multiplied by recall divided by beta square multiplied by precision plus recall"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 40,
+    "start_s": 1200.0,
+    "end_s": 1230.0
+   },
+   "concepts": [
+    {
+     "label": "precision",
+     "aliases": [],
+     "evidence": "focus کر رہے ہیں precision اور recall کو"
+    },
+    {
+     "label": "recall",
+     "aliases": [],
+     "evidence": "focus کر رہے ہیں precision اور recall کو"
+    },
+    {
+     "label": "beta",
+     "aliases": [],
+     "evidence": "beta کا value ہوتا ہے one"
+    },
+    {
+     "label": "f beta score",
+     "aliases": [],
+     "evidence": "F beta score میں ایسے لکھ سکتا ہوں one plus one precision multiplied by recall divided by precision plus recall"
+    }
+   ],
+   "relations": [
+    {
+     "head": "beta",
+     "type": "part_of",
+     "tail": "f beta score"
+    }
+   ],
+   "important": true,
+   "cue": "always remember if first condition if false positive and false negative are both important both important so usually this beta value is one",
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 42,
+    "start_s": 1260.0,
+    "end_s": 1290.0
+   },
+   "concepts": [
+    {
+     "label": "precision",
+     "aliases": [],
+     "evidence": "beta square precision plus recall"
+    },
+    {
+     "label": "recall",
+     "aliases": [],
+     "evidence": "beta square precision plus recall"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 43,
+    "start_s": 1290.0,
+    "end_s": 1320.0
+   },
+   "concepts": [
+    {
+     "label": "false positive",
+     "aliases": [],
+     "evidence": "false positive important ہے"
+    },
+    {
+     "label": "false negative",
+     "aliases": [],
+     "evidence": "false negative important ہے"
+    },
+    {
+     "label": "performance matrix",
+     "aliases": [],
+     "evidence": "performance matrix use کر سکتے ہیں"
+    },
+    {
+     "label": "beta",
+     "aliases": [],
+     "evidence": "beta کا value two رکھتے ہیں"
+    }
+   ],
+   "relations": [
+    {
+     "head": "false negative",
+     "type": "contrasts_with",
+     "tail": "false positive"
+    }
+   ],
+   "important": true,
+   "cue": "false positive important ہے false negative important ہے",
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 44,
+    "start_s": 1320.0,
+    "end_s": 1350.0
+   },
+   "concepts": [
+    {
+     "label": "harmonic mean",
+     "aliases": [],
+     "evidence": "harmonic mean کا میں نے بات کیا تھا"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 45,
+    "start_s": 1350.0,
+    "end_s": 1380.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-5vqk6HnITko",
+    "window_index": 47,
+    "start_s": 1410.0,
+    "end_s": 1414.838
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  }
+ ]
+}

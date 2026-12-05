@@ -1,0 +1,424 @@
+{
+ "schema_version": 2,
+ "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+ "producer": {
+  "kind": "model",
+  "name": "xi E2-v5 (gemma4:e4b)"
+ },
+ "windows": [
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 1,
+    "start_s": 30.0,
+    "end_s": 60.0
+   },
+   "concepts": [
+    {
+     "label": "production",
+     "aliases": [],
+     "evidence": "production is basically the server on which your code is going to run"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 2,
+    "start_s": 60.0,
+    "end_s": 90.0
+   },
+   "concepts": [
+    {
+     "label": "production environment",
+     "aliases": [],
+     "evidence": "اس کو production environment بولتے ہیں"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 4,
+    "start_s": 120.0,
+    "end_s": 150.0
+   },
+   "concepts": [
+    {
+     "label": "batch learning",
+     "aliases": [],
+     "evidence": "batch learning is the conventional way of training a machine learning model"
+    },
+    {
+     "label": "machine learning model",
+     "aliases": [],
+     "evidence": "machine learning models بنا کے اپنے machine پہ نہیں رکھنے والے"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 6,
+    "start_s": 180.0,
+    "end_s": 210.0
+   },
+   "concepts": [
+    {
+     "label": "batch learning",
+     "aliases": [],
+     "evidence": "batch learning ہوتا ہے جہاں پہ آپ پورے data کے ساتھ ایک ساتھ train کر رہے ہو"
+    },
+    {
+     "label": "offline system",
+     "aliases": [],
+     "evidence": "train کرتا ہے اور جب وہ model train ہو جاتا ہے تو جو سیکھا ہوا model ہے اس کو اٹھا کے آپ production environment میں ڈالتے ہو"
+    }
+   ],
+   "relations": [
+    {
+     "head": "batch learning",
+     "type": "example_of",
+     "tail": "offline system"
+    }
+   ],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 7,
+    "start_s": 210.0,
+    "end_s": 240.0
+   },
+   "concepts": [
+    {
+     "label": "batch learning",
+     "aliases": [],
+     "evidence": "this is the entire flow of batch learning"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 8,
+    "start_s": 240.0,
+    "end_s": 270.0
+   },
+   "concepts": [
+    {
+     "label": "machine learning model",
+     "aliases": [],
+     "evidence": "آپ کا machine learning model run کرتا رہے گا"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 9,
+    "start_s": 270.0,
+    "end_s": 300.0
+   },
+   "concepts": [
+    {
+     "label": "model",
+     "aliases": [],
+     "evidence": "آپ کا model static ہے"
+    },
+    {
+     "label": "recommendation engine",
+     "aliases": [],
+     "evidence": "netflix کا آپ نے recommendation engine"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 10,
+    "start_s": 300.0,
+    "end_s": 330.0
+   },
+   "concepts": [
+    {
+     "label": "recommendation engine",
+     "aliases": [],
+     "evidence": "your recommendation engine should always grow"
+    },
+    {
+     "label": "machine learning model",
+     "aliases": [],
+     "evidence": "your machine learning model کو constantly evolve کرتے رہنا پڑے گا"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 11,
+    "start_s": 330.0,
+    "end_s": 360.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 12,
+    "start_s": 360.0,
+    "end_s": 390.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 13,
+    "start_s": 390.0,
+    "end_s": 420.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 14,
+    "start_s": 420.0,
+    "end_s": 450.0
+   },
+   "concepts": [
+    {
+     "label": "batch learning",
+     "aliases": [],
+     "evidence": "batch learning is where you train your machine learning model with your entire data"
+    },
+    {
+     "label": "incremental learning",
+     "aliases": [],
+     "evidence": "there is no incremental learning"
+    }
+   ],
+   "relations": [
+    {
+     "head": "batch learning",
+     "type": "contrasts_with",
+     "tail": "incremental learning"
+    }
+   ],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 15,
+    "start_s": 450.0,
+    "end_s": 480.0
+   },
+   "concepts": [
+    {
+     "label": "batch learning",
+     "aliases": [],
+     "evidence": "so that is what batch learning is now"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 16,
+    "start_s": 480.0,
+    "end_s": 510.0
+   },
+   "concepts": [
+    {
+     "label": "big data",
+     "aliases": [],
+     "evidence": "right big data میں convert ہو گیا آپ کا data"
+    },
+    {
+     "label": "hardware limitation",
+     "aliases": [],
+     "evidence": "hardware limitation کا بات کیا ہے"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 17,
+    "start_s": 510.0,
+    "end_s": 540.0
+   },
+   "concepts": [
+    {
+     "label": "model",
+     "aliases": [],
+     "evidence": "آپ کا جو model ہے"
+    },
+    {
+     "label": "machine learning app",
+     "aliases": [],
+     "evidence": "آپ کا machine learning app use کر رہے ہیں"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 18,
+    "start_s": 540.0,
+    "end_s": 570.0
+   },
+   "concepts": [
+    {
+     "label": "limitation",
+     "aliases": [],
+     "evidence": "so that is a limitation right"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 19,
+    "start_s": 570.0,
+    "end_s": 600.0
+   },
+   "concepts": [
+    {
+     "label": "batch learning",
+     "aliases": [],
+     "evidence": "batch learning fail کر رہا ہوتا ہے fail کر جاتا ہے"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 20,
+    "start_s": 600.0,
+    "end_s": 630.0
+   },
+   "concepts": [
+    {
+     "label": "batch learning",
+     "aliases": [],
+     "evidence": "batch learning لگا رکھا ہے تو وہ 24 گھنٹے کے بعد ہی update ہوتا ہے نئے data کے اوپر"
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 21,
+    "start_s": 630.0,
+    "end_s": 660.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+    "window_index": 22,
+    "start_s": 660.0,
+    "end_s": 688.03
+   },
+   "concepts": [
+    {
+     "label": "batch learning",
+     "aliases": [],
+     "evidence": "batch learning fail کر رہا ہے"
+    },
+    {
+     "label": "online learning",
+     "aliases": [],
+     "evidence": "ایک دوسرا approach use کیا جاتا ہے جس کو ہم بولتے ہیں online learning"
+    }
+   ],
+   "relations": [
+    {
+     "head": "batch learning",
+     "type": "contrasts_with",
+     "tail": "online learning"
+    }
+   ],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  }
+ ]
+}
