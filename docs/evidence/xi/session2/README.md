@@ -81,3 +81,11 @@ Retry causes: duplicate concept names (a name repeated within a concept, or shar
 Gold concepts per window: 0.72 pooled (Day 4 1.25, held-out 0.85, fresh 0.40).
 
 **Adoption verdict: keep A.** 100% valid: fail (107/108). Pooled F1 gain ≥ 0.03: fail (−0.0211). No lecture loses more than one match: pass (0, 0, 0). Files `score_E3-context.json`, `adoption_E3-context.json`. The context adds concepts (2.33 vs 1.92 per window), not matches: the same over-labelling failure, made worse.
+
+## E1 progress, day 2 second key (2026-12-12, 13:46–13:55 UTC)
+
+- Bilal replaced the API key in the git-ignored `.env` (a different key with its own quota; same model `gemini-3.6-flash`). It is **also free tier**: it stopped on `GenerateRequestsPerDayPerProjectPerModel-FreeTier`, so it has its own 20 requests a day.
+- Day 4 came entirely from the cache (20/20 cache hits, no request). Held-out resumed at its 16th window.
+- HTTP requests: **26** (21 × 200, 4 × 429, 1 read timeout). The timeout and 3 of the 429s were per-minute or transport failures, retried with backoff; the last 429 was the per-day quota, which stopped the run without retrying. The 21 successes = 20 first attempts + 1 schema retry (finished).
+- Tokens: 39,474 prompt, 2,814 output, 0 thought.
+- **Windows done: 56 / 108** (Day 4 20/20, held-out 35/40, fresh 1/48). Remaining: **52 windows** plus any retries = 3 more days at 20 calls a day on one key.

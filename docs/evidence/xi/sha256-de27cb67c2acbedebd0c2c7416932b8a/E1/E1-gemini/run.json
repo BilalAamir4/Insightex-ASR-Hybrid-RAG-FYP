@@ -2,7 +2,7 @@
  "run_version": 1,
  "harness_version": 8,
  "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
- "created_at": "2026-12-12T13:17:52Z",
+ "created_at": "2026-12-12T13:47:14Z",
  "comparison": "E1",
  "arm": {
   "name": "E1-gemini",
@@ -443,7 +443,7 @@
   "estimate_over_budget_calls": 0,
   "dropped_relations": 0,
   "calls": 20,
-  "cache_hits": 15,
+  "cache_hits": 20,
   "translation_calls": 0,
   "translation_cache_hits": 0,
   "translation_failed_windows": 0,
@@ -451,16 +451,16 @@
   "dropped_self_relations": 0,
   "dropped_unquoted": 0,
   "tokens": {
-   "prompt": 9526,
-   "output": 451,
+   "prompt": 0,
+   "output": 0,
    "thoughts": 0
   }
  },
  "cost": {
   "measured": false,
-  "wall_s": 14.911313079000024,
+  "wall_s": 0.016013564000331826,
   "translation_wall_s": 0.0,
-  "tokens_per_sec": 30.283268713183034,
+  "tokens_per_sec": null,
   "max_prompt_eval_count": 1915,
   "ollama_ps_at_largest_prompt": null,
   "vram": {
@@ -891,7 +891,7 @@
   {
    "kind": "extract",
    "attempt": 1,
-   "cache_hit": false,
+   "cache_hit": true,
    "key": "1b48e22b72ca4da05c151ac5a346682789bd50e0aa7e977d8fe2ba9a4b4b49e9",
    "error": null,
    "metrics": {
@@ -919,7 +919,7 @@
   {
    "kind": "extract",
    "attempt": 1,
-   "cache_hit": false,
+   "cache_hit": true,
    "key": "f3de4e78ea1881de9bd885db25cd135e7c72cb99f5f529596f584eefcf5db2ca",
    "error": null,
    "metrics": {
@@ -947,7 +947,7 @@
   {
    "kind": "extract",
    "attempt": 1,
-   "cache_hit": false,
+   "cache_hit": true,
    "key": "1822c6122c722dd7dc4d9aa6d9df9d8e052803d4d2159f0f0aca4ca3cd484d82",
    "error": null,
    "metrics": {
@@ -975,7 +975,7 @@
   {
    "kind": "extract",
    "attempt": 1,
-   "cache_hit": false,
+   "cache_hit": true,
    "key": "d19e4855e85de771f011c95100e3a5aa8771d6868fb42428aa189b4a911ff241",
    "error": null,
    "metrics": {
@@ -1003,7 +1003,7 @@
   {
    "kind": "extract",
    "attempt": 1,
-   "cache_hit": false,
+   "cache_hit": true,
    "key": "050a11a31e34908324eec9b13d855f24a7a12e5a3bd6418e3cc7307dfe655933",
    "error": null,
    "metrics": {
