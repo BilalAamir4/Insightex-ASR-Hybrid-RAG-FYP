@@ -1,6 +1,6 @@
 # Extraction improvement, round 1: report (ADR-0060)
 
-Dates: 5 to 12 Dec 2026. Branches `xi-s1-plan-adapters`, `xi-s2-e1-e2` (not merged at the time of writing). Decision record: ADR-0060 (Accepted 2026-12-05), its section 10 "Results record". Evidence: `docs/evidence/xi/session1/README.md`, `docs/evidence/xi/session2/README.md`.
+Dates: 5 to 12 Dec 2026. Branches `xi-s1-plan-adapters`, `xi-s2-e1-e2` (not merged at the time of writing; the round's work is on main at `f590871`, noted 2026-12-12). Decision record: ADR-0060 (Accepted 2026-12-05), its section 10 "Results record". Evidence: `docs/evidence/xi/session1/README.md`, `docs/evidence/xi/session2/README.md`.
 
 ## 1. Outcome
 

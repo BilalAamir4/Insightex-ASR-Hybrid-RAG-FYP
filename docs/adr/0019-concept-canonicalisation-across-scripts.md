@@ -1,6 +1,6 @@
 # ADR-0019: Concept canonicalisation across scripts
 
-Status: Proposed
+Status: Superseded by ADR-0059 (2026-12-12)
 Date decided: not recorded; before 2026-10-08
 Date recorded: 2026-10-08
 Module: M8

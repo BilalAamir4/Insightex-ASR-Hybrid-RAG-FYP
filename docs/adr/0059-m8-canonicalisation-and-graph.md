@@ -1,13 +1,13 @@
 # ADR-0059: M8 concept canonicalisation, graph build and the duplicate-node gate
 
-Status: Proposed
+Status: Accepted (2026-12-12), with Amendment 1 and Amendment 2 (see "Acceptance record (2026-12-12)" at the end)
 
-**On hold (2026-12-03).**
+**On hold (2026-12-03); hold lifted 2026-12-12 (extraction unchanged, configuration A kept by ADR-0060).**
 - M8 is paused for extraction-improvement work.
 - The method (decisions 1 to 10) still stands. It assumes the current frozen extractions: Day 4 key `a92d9cabba3b68fe` (extraction `7a2b02a4…413e`) and fresh `yt-YyXP7yCfOIU` extraction `30214199…313d`. If extraction changes, decision 5's inputs and the Day 4 export must be revisited before acceptance.
 - ADR-0019 stays Proposed. It is superseded only when this ADR is accepted.
 - Review state: see "Review state (2026-12-03)" below the Outcome section. Resume point: `docs/evidence/m8/Insightex_M8_handoff_1.md`.
-Date decided: not yet (drafted 2026-11-29 from Bilal's planning draft; for review)
+Date decided: 2026-12-12 (Bilal; drafted 2026-11-29 from his planning draft)
 Date recorded: 2026-11-29
 Module: M8. Settles decision (d), canonical names (handoffs 5 to 7).
 
@@ -247,9 +247,9 @@ To be filled after the Day 4 comparison (the arm and its parameters), and after 
 - Day 4 has **not** been clustered, and tag `m8-day4-clusters-frozen` does not exist.
 - If extraction changes, a new export replaces it as a new file; the old file is never rewritten.
 
-## Amendment 1 (Proposed, drafted 2026-12-12): a new lecture for the duplicate-node rate
+## Amendment 1 (Accepted 2026-12-12): a new lecture for the duplicate-node rate
 
-Status: Proposed (for Bilal's review when M8 resumes; nothing below is in force until accepted).
+Status: Accepted (2026-12-12, Bilal), with three changes to the draft: the blindness rule in point 2 reworded, and two criteria added to point 2 (an ML teaching lecture on a topic outside the examples; a size bound).
 
 **Why.** ADR-0060 (decision 5, Accepted 2026-12-05) made the fresh lecture `yt-YyXP7yCfOIU` part of the extraction dev set. Its gold, its model labels and three experimental extractions of it have since been produced and scored. It can no longer be the lecture on which M8's frozen canonicaliser is measured once, by a grouper who has seen no model output for it. Extraction did not change: the round kept configuration A, and Day 4's production extraction key is still `a92d9cabba3b68fe` (checked 2026-12-12), so the Day 4 export (`items.json` `8c3bf064…ea70`) and the on-hold condition are unaffected.
 
@@ -260,11 +260,39 @@ Status: Proposed (for Bilal's review when M8 resumes; nothing below is in force 
    - not one of the dev lectures (Day 4, held-out `yt-5vqk6HnITko`, fresh `yt-YyXP7yCfOIU`);
    - in the tested language (Hindi, Whisper code `ur`; ADR-0040), ingested with that language;
    - extracted by the production stage under configuration A (extract stage v2, the frozen M7 setup); its extraction key and `extraction.json` sha256 recorded before the canonicaliser freeze;
-   - **nobody has read its model labels** before its reference clustering is frozen (counts and hashes only, as for the fresh lecture). The grouper rule of decision 2 applies unchanged: Fatima if available (she has seen no arm output), otherwise Bilal, recorded with `record-roles` before the export.
-   - Candidates (not chosen): `yt-0zFfcEr1e9U` and `yt-z-CuYiSJEyQ` (fetched and normalised only; no transcript or extraction yet; topic and language not checked), or a new lecture. `yt-B7TQYJLfYZQ` already has an extraction (key `4ae313af114e2305`); whether anyone has read its labels is not verified, and it is the open candidate for τ tuning, so it should not be both.
+   - **blindness:** before the canonicaliser freeze, nobody reads L2's model labels (counts and hashes only). After the freeze, only the recorded grouper reads them, and only through the export, until the reference clustering is frozen. The grouper rule of decision 2 applies unchanged: Fatima if available (she has seen no arm output), otherwise Bilal, recorded with `record-roles` before the export;
+   - **a machine learning teaching lecture** (prompt v2 is written for "a university machine learning lecture"), on a topic not used by the prompt-v2 examples or the labelling-guide examples (batch, online and incremental learning; development environment; learning rate and gradient descent; overfitting; support vector machine; true positive and the performance metrics), and not the topic of a dev lecture (batch vs online learning, performance metrics, k-means);
+   - **15 to 40 minutes long** (about 30 to 80 windows), so one person can group its items in one sitting.
+   - Candidates: `yt-0zFfcEr1e9U` and `yt-z-CuYiSJEyQ` were checked from metadata only (2026-12-12) and **rejected**: the first is a 90-minute product talk (CampusX, about 180 windows), the second an 8-minute career-advice video (about 18 windows), and neither is an ML teaching lecture. Bilal chooses a new lecture from a speaker not used so far (not CampusX, Krish Naik Hindi or codebasics Hindi), confirms its language by listening, and it is ingested with `--hold-extract`. `yt-B7TQYJLfYZQ` is not L2: whether anyone has read its labels is not verified, and it is a course announcement, not a lecture.
 3. **L2 needs no concept gold.** The duplicate-node reference is the hand clustering of L2's items (decision 2: concept gold is not the reference). Concept gold would be needed only for an extraction-quality claim, which M8 does not make. A blind second clustering by the other person stays optional and gives only the agreement figure.
 4. **Order (decision 5, unchanged in substance):** choose and ingest L2 (any time); run its extraction (any time; counts only); freeze the canonicaliser (tag `m8-canonicaliser-frozen`); record the grouper; export L2's items; cluster and freeze them (tag `m8-l2-clusters-frozen`); run the graph stage once; score once. After that L2 is used up for M8.
-5. **The fresh lecture's new role in M8:** none by default. It may be clustered as extra tuning data for τ and τ_low (it is dev data now), as an alternative or an addition to `yt-B7TQYJLfYZQ` in the open τ-tuning question (Review state). Undecided.
-6. **Tool change (M8 step 2, not now):** `tools/cluster_concepts` keeps refusing the held-out lecture; its fresh-lecture guard (refuse until the freeze tag) moves to L2; the fresh lecture is then allowed only if point 5 is decided for it.
+5. **The fresh lecture's new role in M8:** tuning data for the arms, τ and τ_low, together with Day 4 (decided in Amendment 2).
+6. **Tool change (M8 step 2, not now):** `tools/cluster_concepts` keeps refusing the held-out lecture; its fresh-lecture guard (refuse until the freeze tag) moves to L2; the fresh lecture is allowed under Amendment 2 (its export needs its `roles.json`, as Day 4's did).
 
 **Limitations added:** L2 is a different lecture (and possibly a different speaker) from Day 4, so the tuned arm is measured out of domain; one measurement only. The model's over-labelling (about 2 concepts per window against 0.7 in gold on the dev set; ADR-0060 report) is unchanged, so limitation 4 still applies.
+
+## Amendment 2 (Accepted 2026-12-12): tuning and arm choice on Day 4 plus the fresh lecture
+
+Status: Accepted (2026-12-12, Bilal). Changes decision 4 (tuning and arm choice) and decision 3 (how the gate is applied over two lectures). Settles the open τ-tuning question of the Review state and Amendment 1 point 5.
+
+**Why.** Day 4 alone gives 17 items. With so few real duplicates many τ values tie, and the tie rule (highest τ) can leave arms B and C equal to arm A, so the tuning would say little. The fresh lecture `yt-YyXP7yCfOIU` became extraction dev data in ADR-0060 (decision 5) and is no longer M8's test lecture (Amendment 1), so it can now serve as tuning data. It is a real Hindi ML lecture (48 windows, 79 concept records in its production extraction). `yt-B7TQYJLfYZQ` was not chosen: it is a course announcement rather than a lecture, and whether anyone has read its labels is not verified.
+
+**Decisions:**
+
+1. **Tuning lectures:** Day 4 (extraction `7a2b02a4…413e`, key `a92d9cabba3b68fe`) and the fresh lecture (extraction `30214199e052fe1f34035702c7a80036355e9eea25dcad618bfabd61de06313d`, key `1087b3195fc94410`). τ, τ_low and the arm are chosen over both.
+2. **Fresh reference:** Bilal groups the fresh lecture under the grouping guide (reference Bilal, no second clustering, recorded with `record-roles` before the export). It is frozen and tagged `m8-fresh-clusters-frozen` **before any arm's output exists for it**, as for Day 4. (This tag now names the tuning reference, not a test reference.)
+3. **The W rule is applied per lecture, never pooled:** an arm, or a τ / τ_low value, is admissible only if W ≤ 0.05 on Day 4 **and** W ≤ 0.05 on the fresh lecture. On Day 4 this still means no wrong merge at all.
+4. **Duplicate counts are summed over the two lectures.** Among admissible arms (or τ values), the lowest summed duplicate count wins; a tie is a summed difference of 1 or less (arm choice) or an equal sum (τ choice), broken as in decisions 3 and 4 (simpler arm, then highest τ). If no arm is admissible, arm A is kept and the failure is reported.
+5. **Fatima sees no arm output on either tuning lecture** (nodes, merges or scores), so she can still group L2 as a grouper who has seen no arm output.
+6. **Report:** D, W, |items|, |C| and |N| per lecture and summed, for arm 0 and every arm.
+
+**Limitations added:** the fresh lecture's items will have been seen by Bilal during the extraction round, which does not matter for tuning data but means the fresh reference is not blind to its model labels; tuning and arm choice still happen on dev data (limitation 3); limitation 5 (Day 4's 17 items) is eased but not removed.
+
+## Acceptance record (2026-12-12)
+
+Bilal accepted this ADR on 2026-12-12 after reviewing it with the M8 handoff 2:
+- **The four additions of 29 Nov 2026 are accepted as drafted:** (1) model aliases are hidden from the grouper; (2) the non-Latin label fallback with the `stats.non_latin_labels` counter, and limitation 7; (3) W ≤ 0.05, which means zero wrong merges on Day 4, applied per lecture and never pooled (Amendment 2 point 3); (4) pairwise F1 over same-cluster item pairs as the agreement figure for an optional second clustering (now on L2), always reported with the pair counts.
+- **Amendment 1 accepted** with the three changes listed under it; **Amendment 2 accepted.**
+- **L2 is not chosen yet.** Its extraction key and `extraction.json` sha256 are recorded here before the canonicaliser freeze.
+- ADR-0019's status becomes "Superseded by ADR-0059" (decision 9).
+- Still open, not part of this acceptance: the noise-robustness options of handoff 2 section 4 (for example a per-concept support count in `graph.json`, which would need its own amendment), and the arm C confirmation prompt, approved separately before any arm C run.

@@ -9,7 +9,8 @@ The reference has to be made by a person. Do not paste items or windows into an 
 - **You see:** each item's label and the windows (index and time) where it appears. You may open those windows in the app and listen, or read their transcript text, to decide what the speaker meant.
 - **You do not see the model's aliases.** The export leaves them out on purpose: they are merge evidence for the canonicaliser (ADR-0059 decision 4, arm A), and your clusters must not lean on them.
 - **You must never see any canonicaliser output for the lecture** (any arm's nodes, merges or scores) until your clustering is frozen.
-- **Fresh lecture only:** the grouper of `yt-YyXP7yCfOIU` must not have seen any Day 4 arm output, and the fresh items are exported only after the canonicaliser is frozen (tag `m8-canonicaliser-frozen`). The tool refuses the export before that tag exists.
+- **Fresh lecture (tuning data, ADR-0059 Amendment 2):** Bilal groups it and freezes it before any arm's output exists for it, as for Day 4.
+- **L2 only (the test lecture, ADR-0059 Amendment 1):** the grouper of L2 must not have seen any arm output on Day 4 or the fresh lecture, and L2's items are exported only after the canonicaliser is frozen (tag `m8-canonicaliser-frozen`). Before that freeze, nobody reads L2's model labels; after it, only the recorded grouper reads them, through the export. The tool will refuse the L2 export before that tag exists (guard moved from the fresh lecture to L2 in M8 step 2).
 
 ## Rules
 
@@ -28,9 +29,10 @@ These rules do not depend on the textbook. Two items are not one cluster because
 | Lecture | Reference grouper | Second clustering |
 |---|---|---|
 | Day 4 (`sha256-de27cb67c2acbedebd0c2c7416932b8a`) | Bilal (recorded in `roles.json`, 29 Nov 2026) | none |
-| Fresh (`yt-YyXP7yCfOIU`) | Fatima if available; otherwise Bilal, recorded as a limitation | optional: the other person, blind; it gives an agreement figure only and never enters the reference |
+| Fresh (`yt-YyXP7yCfOIU`), tuning data | Bilal (ADR-0059 Amendment 2) | none |
+| L2 (not chosen yet), test lecture | Fatima if available; otherwise Bilal, recorded as a limitation | optional: the other person, blind; it gives an agreement figure only (pairwise F1 with pair counts) and never enters the reference |
 
-The fresh lecture's roles are decided and recorded with `record-roles` **before** its export. The tool refuses the fresh export without a `roles.json`.
+Each lecture's roles are decided and recorded with `record-roles` **before** its export. The tool refuses an export without a `roles.json`.
 
 ## Procedure
 
@@ -49,16 +51,18 @@ git add tools/cluster_concepts/labels/$DAY4 && git commit -m "M8 Day 4 duplicate
 git tag m8-day4-clusters-frozen
 ```
 
-Fresh lecture, only after `m8-canonicaliser-frozen` exists:
+Fresh lecture (tuning data), after the tool change of M8 step 2 allows it, and before any arm runs on it:
 
 ```bash
 FRESH=yt-YyXP7yCfOIU
-$CC record-roles --lecture $FRESH --reference fatima [--second bilal] --note "..."   # before the export
+$CC record-roles --lecture $FRESH --reference bilal --note "tuning data, ADR-0059 Amendment 2"   # before the export
 $CC export --lecture $FRESH --extraction <stages/extract/1087b3195fc94410/extraction.json> --windows <stages/index/<key>/windows.json>
-$CC template / validate / freeze as above; commit; git tag m8-fresh-clusters-frozen   # before the graph stage runs on it
+$CC template / validate / freeze as above; commit; git tag m8-fresh-clusters-frozen
 ```
 
-Order on Day 4 (ADR-0059 decision 2): the reference is frozen and tagged **before any arm's output is shown on Day 4**.
+L2 (test lecture), only after `m8-canonicaliser-frozen` exists: `record-roles` (Fatima if available), `export`, `template` / `validate` / `freeze`, commit, tag `m8-l2-clusters-frozen`, all before the graph stage runs on it.
+
+Order on Day 4 and the fresh lecture (ADR-0059 decision 2, Amendment 2): each reference is frozen and tagged **before any arm's output is shown on that lecture**.
 
 ## Files
 
