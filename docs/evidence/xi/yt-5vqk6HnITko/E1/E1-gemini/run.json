@@ -2,7 +2,7 @@
  "run_version": 1,
  "harness_version": 8,
  "lecture_id": "yt-5vqk6HnITko",
- "created_at": "2026-12-12T14:00:13Z",
+ "created_at": "2026-12-12T14:06:59Z",
  "comparison": "E1",
  "arm": {
   "name": "E1-gemini",
@@ -838,7 +838,7 @@
   "estimate_over_budget_calls": 0,
   "dropped_relations": 0,
   "calls": 43,
-  "cache_hits": 37,
+  "cache_hits": 43,
   "translation_calls": 0,
   "translation_cache_hits": 0,
   "translation_failed_windows": 0,
@@ -846,16 +846,16 @@
   "dropped_self_relations": 0,
   "dropped_unquoted": 0,
   "tokens": {
-   "prompt": 11285,
-   "output": 673,
+   "prompt": 0,
+   "output": 0,
    "thoughts": 0
   }
  },
  "cost": {
   "measured": false,
-  "wall_s": 80.9716242200002,
+  "wall_s": 0.031057803999829048,
   "translation_wall_s": 0.0,
-  "tokens_per_sec": 8.315555759457363,
+  "tokens_per_sec": null,
   "max_prompt_eval_count": 1969,
   "ollama_ps_at_largest_prompt": null,
   "vram": {
@@ -1902,7 +1902,7 @@
   {
    "kind": "extract",
    "attempt": 2,
-   "cache_hit": false,
+   "cache_hit": true,
    "key": "474ad53cec2e077aec77a5201338b925ad0266f9cbd5749cf5e9fb7f731bc262",
    "error": null,
    "metrics": {
@@ -1930,7 +1930,7 @@
   {
    "kind": "extract",
    "attempt": 1,
-   "cache_hit": false,
+   "cache_hit": true,
    "key": "e02f3488dc8d17d9f33a70c635f849e0ed96e6d6049c9bd9703add0552607ee2",
    "error": null,
    "metrics": {
@@ -1958,7 +1958,7 @@
   {
    "kind": "extract",
    "attempt": 1,
-   "cache_hit": false,
+   "cache_hit": true,
    "key": "a102724bc554e3a6e781a62a4decf85378743485f15dd1ccb53fe6a3edfe7590",
    "error": null,
    "metrics": {
@@ -1986,7 +1986,7 @@
   {
    "kind": "extract",
    "attempt": 1,
-   "cache_hit": false,
+   "cache_hit": true,
    "key": "f8ebe0e62e553499fcb7884bfb4c1da309c1e49ca72c67e9333cda175250b30d",
    "error": null,
    "metrics": {
@@ -2014,7 +2014,7 @@
   {
    "kind": "extract",
    "attempt": 1,
-   "cache_hit": false,
+   "cache_hit": true,
    "key": "3d8f24242f2bdaec481699bfc836e72ce82c51c3dd4417a347cdb0cf05cdd379",
    "error": null,
    "metrics": {
@@ -2042,7 +2042,7 @@
   {
    "kind": "extract",
    "attempt": 1,
-   "cache_hit": false,
+   "cache_hit": true,
    "key": "3a2e8a0271f8af66211b53d6b319c9cccd69b51ad144c72bc715c2ce3e461fd9",
    "error": null,
    "metrics": {

@@ -2,7 +2,7 @@
  "run_version": 1,
  "harness_version": 8,
  "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
- "created_at": "2026-12-12T13:58:54Z",
+ "created_at": "2026-12-12T14:06:59Z",
  "comparison": "E1",
  "arm": {
   "name": "E1-gemini",
@@ -458,7 +458,7 @@
  },
  "cost": {
   "measured": false,
-  "wall_s": 0.014905471000020043,
+  "wall_s": 0.014736730000095122,
   "translation_wall_s": 0.0,
   "tokens_per_sec": null,
   "max_prompt_eval_count": 1915,

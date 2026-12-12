@@ -98,3 +98,12 @@ Gold concepts per window: 0.72 pooled (Day 4 1.25, held-out 0.85, fresh 0.40).
 - A dry pass through the runner (a client that refuses every call) shows the next call needed is the **first attempt of fresh's 17th window**: the first 16 fresh windows are complete, retries included; nothing is half-done.
 - **Windows done: 76 / 108** (Day 4 20/20, held-out 40/40, fresh 16/48). Remaining: **32 fresh windows** plus any retries = 2 more days at 20 calls a day on one key.
 - E1 validity so far (not scores): Day 4 20/20 valid; held-out 37/40 valid. E1 is never adopted (ADR-0060 decision 8); its validity is part of the diagnostic reading.
+
+## E1 progress, day 2 fourth key (2026-12-12, 14:06–14:11 UTC)
+
+- Bilal replaced the API key again (also **free tier**: stopped on `GenerateRequestsPerDayPerProjectPerModel-FreeTier`). Same model `gemini-3.6-flash`.
+- Day 4 and held-out entirely from the cache (20/20 and 43/43 hits; held-out validity unchanged, 37/40). Fresh resumed at its 17th window.
+- HTTP requests: **39** (21 × 200, 18 × 429). 17 of the 429s were per-minute limits passed by the backoff (backoff chains of up to 6 tries); the last was the per-day quota, which stopped the run without retrying. The 21 successes are 21 fresh first attempts, 0 retries.
+- Tokens: 39,060 prompt, 1,849 output, 129 thought (the first thought tokens reported on these E1 calls).
+- Dry pass: the next call needed is the **first attempt of fresh's 38th window**; the first 37 fresh windows are complete.
+- **Windows done: 97 / 108** (Day 4 20/20, held-out 40/40, fresh 37/48). Remaining: **11 fresh windows** plus any retries: one more key's quota or one more day.
