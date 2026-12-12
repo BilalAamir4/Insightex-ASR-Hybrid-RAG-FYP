@@ -107,3 +107,25 @@ Gold concepts per window: 0.72 pooled (Day 4 1.25, held-out 0.85, fresh 0.40).
 - Tokens: 39,060 prompt, 1,849 output, 129 thought (the first thought tokens reported on these E1 calls).
 - Dry pass: the next call needed is the **first attempt of fresh's 38th window**; the first 37 fresh windows are complete.
 - **Windows done: 97 / 108** (Day 4 20/20, held-out 40/40, fresh 37/48). Remaining: **11 fresh windows** plus any retries: one more key's quota or one more day.
+
+## E1 complete, fifth key (2026-12-12) and E1 scores
+
+- Bilal replaced the API key again (free tier). Day 4 and held-out from the cache; fresh finished: 48 windows, 53 calls (38 from the cache), **5 windows retried, 4 recovered, 1 invalid** (duplicate names). HTTP requests this key: 21 (15 × 200, 5 × 429 per-minute and 1 read timeout, all passed by the backoff). Tokens 28,388 prompt / 1,631 output / 0 thought.
+- **E1 is complete: 108/108 windows run, 104/108 valid** (Day 4 20/20, held-out 37/40, fresh 47/48; every invalid window: duplicate concept names after the one retry). Across the whole run: **5 API keys** (all free tier, 20 requests/day each), 2026-12-05 and 2026-12-12; model `gemini-3.6-flash` on every successful call (`modelVersion`); thinking `low`.
+
+| Config | Lecture | Matched / model / gold | P | R | F1 | L1 matched / F1 | Concepts per window |
+|---|---|---|---|---|---|---|---|
+| A (untuned M7, Gemma) | pooled | 22 / 207 / 78 | 0.106 | 0.282 | 0.154 | 23 / 0.161 | 1.92 |
+| | Day 4 | 8 / 25 / 25 | 0.320 | 0.320 | 0.320 | 8 / 0.320 | 1.25 |
+| | held-out | 11 / 103 / 34 | 0.107 | 0.324 | 0.161 | 12 / 0.175 | 2.58 |
+| | fresh | 3 / 79 / 19 | 0.038 | 0.158 | 0.061 | 3 / 0.061 | 1.65 |
+| E1 (Gemini, prompt v2, diagnostic) | pooled | 21 / 152 / 78 | 0.138 | 0.269 | 0.183 | 21 / 0.183 | 1.41 |
+| | Day 4 | 6 / 18 / 25 | 0.333 | 0.240 | 0.279 | 6 / 0.279 | 0.90 |
+| | held-out | 10 / 71 / 34 | 0.141 | 0.294 | 0.190 | 10 / 0.190 | 1.77 |
+| | fresh | 5 / 63 / 19 | 0.079 | 0.263 | 0.122 | 5 / 0.122 | 1.31 |
+
+Gold concepts per window: 0.72 pooled (Day 4 1.25, held-out 0.85, fresh 0.40). Files `score_E1-gemini.json`, `adoption_E1-gemini.json`.
+
+**Adoption: not applicable; E1 is never adopted** (ADR-0060 decision 8; `compare` returns keep_current for that reason). For the record only, the rule's checks against A: valid 104/108 (fail), pooled gain +0.0282 (fail, below 0.03), per-lecture match loss Day 4 −2 and held-out −1 (fail on Day 4), fresh +2.
+
+**What the numbers show (counts, before interpretation):** on the same prompt, input and unit, Gemini proposes fewer concepts than Gemma (152 vs 207; 1.41 vs 1.92 per window, still about twice gold's 0.72), matches one fewer (21 vs 22: −2 Day 4, −1 held-out, +2 fresh), and is less often valid (104 vs 108). Its pooled F1 (0.183) is within 0.002 of Gemma with prompt v5 (E2, 0.185). The interpretation (is the local model the ceiling?) belongs to the round's final report.

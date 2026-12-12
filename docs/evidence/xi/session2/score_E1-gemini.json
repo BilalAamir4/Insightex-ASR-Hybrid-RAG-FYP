@@ -1,0 +1,780 @@
+{
+ "score_version": 1,
+ "name": "E1-gemini",
+ "rule": "ADR-0048 string rule, one-to-one, no adjudication; micro over the pooled dev windows (ADR-0060 decision 5)",
+ "valid": false,
+ "windows": 108,
+ "pooled": {
+  "tp": 21,
+  "pred": 152,
+  "ref": 78,
+  "precision": 0.13815789473684212,
+  "recall": 0.2692307692307692,
+  "f1": 0.1826086956521739
+ },
+ "concepts_per_window": {
+  "model": 1.4074074074074074,
+  "gold": 0.7222222222222222
+ },
+ "lectures": {
+  "day4": {
+   "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+   "run_dir": "docs/evidence/xi/sha256-de27cb67c2acbedebd0c2c7416932b8a/E1/E1-gemini",
+   "extraction_sha256": "561ecb39d5bda95837b988f43be14622a2a5b69a3aaeadfbc2f0b660f5b914cf",
+   "run_sha256": "fd6d889e7124e46c293a9c569dee8bdac95f5637ba82667c4cdeed2282dd1a86",
+   "valid": true,
+   "invalid_windows": 0,
+   "retried_windows": 0,
+   "windows": 20,
+   "string_rule": {
+    "tp": 6,
+    "pred": 18,
+    "ref": 25,
+    "precision": 0.3333333333333333,
+    "recall": 0.24,
+    "f1": 0.27906976744186046
+   },
+   "concepts_per_window": {
+    "model": 0.9,
+    "gold": 1.25
+   },
+   "per_window": [
+    {
+     "window_index": 2,
+     "tp": 1,
+     "pred": 1,
+     "ref": 1
+    },
+    {
+     "window_index": 4,
+     "tp": 1,
+     "pred": 2,
+     "ref": 1
+    },
+    {
+     "window_index": 8,
+     "tp": 0,
+     "pred": 1,
+     "ref": 1
+    },
+    {
+     "window_index": 9,
+     "tp": 0,
+     "pred": 1,
+     "ref": 2
+    },
+    {
+     "window_index": 11,
+     "tp": 0,
+     "pred": 1,
+     "ref": 1
+    },
+    {
+     "window_index": 13,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 16,
+     "tp": 0,
+     "pred": 1,
+     "ref": 3
+    },
+    {
+     "window_index": 17,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 19,
+     "tp": 0,
+     "pred": 1,
+     "ref": 2
+    },
+    {
+     "window_index": 21,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 1,
+     "tp": 1,
+     "pred": 1,
+     "ref": 1
+    },
+    {
+     "window_index": 6,
+     "tp": 1,
+     "pred": 2,
+     "ref": 1
+    },
+    {
+     "window_index": 7,
+     "tp": 1,
+     "pred": 1,
+     "ref": 1
+    },
+    {
+     "window_index": 10,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 12,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 14,
+     "tp": 1,
+     "pred": 2,
+     "ref": 2
+    },
+    {
+     "window_index": 15,
+     "tp": 0,
+     "pred": 1,
+     "ref": 1
+    },
+    {
+     "window_index": 18,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 20,
+     "tp": 0,
+     "pred": 1,
+     "ref": 1
+    },
+    {
+     "window_index": 22,
+     "tp": 0,
+     "pred": 2,
+     "ref": 1
+    }
+   ],
+   "lenient": {
+    "tp": 6,
+    "pred": 18,
+    "ref": 25,
+    "extra_over_string_rule": 0,
+    "precision": 0.3333333333333333,
+    "recall": 0.24,
+    "f1": 0.27906976744186046
+   }
+  },
+  "heldout": {
+   "lecture_id": "yt-5vqk6HnITko",
+   "run_dir": "docs/evidence/xi/yt-5vqk6HnITko/E1/E1-gemini",
+   "extraction_sha256": "d3238d366ce9bb041181774baa4d796ca4470b5bb76ab9e782d37444615e282f",
+   "run_sha256": "c86a41d4e2ebf13d9d4db000913e5e4d808984c89821b714dacf0b809cc516db",
+   "valid": false,
+   "invalid_windows": 3,
+   "retried_windows": 0,
+   "windows": 40,
+   "string_rule": {
+    "tp": 10,
+    "pred": 71,
+    "ref": 34,
+    "precision": 0.14084507042253522,
+    "recall": 0.29411764705882354,
+    "f1": 0.19047619047619047
+   },
+   "concepts_per_window": {
+    "model": 1.775,
+    "gold": 0.85
+   },
+   "per_window": [
+    {
+     "window_index": 2,
+     "tp": 0,
+     "pred": 0,
+     "ref": 0
+    },
+    {
+     "window_index": 5,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 10,
+     "tp": 0,
+     "pred": 4,
+     "ref": 1
+    },
+    {
+     "window_index": 14,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 19,
+     "tp": 1,
+     "pred": 5,
+     "ref": 1
+    },
+    {
+     "window_index": 26,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 31,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 36,
+     "tp": 0,
+     "pred": 2,
+     "ref": 1
+    },
+    {
+     "window_index": 38,
+     "tp": 0,
+     "pred": 4,
+     "ref": 1
+    },
+    {
+     "window_index": 43,
+     "tp": 1,
+     "pred": 3,
+     "ref": 1
+    },
+    {
+     "window_index": 0,
+     "tp": 0,
+     "pred": 3,
+     "ref": 0
+    },
+    {
+     "window_index": 1,
+     "tp": 1,
+     "pred": 3,
+     "ref": 1
+    },
+    {
+     "window_index": 3,
+     "tp": 1,
+     "pred": 1,
+     "ref": 1
+    },
+    {
+     "window_index": 6,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 7,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 8,
+     "tp": 1,
+     "pred": 1,
+     "ref": 1
+    },
+    {
+     "window_index": 9,
+     "tp": 0,
+     "pred": 1,
+     "ref": 1
+    },
+    {
+     "window_index": 12,
+     "tp": 1,
+     "pred": 1,
+     "ref": 1
+    },
+    {
+     "window_index": 13,
+     "tp": 1,
+     "pred": 2,
+     "ref": 1
+    },
+    {
+     "window_index": 15,
+     "tp": 0,
+     "pred": 2,
+     "ref": 1
+    },
+    {
+     "window_index": 17,
+     "tp": 0,
+     "pred": 3,
+     "ref": 0
+    },
+    {
+     "window_index": 18,
+     "tp": 0,
+     "pred": 5,
+     "ref": 0
+    },
+    {
+     "window_index": 20,
+     "tp": 1,
+     "pred": 3,
+     "ref": 1
+    },
+    {
+     "window_index": 21,
+     "tp": 1,
+     "pred": 6,
+     "ref": 1
+    },
+    {
+     "window_index": 23,
+     "tp": 1,
+     "pred": 2,
+     "ref": 1
+    },
+    {
+     "window_index": 24,
+     "tp": 0,
+     "pred": 4,
+     "ref": 1
+    },
+    {
+     "window_index": 25,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 27,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 29,
+     "tp": 0,
+     "pred": 3,
+     "ref": 1
+    },
+    {
+     "window_index": 30,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 32,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 33,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 35,
+     "tp": 0,
+     "pred": 3,
+     "ref": 1
+    },
+    {
+     "window_index": 37,
+     "tp": 0,
+     "pred": 3,
+     "ref": 0
+    },
+    {
+     "window_index": 39,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 40,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 42,
+     "tp": 0,
+     "pred": 2,
+     "ref": 1
+    },
+    {
+     "window_index": 44,
+     "tp": 0,
+     "pred": 3,
+     "ref": 1
+    },
+    {
+     "window_index": 45,
+     "tp": 0,
+     "pred": 2,
+     "ref": 1
+    },
+    {
+     "window_index": 47,
+     "tp": 0,
+     "pred": 0,
+     "ref": 0
+    }
+   ],
+   "lenient": {
+    "tp": 10,
+    "pred": 71,
+    "ref": 34,
+    "extra_over_string_rule": 0,
+    "precision": 0.14084507042253522,
+    "recall": 0.29411764705882354,
+    "f1": 0.19047619047619047
+   }
+  },
+  "fresh": {
+   "lecture_id": "yt-YyXP7yCfOIU",
+   "run_dir": "docs/evidence/xi/yt-YyXP7yCfOIU/E1/E1-gemini",
+   "extraction_sha256": "6c2b403a74f8bea32008fe0a40f293b2c206b5158312cb2c69321520cf717dc8",
+   "run_sha256": "59e04484ffeb31ca3e404326e6f3565ad1698bbbf96487ccbf1c1b180ef17c14",
+   "valid": false,
+   "invalid_windows": 1,
+   "retried_windows": 4,
+   "windows": 48,
+   "string_rule": {
+    "tp": 5,
+    "pred": 63,
+    "ref": 19,
+    "precision": 0.07936507936507936,
+    "recall": 0.2631578947368421,
+    "f1": 0.12195121951219512
+   },
+   "concepts_per_window": {
+    "model": 1.3125,
+    "gold": 0.3958333333333333
+   },
+   "per_window": [
+    {
+     "window_index": 3,
+     "tp": 0,
+     "pred": 1,
+     "ref": 0
+    },
+    {
+     "window_index": 7,
+     "tp": 0,
+     "pred": 2,
+     "ref": 1
+    },
+    {
+     "window_index": 9,
+     "tp": 0,
+     "pred": 1,
+     "ref": 1
+    },
+    {
+     "window_index": 18,
+     "tp": 0,
+     "pred": 3,
+     "ref": 0
+    },
+    {
+     "window_index": 19,
+     "tp": 0,
+     "pred": 2,
+     "ref": 0
+    },
+    {
+     "window_index": 26,
+     "tp": 0,
+     "pred": 0,
+     "ref": 0
+    },
+    {
+     "window_index": 30,
+     "tp": 0,
+     "pred": 0,
+     "ref": 0
+    },
+    {
+     "window_index": 34,
+     "tp": 0,
+     "pred": 0,
+     "ref": 0
+    },
+    {
+     "window_index": 40,
+     "tp": 0,
+     "pred": 2,
+     "ref": 0
+    },
+    {
+     "window_index": 43,
+     "tp": 0,
+     "pred": 1,
+     "ref": 1
+    },
+    {
+     "window_index": 0,
+     "tp": 1,
+     "pred": 3,
+     "ref": 1
+    },
+    {
+     "window_index": 1,
+     "tp": 1,
+     "pred": 4,
+     "ref": 1
+    },
+    {
+     "window_index": 2,
+     "tp": 1,
+     "pred": 4,
+     "ref": 1
+    },
+    {
+     "window_index": 4,
+     "tp": 0,
+     "pred": 1,
+     "ref": 1
+    },
+    {
+     "window_index": 5,
+     "tp": 1,
+     "pred": 2,
+     "ref": 1
+    },
+    {
+     "window_index": 6,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 8,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 10,
+     "tp": 0,
+     "pred": 1,
+     "ref": 1
+    },
+    {
+     "window_index": 11,
+     "tp": 1,
+     "pred": 3,
+     "ref": 1
+    },
+    {
+     "window_index": 12,
+     "tp": 0,
+     "pred": 2,
+     "ref": 1
+    },
+    {
+     "window_index": 13,
+     "tp": 0,
+     "pred": 1,
+     "ref": 1
+    },
+    {
+     "window_index": 14,
+     "tp": 0,
+     "pred": 2,
+     "ref": 1
+    },
+    {
+     "window_index": 15,
+     "tp": 0,
+     "pred": 2,
+     "ref": 1
+    },
+    {
+     "window_index": 16,
+     "tp": 0,
+     "pred": 1,
+     "ref": 1
+    },
+    {
+     "window_index": 17,
+     "tp": 0,
+     "pred": 0,
+     "ref": 0
+    },
+    {
+     "window_index": 20,
+     "tp": 0,
+     "pred": 1,
+     "ref": 0
+    },
+    {
+     "window_index": 21,
+     "tp": 0,
+     "pred": 0,
+     "ref": 0
+    },
+    {
+     "window_index": 22,
+     "tp": 0,
+     "pred": 0,
+     "ref": 0
+    },
+    {
+     "window_index": 23,
+     "tp": 0,
+     "pred": 2,
+     "ref": 0
+    },
+    {
+     "window_index": 24,
+     "tp": 0,
+     "pred": 1,
+     "ref": 0
+    },
+    {
+     "window_index": 25,
+     "tp": 0,
+     "pred": 1,
+     "ref": 0
+    },
+    {
+     "window_index": 27,
+     "tp": 0,
+     "pred": 0,
+     "ref": 0
+    },
+    {
+     "window_index": 28,
+     "tp": 0,
+     "pred": 4,
+     "ref": 0
+    },
+    {
+     "window_index": 29,
+     "tp": 0,
+     "pred": 0,
+     "ref": 0
+    },
+    {
+     "window_index": 31,
+     "tp": 0,
+     "pred": 2,
+     "ref": 1
+    },
+    {
+     "window_index": 32,
+     "tp": 0,
+     "pred": 0,
+     "ref": 1
+    },
+    {
+     "window_index": 33,
+     "tp": 0,
+     "pred": 2,
+     "ref": 0
+    },
+    {
+     "window_index": 35,
+     "tp": 0,
+     "pred": 1,
+     "ref": 0
+    },
+    {
+     "window_index": 36,
+     "tp": 0,
+     "pred": 2,
+     "ref": 0
+    },
+    {
+     "window_index": 37,
+     "tp": 0,
+     "pred": 1,
+     "ref": 0
+    },
+    {
+     "window_index": 38,
+     "tp": 0,
+     "pred": 2,
+     "ref": 0
+    },
+    {
+     "window_index": 39,
+     "tp": 0,
+     "pred": 1,
+     "ref": 0
+    },
+    {
+     "window_index": 41,
+     "tp": 0,
+     "pred": 2,
+     "ref": 0
+    },
+    {
+     "window_index": 42,
+     "tp": 0,
+     "pred": 1,
+     "ref": 0
+    },
+    {
+     "window_index": 44,
+     "tp": 0,
+     "pred": 0,
+     "ref": 0
+    },
+    {
+     "window_index": 45,
+     "tp": 0,
+     "pred": 2,
+     "ref": 0
+    },
+    {
+     "window_index": 46,
+     "tp": 0,
+     "pred": 0,
+     "ref": 0
+    },
+    {
+     "window_index": 47,
+     "tp": 0,
+     "pred": 0,
+     "ref": 0
+    }
+   ],
+   "lenient": {
+    "tp": 5,
+    "pred": 63,
+    "ref": 19,
+    "extra_over_string_rule": 0,
+    "precision": 0.07936507936507936,
+    "recall": 0.2631578947368421,
+    "f1": 0.12195121951219512
+   }
+  }
+ },
+ "pooled_lenient": {
+  "tp": 21,
+  "pred": 152,
+  "ref": 78,
+  "precision": 0.13815789473684212,
+  "recall": 0.2692307692307692,
+  "f1": 0.1826086956521739
+ },
+ "lenient_rule": {
+  "method": "lexical",
+  "version": 1
+ }
+}

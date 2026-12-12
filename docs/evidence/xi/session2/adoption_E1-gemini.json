@@ -1,0 +1,31 @@
+{
+ "rule": {
+  "min_pooled_f1_gain": 0.03,
+  "max_lecture_tp_loss": 1,
+  "max_pooled_recall_drop": null,
+  "require_all_valid": true
+ },
+ "rule_status": "approved",
+ "current": "A-baseline",
+ "candidate": "E1-gemini",
+ "pooled_f1_gain": 0.028222730739893204,
+ "lecture_f1_drop": {
+  "day4": 0.040930232558139545,
+  "heldout": -0.02989224887035105,
+  "fresh": -0.06072672971627675
+ },
+ "lecture_tp_loss": {
+  "day4": 2,
+  "heldout": 1,
+  "fresh": -2
+ },
+ "pooled_recall_drop": 0.01282051282051283,
+ "checks": {
+  "all_valid": false,
+  "pooled_f1_gain": false,
+  "no_lecture_loses_matches": false,
+  "pooled_recall": true
+ },
+ "decision": "keep_current",
+ "reason": "E1 (Gemini) is a diagnostic and is never adopted"
+}

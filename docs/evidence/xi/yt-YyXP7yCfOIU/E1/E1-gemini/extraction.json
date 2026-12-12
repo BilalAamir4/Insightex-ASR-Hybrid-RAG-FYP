@@ -1,0 +1,1069 @@
+{
+ "schema_version": 1,
+ "lecture_id": "yt-YyXP7yCfOIU",
+ "producer": {
+  "kind": "model",
+  "name": "xi E1-gemini (gemini-3.6-flash)"
+ },
+ "windows": [
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 0,
+    "start_s": 0.0,
+    "end_s": 30.0
+   },
+   "concepts": [
+    {
+     "label": "supervised learning",
+     "aliases": [
+      "سوپروائز",
+      "سوپروائز لرنگ"
+     ]
+    },
+    {
+     "label": "unsupervised learning",
+     "aliases": [
+      "انسوپروائز"
+     ]
+    },
+    {
+     "label": "reinforcement learning",
+     "aliases": [
+      "رینفورسمنٹ لرنگ"
+     ]
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 1,
+    "start_s": 30.0,
+    "end_s": 60.0
+   },
+   "concepts": [
+    {
+     "label": "supervised learning",
+     "aliases": [
+      "سوپروائز"
+     ]
+    },
+    {
+     "label": "unsupervised learning",
+     "aliases": [
+      "انسوپروائز الگوریدم"
+     ]
+    },
+    {
+     "label": "clustering",
+     "aliases": [
+      "کلسٹرنگ"
+     ]
+    },
+    {
+     "label": "k-means clustering",
+     "aliases": [
+      "کی مینس کلسٹرنگ"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "head": "k-means clustering",
+     "type": "example_of",
+     "tail": "clustering"
+    },
+    {
+     "head": "clustering",
+     "type": "part_of",
+     "tail": "unsupervised learning"
+    }
+   ],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 2,
+    "start_s": 60.0,
+    "end_s": 90.0
+   },
+   "concepts": [
+    {
+     "label": "clustering",
+     "aliases": [
+      "کلسٹرنگ"
+     ]
+    },
+    {
+     "label": "document classification",
+     "aliases": [
+      "ڈاکیمنٹ کلاسیفیکشن"
+     ]
+    },
+    {
+     "label": "fraud detection",
+     "aliases": [
+      "فراڈ ڈیٹیکشن"
+     ]
+    },
+    {
+     "label": "k-means",
+     "aliases": [
+      "کیمینز الگوریزم"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "head": "clustering",
+     "type": "prerequisite_of",
+     "tail": "document classification"
+    },
+    {
+     "head": "clustering",
+     "type": "prerequisite_of",
+     "tail": "fraud detection"
+    }
+   ],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 3,
+    "start_s": 90.0,
+    "end_s": 120.0
+   },
+   "concepts": [
+    {
+     "label": "clustering",
+     "aliases": [
+      "کلسٹر"
+     ]
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 4,
+    "start_s": 120.0,
+    "end_s": 150.0
+   },
+   "concepts": [
+    {
+     "label": "k-means",
+     "aliases": [
+      "کیمینز"
+     ]
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 5,
+    "start_s": 150.0,
+    "end_s": 180.0
+   },
+   "concepts": [
+    {
+     "label": "centroid",
+     "aliases": [
+      "سینٹرڈ"
+     ]
+    },
+    {
+     "label": "k-means clustering",
+     "aliases": []
+    }
+   ],
+   "relations": [
+    {
+     "head": "centroid",
+     "type": "part_of",
+     "tail": "k-means clustering"
+    }
+   ],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 7,
+    "start_s": 210.0,
+    "end_s": 240.0
+   },
+   "concepts": [
+    {
+     "label": "cluster",
+     "aliases": []
+    },
+    {
+     "label": "centroid",
+     "aliases": [
+      "center of gravity"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "head": "centroid",
+     "type": "part_of",
+     "tail": "cluster"
+    }
+   ],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 8,
+    "start_s": 240.0,
+    "end_s": 270.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 9,
+    "start_s": 270.0,
+    "end_s": 300.0
+   },
+   "concepts": [
+    {
+     "label": "clustering",
+     "aliases": [
+      "cluster"
+     ]
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 10,
+    "start_s": 300.0,
+    "end_s": 330.0
+   },
+   "concepts": [
+    {
+     "label": "elbow method",
+     "aliases": [
+      "elbow technique"
+     ]
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 11,
+    "start_s": 330.0,
+    "end_s": 360.0
+   },
+   "concepts": [
+    {
+     "label": "elbow method",
+     "aliases": [
+      "elbow technique"
+     ]
+    },
+    {
+     "label": "sum of squared errors",
+     "aliases": [
+      "sum of squared error"
+     ]
+    },
+    {
+     "label": "centroid",
+     "aliases": []
+    }
+   ],
+   "relations": [
+    {
+     "head": "sum of squared errors",
+     "type": "part_of",
+     "tail": "elbow method"
+    }
+   ],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 12,
+    "start_s": 360.0,
+    "end_s": 390.0
+   },
+   "concepts": [
+    {
+     "label": "centroid",
+     "aliases": []
+    },
+    {
+     "label": "sum of squared errors",
+     "aliases": [
+      "sum of squared error"
+     ]
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 13,
+    "start_s": 390.0,
+    "end_s": 420.0
+   },
+   "concepts": [
+    {
+     "label": "sum of squared errors",
+     "aliases": [
+      "sum of squared error",
+      "ssc"
+     ]
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 14,
+    "start_s": 420.0,
+    "end_s": 450.0
+   },
+   "concepts": [
+    {
+     "label": "sum of squared error",
+     "aliases": []
+    },
+    {
+     "label": "elbow method",
+     "aliases": [
+      "elbow",
+      "plot"
+     ]
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 15,
+    "start_s": 450.0,
+    "end_s": 480.0
+   },
+   "concepts": [
+    {
+     "label": "elbow method",
+     "aliases": [
+      "elbow"
+     ]
+    },
+    {
+     "label": "k-means",
+     "aliases": [
+      "k means algorithm"
+     ]
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 16,
+    "start_s": 480.0,
+    "end_s": 510.0
+   },
+   "concepts": [
+    {
+     "label": "k-means clustering",
+     "aliases": [
+      "k means"
+     ]
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 17,
+    "start_s": 510.0,
+    "end_s": 540.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 18,
+    "start_s": 540.0,
+    "end_s": 570.0
+   },
+   "concepts": [
+    {
+     "label": "data visualization",
+     "aliases": []
+    },
+    {
+     "label": "data cleaning",
+     "aliases": []
+    },
+    {
+     "label": "scatter plot",
+     "aliases": []
+    }
+   ],
+   "relations": [],
+   "important": true,
+   "cue": "Teacher explicitly emphasizes that data visualization and data cleaning are very important in machine learning.",
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 19,
+    "start_s": 570.0,
+    "end_s": 600.0
+   },
+   "concepts": [
+    {
+     "label": "scatter plot",
+     "aliases": []
+    },
+    {
+     "label": "k-means",
+     "aliases": []
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 20,
+    "start_s": 600.0,
+    "end_s": 630.0
+   },
+   "concepts": [
+    {
+     "label": "k-means clustering",
+     "aliases": [
+      "k-means"
+     ]
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 21,
+    "start_s": 630.0,
+    "end_s": 660.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 22,
+    "start_s": 660.0,
+    "end_s": 690.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 23,
+    "start_s": 690.0,
+    "end_s": 720.0
+   },
+   "concepts": [
+    {
+     "label": "centroid",
+     "aliases": [
+      "cluster center",
+      "cluster centers"
+     ]
+    },
+    {
+     "label": "k-means",
+     "aliases": [
+      "key means"
+     ]
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 24,
+    "start_s": 720.0,
+    "end_s": 750.0
+   },
+   "concepts": [
+    {
+     "label": "scatter plot",
+     "aliases": []
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 25,
+    "start_s": 750.0,
+    "end_s": 780.0
+   },
+   "concepts": [
+    {
+     "label": "scatter plot",
+     "aliases": []
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 26,
+    "start_s": 780.0,
+    "end_s": 810.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 27,
+    "start_s": 810.0,
+    "end_s": 840.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 28,
+    "start_s": 840.0,
+    "end_s": 870.0
+   },
+   "concepts": [
+    {
+     "label": "feature scaling",
+     "aliases": [
+      "scaling"
+     ]
+    },
+    {
+     "label": "clustering",
+     "aliases": []
+    },
+    {
+     "label": "data preprocessing",
+     "aliases": [
+      "pre-processing"
+     ]
+    },
+    {
+     "label": "min-max scaler",
+     "aliases": [
+      "minmax scalar"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "head": "min-max scaler",
+     "type": "example_of",
+     "tail": "feature scaling"
+    }
+   ],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 29,
+    "start_s": 870.0,
+    "end_s": 900.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 30,
+    "start_s": 900.0,
+    "end_s": 930.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 31,
+    "start_s": 930.0,
+    "end_s": 960.0
+   },
+   "concepts": [
+    {
+     "label": "min-max feature scaling",
+     "aliases": [
+      "minmax scalar"
+     ]
+    },
+    {
+     "label": "normalization",
+     "aliases": [
+      "normalize"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "head": "normalization",
+     "type": "part_of",
+     "tail": "min-max feature scaling"
+    }
+   ],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 32,
+    "start_s": 960.0,
+    "end_s": 990.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 33,
+    "start_s": 990.0,
+    "end_s": 1020.0
+   },
+   "concepts": [
+    {
+     "label": "scatter plot",
+     "aliases": []
+    },
+    {
+     "label": "k-means",
+     "aliases": [
+      "k-means کا algorithm"
+     ]
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 34,
+    "start_s": 1020.0,
+    "end_s": 1050.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 35,
+    "start_s": 1050.0,
+    "end_s": 1080.0
+   },
+   "concepts": [
+    {
+     "label": "scatter plot",
+     "aliases": []
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 36,
+    "start_s": 1080.0,
+    "end_s": 1110.0
+   },
+   "concepts": [
+    {
+     "label": "centroid",
+     "aliases": [
+      "centroids",
+      "cluster کے center"
+     ]
+    },
+    {
+     "label": "scatter plot",
+     "aliases": []
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 37,
+    "start_s": 1110.0,
+    "end_s": 1140.0
+   },
+   "concepts": [
+    {
+     "label": "data visualization",
+     "aliases": [
+      "visualization"
+     ]
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 38,
+    "start_s": 1140.0,
+    "end_s": 1170.0
+   },
+   "concepts": [
+    {
+     "label": "elbow plot",
+     "aliases": []
+    },
+    {
+     "label": "sum of squared errors",
+     "aliases": [
+      "sum of squared error",
+      "ssc"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "head": "sum of squared errors",
+     "type": "part_of",
+     "tail": "elbow plot"
+    }
+   ],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 39,
+    "start_s": 1170.0,
+    "end_s": 1200.0
+   },
+   "concepts": [
+    {
+     "label": "k-means clustering",
+     "aliases": [
+      "k means"
+     ]
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 40,
+    "start_s": 1200.0,
+    "end_s": 1230.0
+   },
+   "concepts": [
+    {
+     "label": "k-means clustering",
+     "aliases": [
+      "k means model"
+     ]
+    },
+    {
+     "label": "inertia",
+     "aliases": [
+      "km dot inertia"
+     ]
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 41,
+    "start_s": 1230.0,
+    "end_s": 1260.0
+   },
+   "concepts": [
+    {
+     "label": "sum of squared errors",
+     "aliases": [
+      "error sum of square error",
+      "sum of square error",
+      "sum of squared error"
+     ]
+    },
+    {
+     "label": "inertia",
+     "aliases": []
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 42,
+    "start_s": 1260.0,
+    "end_s": 1290.0
+   },
+   "concepts": [
+    {
+     "label": "sum of squared errors",
+     "aliases": [
+      "sum of squared error",
+      "squared error",
+      "sse"
+     ]
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 43,
+    "start_s": 1290.0,
+    "end_s": 1320.0
+   },
+   "concepts": [
+    {
+     "label": "elbow method",
+     "aliases": [
+      "elbow plot"
+     ]
+    }
+   ],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 44,
+    "start_s": 1320.0,
+    "end_s": 1350.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 45,
+    "start_s": 1350.0,
+    "end_s": 1380.0
+   },
+   "concepts": [
+    {
+     "label": "elbow plot",
+     "aliases": []
+    },
+    {
+     "label": "cluster analysis",
+     "aliases": [
+      "clustering"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "head": "elbow plot",
+     "type": "part_of",
+     "tail": "cluster analysis"
+    }
+   ],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 46,
+    "start_s": 1380.0,
+    "end_s": 1410.0
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  },
+  {
+   "window": {
+    "lecture_id": "yt-YyXP7yCfOIU",
+    "window_index": 47,
+    "start_s": 1410.0,
+    "end_s": 1439.846
+   },
+   "concepts": [],
+   "relations": [],
+   "important": false,
+   "cue": null,
+   "is_recap": false
+  }
+ ]
+}
