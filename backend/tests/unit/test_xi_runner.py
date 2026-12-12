@@ -112,8 +112,10 @@ def test_api_arm_never_fresh_and_unset_arm_refused():
     cfg, s = load_xi_config(), load_settings()
     with pytest.raises(xr.XiError, match="fresh"):
         xr.make_context(s, cfg, cfg.arm("E1-gemini"), Fake(lambda i, a: ""), fresh=True)
+    e3 = cfg.arm("E3-context")
+    assert (e3.prompt, e3.schema_, e3.context) == ("v2", 1, "previous")  # on A (E2 not adopted)
     with pytest.raises(xr.XiError, match="unset"):
-        xr.load_arm_prompts(s, cfg, cfg.arm("E3-context"), allow_draft=True)
+        xr.load_arm_prompts(s, cfg, e3.model_copy(update={"prompt": None}), allow_draft=True)
 
 
 def test_scored_run_refused_until_adr_accepted(capsys, monkeypatch):

@@ -52,6 +52,24 @@ class GeminiError(RuntimeError):
     """A Gemini call failed for a reason that is not about the window (auth, bad request, retries used up)."""
 
 
+class GeminiQuotaExhausted(GeminiError):
+    """HTTP 429 naming a per-day quota: no retry can succeed before the reset, so the run stops at once (every reply
+    already received stays in the reply cache, and a later run resumes from it)."""
+
+
+def _daily_quota(r: httpx.Response) -> str | None:
+    """The quotaId of a 429's per-day quota violation (e.g. GenerateRequestsPerDayPerProjectPerModel-FreeTier)."""
+    try:
+        details = (r.json().get("error") or {}).get("details") or []
+    except ValueError:
+        return None
+    for d in details:
+        for v in d.get("violations") or []:
+            if "PerDay" in str(v.get("quotaId", "")):
+                return str(v["quotaId"])
+    return None
+
+
 def read_api_key(env_name: str, environ: dict[str, str] | None = None, dotenv: Path | None = None) -> str:
     """The key from the environment, else from `NAME=value` in the repo-root .env. Raises GeminiError if absent."""
     environ = os.environ if environ is None else environ
@@ -188,6 +206,8 @@ class GeminiModelClient:
             if status is not None:
                 last_error = f"HTTP {status}: {_error_message(r)}"
             self._log(model, http_attempt, status, wall, None, last_error)
+            if status == 429 and (quota := _daily_quota(r)):
+                raise GeminiQuotaExhausted(f"Gemini daily quota used up ({quota}); stopped without retrying")
             if status is not None and status not in RETRYABLE_STATUS:
                 raise GeminiError(f"Gemini {last_error}")
             if http_attempt <= self.cfg.transport_retries:

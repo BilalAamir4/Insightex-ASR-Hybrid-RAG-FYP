@@ -166,6 +166,18 @@ No pooled recall guard (not chosen). E1 (Gemini) is never adopted, whatever its 
 - `scripts/git-hooks/pre-commit` → `scripts/check_staged_secrets.py`: refuses a commit that stages a `.env` file or adds a line that looks like a Google API key, an `sk-` key or a long value assigned to a key/secret/token/password name. It prints file and line only. Tested (`backend/tests/unit/test_check_staged_secrets.py`) and checked live with a throwaway fake key (refused, exit 1).
 - The key is sent only in the `x-goog-api-key` header, never in a URL, a log or an error message (tested).
 
+### 10. Results record (appended as the round runs; the decisions above are unchanged)
+
+- **E2 (2026-12-05): not adopted, "keep A", exactly as the approved rule gives it** (Bilal, 2026-12-05; no post-hoc change to the validity or retry policy).
+  - E2 raised pooled string-rule F1 by **+0.0304** (0.154 → 0.185), almost all of it on the held-out lecture (0.161 → 0.220), by cutting **36 model concepts with no lost match** (207 → 171 model concepts, 22 → 23 matched).
+  - It failed only the 100%-valid check: **107/108 windows valid**; one fresh window gave a duplicate concept name on both attempts.
+  - **All figures are tuned-on-dev numbers** (decision 5).
+  - A duplicate-name dedupe rule may be proposed later as a separate, separately decided change; it is not adopted in this round.
+- **E3 runs on A** (prompt v2, schema v1, the frozen C4 previous-window block `m7_context_block_v1.txt` `3132e2f9…`, the production self-relation drop of decision 3) (Bilal, 2026-12-05).
+- **E3 (2026-12-12): not adopted, "keep A"** (rule applied mechanically). With the previous-window block, Gemma proposed **45 more concepts (207 → 252) and matched none more (22)**: pooled string-rule F1 0.154 → 0.133 (−0.021); every lecture lower (Day 4 0.320 → 0.286, held-out 0.161 → 0.147, fresh 0.061 → 0.048), no lecture lost a match. **107/108 valid** (one held-out window: duplicate concept names on both attempts; 4 windows needed the retry, 3 recovered). The self-relation drop fired twice (ADR-0053's C4 failure mode, now handled). Tuned-on-dev numbers.
+- **The round's adopted configuration is therefore A**, unchanged (the production M7 configuration), pending only E1's diagnostic reading.
+- **E1 runs on the free tier** (Bilal, 2026-12-12): 20 requests per day for `gemini-3.6-flash`, resuming from the reply cache each day; the client stops at the first per-day-quota 429 without retrying. E1 is not scored until all 108 windows are done. Its run order departs from decision 1 (E2 and E3 ran first) because E1 was quota-bound; E1 is context, not a gate, so no decision depends on the order.
+
 ## Alternatives considered
 
 - **Keep the held-out lecture used up and label a new test lecture.** Gives an untuned figure. Rejected by Bilal for this round (time); the cost is that every new number is tuned-on-dev.

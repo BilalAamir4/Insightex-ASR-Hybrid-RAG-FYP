@@ -54,4 +54,4 @@ arms:
   - {name: A-baseline, experiment: A, provider: ollama, model: "gemma4:e4b", prompt: v2, schema: 1, context: none}
   - {name: E1-gemini, experiment: E1, provider: gemini, model: null, prompt: v2, schema: 1, context: none}  # model: gemini.model
   - {name: E2-v5, experiment: E2, provider: ollama, model: "gemma4:e4b", prompt: v5, schema: 2, context: none}
-  - {name: E3-context, experiment: E3, provider: ollama, model: "gemma4:e4b", prompt: null, schema: null, context: previous}
+  - {name: E3-context, experiment: E3, provider: ollama, model: "gemma4:e4b", prompt: v2, schema: 1, context: previous}  # on A: E2 not adopted (Bilal 2026-12-05)

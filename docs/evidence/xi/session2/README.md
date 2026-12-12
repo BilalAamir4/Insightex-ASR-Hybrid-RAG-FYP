@@ -4,7 +4,7 @@ Branch `xi-s2-e1-e2` (from `xi-s1-plan-adapters` at `7903be5`). Dev set: the 108
 
 ## E1 (Gemini `gemini-3.6-flash`, prompt v2): NOT complete (2026-12-05)
 
-- The key is on the **free tier: 20 generate requests per day per model** (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`, quotaValue 20, retryDelay 53,402 s at 17:10 UTC). Today's 20 were used by the smoke tests (5) and 16 E1 calls (all Day 4) before HTTP 429.
+- The key is on the **free tier: 20 generate requests per day per model** (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`, quotaValue 20, retryDelay 53,402 s at 17:10 UTC). That day's 20 were used by the smoke tests (5 on 3.6-flash, earlier) and 16 E1 calls before HTTP 429. **Correction (2026-12-12, from the reply cache):** the 16 were 15 Day 4 windows and 1 fresh window, not 16 Day 4 windows as first written.
 - No E1 evidence was written (each lecture's run stopped at the first 429). The 16 successful replies are in the response cache, so a later `run --arm E1-gemini` reuses them (no new call, same replies).
 - To finish: 92 calls left = 5 more free-tier days at 20/day (well before 2026-12-31), or a paid key (cost under $1 at the estimate in Session 1; content then not used by Google).
 - **Order departure:** ADR-0060 decision 1 runs E1 before E2. E2 was run first because E1 was blocked; E1 is context, not a gate, so E2's decision does not depend on it.
@@ -45,3 +45,39 @@ Files: `score_A-baseline.json`, `score_E2-v5.json`, `adoption_E2-v5.json`.
 | No lecture loses more than one matched concept | pass (Day 4 0, held-out +1, fresh 0) |
 
 `decision: keep_current`. E3 therefore runs on top of A (prompt v2, schema v1), unless Bilal decides otherwise.
+
+## E1 progress, day 2 (2026-12-12, free tier, Bilal's decision)
+
+- Client change first: a 429 naming a per-day quota now stops the run at once (`GeminiQuotaExhausted`, no backoff retries); per-minute 429s are still retried with backoff (tests in `backend/tests/unit/test_xi_gemini.py`).
+- Run order as before: Day 4, held-out, fresh; the next lecture starts only if the previous one finished.
+- HTTP requests: **32** (21 × 200, 11 × 429). Of the 429s, 10 were per-minute limits that the backoff got past and 1 was the per-day quota, which stopped the held-out run. The 21 successes = 20 first attempts + 1 schema retry (a held-out window, valid on retry).
+- Windows done (first attempt cached, any retry finished): **36 / 108**. Day 4 20/20 (its run completed: 20/20 valid, 0 retries; evidence written, not scored), held-out 15/40, fresh 1/48.
+- Remaining: **72 windows** = 72 first-attempt calls plus any schema retries. At 20 calls/day: **4 more days** (5 if retries add up). Every reply is cached, so no window is ever called twice.
+- Token totals today: 39,905 prompt, 2,151 output, 0 thought (`thoughtsTokenCount` absent on 3.6-flash today).
+
+## E3 (Gemma `gemma4:e4b`, A + previous-window context) (2026-12-12)
+
+Arm (Bilal, 2026-12-05): prompt v2 (`c7e061fc…`), schema v1, the frozen C4 context block `m7_context_block_v1.txt` (`3132e2f9…`), production self-relation drop. Frozen check OK (Ollama 0.40.2, `dc35e8d9…`), no worker, no model resident. No API calls. Evidence `docs/evidence/xi/<lecture>/E3/E3-context/`.
+
+| Lecture | Windows valid | Retried / recovered | Dangling dropped | Self-relations dropped | Prompt / output tokens |
+|---|---|---|---|---|---|
+| Day 4 | 20/20 | 1 / 1 | 3 | 1 | 48,088 / 1,483 |
+| Held-out | **39/40** | 3 / 2 | 4 | 0 | 97,229 / 4,261 |
+| Fresh | 48/48 | 0 / 0 | 13 | 1 | 107,161 / 4,033 |
+
+Retry causes: duplicate concept names (a name repeated within a concept, or shared by two concepts). The invalid held-out window failed both attempts.
+
+| Config | Lecture | Matched / model / gold | P | R | F1 | L1 matched / F1 | Concepts per window |
+|---|---|---|---|---|---|---|---|
+| A (untuned M7) | pooled | 22 / 207 / 78 | 0.106 | 0.282 | 0.154 | 23 / 0.161 | 1.92 |
+| | Day 4 | 8 / 25 / 25 | 0.320 | 0.320 | 0.320 | 8 / 0.320 | 1.25 |
+| | held-out | 11 / 103 / 34 | 0.107 | 0.324 | 0.161 | 12 / 0.175 | 2.58 |
+| | fresh | 3 / 79 / 19 | 0.038 | 0.158 | 0.061 | 3 / 0.061 | 1.65 |
+| E3 (tuned-on-dev) | pooled | 22 / 252 / 78 | 0.087 | 0.282 | 0.133 | 23 / 0.139 | 2.33 |
+| | Day 4 | 8 / 31 / 25 | 0.258 | 0.320 | 0.286 | 8 / 0.286 | 1.55 |
+| | held-out | 11 / 116 / 34 | 0.095 | 0.324 | 0.147 | 12 / 0.160 | 2.90 |
+| | fresh | 3 / 105 / 19 | 0.029 | 0.158 | 0.048 | 3 / 0.048 | 2.19 |
+
+Gold concepts per window: 0.72 pooled (Day 4 1.25, held-out 0.85, fresh 0.40).
+
+**Adoption verdict: keep A.** 100% valid: fail (107/108). Pooled F1 gain ≥ 0.03: fail (−0.0211). No lecture loses more than one match: pass (0, 0, 0). Files `score_E3-context.json`, `adoption_E3-context.json`. The context adds concepts (2.33 vs 1.92 per window), not matches: the same over-labelling failure, made worse.

@@ -1,0 +1,31 @@
+{
+ "rule": {
+  "min_pooled_f1_gain": 0.03,
+  "max_lecture_tp_loss": 1,
+  "max_pooled_recall_drop": null,
+  "require_all_valid": true
+ },
+ "rule_status": "approved",
+ "current": "A-baseline",
+ "candidate": "E3-context",
+ "pooled_f1_gain": -0.02105263157894738,
+ "lecture_f1_drop": {
+  "day4": 0.03428571428571431,
+  "heldout": 0.013917274939172747,
+  "fresh": 0.012837393021724819
+ },
+ "lecture_tp_loss": {
+  "day4": 0,
+  "heldout": 0,
+  "fresh": 0
+ },
+ "pooled_recall_drop": 0.0,
+ "checks": {
+  "all_valid": false,
+  "pooled_f1_gain": false,
+  "no_lecture_loses_matches": true,
+  "pooled_recall": true
+ },
+ "decision": "keep_current",
+ "reason": "tie or failed check: the simpler (current) configuration is kept"
+}

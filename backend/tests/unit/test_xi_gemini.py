@@ -94,6 +94,25 @@ def test_retries_used_up(tmp_path):
         c.chat("m", MESSAGES, {}, 8192, 1024)
 
 
+def quota_429(quota_id):
+    return httpx.Response(429, json={"error": {"message": "quota", "details": [
+        {"@type": "type.googleapis.com/google.rpc.QuotaFailure", "violations": [{"quotaId": quota_id}]}]}})
+
+
+def test_daily_quota_stops_at_once_without_retrying(tmp_path):
+    seen = []
+    c = client(tmp_path, lambda r: seen.append(1) or quota_429("GenerateRequestsPerDayPerProjectPerModel-FreeTier"))
+    with pytest.raises(g.GeminiQuotaExhausted, match="PerDay"):
+        c.chat("m", MESSAGES, {}, 8192, 1024)
+    assert len(seen) == 1  # one request, no backoff retries
+
+
+def test_per_minute_quota_is_retried(tmp_path):
+    replies = iter([quota_429("GenerateRequestsPerMinutePerProjectPerModel-FreeTier"), httpx.Response(200, json=reply())])
+    c = client(tmp_path, lambda r: next(replies))
+    assert c.chat("m", MESSAGES, {}, 8192, 1024)[0]
+
+
 def test_protocol_methods(tmp_path):
     c = client(tmp_path, lambda r: httpx.Response(200, json=reply()))
     assert c.digest("gemini-3.8-flash") == "gemini-api:gemini-3.8-flash"
