@@ -50,7 +50,7 @@ Files: `score_A-baseline.json`, `score_E2-v5.json`, `adoption_E2-v5.json`.
 
 - Client change first: a 429 naming a per-day quota now stops the run at once (`GeminiQuotaExhausted`, no backoff retries); per-minute 429s are still retried with backoff (tests in `backend/tests/unit/test_xi_gemini.py`).
 - Run order as before: Day 4, held-out, fresh; the next lecture starts only if the previous one finished.
-- HTTP requests: **32** (21 × 200, 11 × 429). Of the 429s, 10 were per-minute limits that the backoff got past and 1 was the per-day quota, which stopped the held-out run. The 21 successes = 20 first attempts + 1 schema retry (a held-out window, valid on retry).
+- HTTP requests: **32** (21 × 200, 11 × 429). Of the 429s, 10 were per-minute limits that the backoff got past and 1 was the per-day quota, which stopped the held-out run. The 21 successes = 20 first attempts + 1 schema retry of a held-out window. **Correction (2026-12-12, third key):** this was first written as "valid on retry"; that was checked only as "the retry call returned", not as a valid reply. The completed held-out run shows 3 windows invalid after their retry, none recovered.
 - Windows done (first attempt cached, any retry finished): **36 / 108**. Day 4 20/20 (its run completed: 20/20 valid, 0 retries; evidence written, not scored), held-out 15/40, fresh 1/48.
 - Remaining: **72 windows** = 72 first-attempt calls plus any schema retries. At 20 calls/day: **4 more days** (5 if retries add up). Every reply is cached, so no window is ever called twice.
 - Token totals today: 39,905 prompt, 2,151 output, 0 thought (`thoughtsTokenCount` absent on 3.6-flash today).
@@ -89,3 +89,12 @@ Gold concepts per window: 0.72 pooled (Day 4 1.25, held-out 0.85, fresh 0.40).
 - HTTP requests: **26** (21 × 200, 4 × 429, 1 read timeout). The timeout and 3 of the 429s were per-minute or transport failures, retried with backoff; the last 429 was the per-day quota, which stopped the run without retrying. The 21 successes = 20 first attempts + 1 schema retry (finished).
 - Tokens: 39,474 prompt, 2,814 output, 0 thought.
 - **Windows done: 56 / 108** (Day 4 20/20, held-out 35/40, fresh 1/48). Remaining: **52 windows** plus any retries = 3 more days at 20 calls a day on one key.
+
+## E1 progress, day 2 third key (2026-12-12, 13:59–14:04 UTC)
+
+- Bilal replaced the API key again (a different key, also **free tier**: stopped on `GenerateRequestsPerDayPerProjectPerModel-FreeTier`). Same model `gemini-3.6-flash`.
+- Day 4 from the cache (20/20 hits). **Held-out completed:** 40 windows, 43 calls (37 from the cache); **3 windows invalid after their one retry** (duplicate concept names, "repeats a name of the same concept"), 0 recovered; evidence written, **not scored**. Fresh resumed at its 2nd window.
+- HTTP requests: **30** (22 × 200, 8 × 429). Seven 429s were per-minute limits passed by the backoff; the last was the per-day quota, which stopped the fresh run without retrying.
+- A dry pass through the runner (a client that refuses every call) shows the next call needed is the **first attempt of fresh's 17th window**: the first 16 fresh windows are complete, retries included; nothing is half-done.
+- **Windows done: 76 / 108** (Day 4 20/20, held-out 40/40, fresh 16/48). Remaining: **32 fresh windows** plus any retries = 2 more days at 20 calls a day on one key.
+- E1 validity so far (not scores): Day 4 20/20 valid; held-out 37/40 valid. E1 is never adopted (ADR-0060 decision 8); its validity is part of the diagnostic reading.
