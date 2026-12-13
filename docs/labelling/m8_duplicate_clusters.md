@@ -78,3 +78,5 @@ These files hold model labels from the lecture. They are in the M20 list of lect
 ## Notes on the procedure
 
 Record any departure from this guide (for example, items or windows shown to a chat model, a grouper who saw arm output, or a refreeze after a crash) in a dated note next to the labels, before any score is computed.
+
+- **2026-12-13, Day 4 (`sha256-de27cb67c2acbedebd0c2c7416932b8a`), Bilal (reference):** before filling `bilal.json`, Bilal pasted the 17-item list into a chat with Claude (claude.ai) and asked how to group the items. As Bilal reports it, Claude declined to suggest any grouping and only explained the guide's general rules. All cluster decisions are Bilal's. No arm output existed at the time. Recorded before the Day 4 freeze and before any score. The chat transcript is not in the repo and was not checked.
