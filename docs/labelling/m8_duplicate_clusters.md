@@ -10,7 +10,7 @@ The reference has to be made by a person. Do not paste items or windows into an 
 - **You do not see the model's aliases.** The export leaves them out on purpose: they are merge evidence for the canonicaliser (ADR-0059 decision 4, arm A), and your clusters must not lean on them.
 - **You must never see any canonicaliser output for the lecture** (any arm's nodes, merges or scores) until your clustering is frozen.
 - **Fresh lecture (tuning data, ADR-0059 Amendment 2):** Bilal groups it and freezes it before any arm's output exists for it, as for Day 4.
-- **L2 only (the test lecture, ADR-0059 Amendments 1 and 4):** L2's items are exported only after the canonicaliser is frozen (tag `m8-canonicaliser-frozen`). Before that freeze, nobody reads L2's model labels; after it, only the two recorded groupers read them, through the export. **Fatima (second grouper)** must see no arm output on any lecture (nodes, merges or scores), no L2 model labels before the freeze, and not Bilal's L2 clustering before hers is frozen. Bilal (reference) will have seen the arm output and the tuning; this is recorded as limitation 8. The tool will refuse the L2 export before that tag exists (guard moved from the fresh lecture to L2 in M8 step 2).
+- **L2 only (the test lecture, ADR-0059 Amendments 1 and 4):** L2's items are exported only after the canonicaliser is frozen (tag `m8-canonicaliser-frozen`). Before that freeze, nobody reads L2's model labels; after it, only the two recorded groupers read them, through the export. **Fatima (second grouper)** must see no arm output on any lecture (nodes, merges or scores), no L2 model labels before the freeze, and not Bilal's L2 clustering before hers is frozen. Bilal (reference) will have seen the arm output and the tuning; this is recorded as limitation 8. The tool refuses the L2 export before that tag exists (L2 is added to `tools/cluster_concepts/lectures.json` with role `test` when it is chosen).
 
 ## Rules
 
@@ -51,7 +51,7 @@ git add tools/cluster_concepts/labels/$DAY4 && git commit -m "M8 Day 4 duplicate
 git tag m8-day4-clusters-frozen
 ```
 
-Fresh lecture (tuning data), after the tool change of M8 step 2 allows it, and before any arm runs on it:
+Fresh lecture (tuning data; the tool allows it since M8 Session 1, 13 Dec 2026), before any arm runs on it:
 
 ```bash
 FRESH=yt-YyXP7yCfOIU

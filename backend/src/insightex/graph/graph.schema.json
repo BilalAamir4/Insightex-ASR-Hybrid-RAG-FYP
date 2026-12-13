@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "insightex/graph.schema.json",
+  "$comment": "M8 lecture graph, schema_version 1 (ADR-0059 decision 10, Amendment 3). Bipartite: concept nodes and window nodes; the default edge type is mentioned_in (concept to window); model_relation edges exist only when graph.use_model_relations is on (decision 8). Two identical copies: backend/src/insightex/graph/graph.schema.json and tools/cluster_concepts/graph.schema.json (a test keeps them byte-identical). Rules a JSON Schema cannot state (edge endpoints exist, every concept has a mentioned_in edge, support equals its distinct mentioned_in targets, unique ids, alias keys, stats counts, window nodes equal windows.json) are checked by graph_schema.py next to this file.",
+  "title": "LectureGraph",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "lecture_id", "extraction", "canonicaliser", "windows", "concepts", "edges", "stats"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "lecture_id": {"$ref": "#/$defs/nonblank"},
+    "extraction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256", "key"],
+      "properties": {
+        "sha256": {"$ref": "#/$defs/sha256", "description": "sha256 of the extraction.json the graph was built from"},
+        "key": {"type": "string", "pattern": "^[0-9a-f]{16}$", "description": "the extract stage's cache key"}
+      }
+    },
+    "canonicaliser": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["arm", "config_sha256", "key_rules", "encoder", "tau", "tau_low", "prompt_sha256", "model_digest"],
+      "properties": {
+        "arm": {"enum": ["A", "B", "C"], "description": "the frozen arm (decision 4); arm 0 exists only in the comparison"},
+        "config_sha256": {"$ref": "#/$defs/sha256", "description": "sha256 over the canonical JSON of graph.canonicaliser (decision 5)"},
+        "key_rules": {"$ref": "#/$defs/nonblank", "description": "version of the arm A key rules"},
+        "encoder": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "revision"],
+              "properties": {"id": {"$ref": "#/$defs/nonblank"}, "revision": {"$ref": "#/$defs/nonblank"}}
+            }
+          ],
+          "description": "arms B and C: the BGE-M3 repo id and snapshot revision; null for arm A"
+        },
+        "tau": {"type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "arm B merge threshold (cosine); null for arms A and C"},
+        "tau_low": {"type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "arm C candidate threshold (cosine); null for arms A and B"},
+        "prompt_sha256": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/sha256"}], "description": "arm C confirmation prompt; null otherwise"},
+        "model_digest": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/nonblank"}], "description": "arm C served model digest; null otherwise"}
+      }
+    },
+    "windows": {"type": "array", "items": {"$ref": "#/$defs/window_node"}},
+    "concepts": {"type": "array", "items": {"$ref": "#/$defs/concept_node"}},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["items", "nodes", "mention_edges", "dropped_long_aliases", "dropped_shared_aliases", "non_latin_labels", "model_relations_seen", "model_relations_used", "merged_away_relations", "failed_extraction_windows"],
+      "properties": {
+        "items": {"$ref": "#/$defs/count", "description": "distinct NFC-trimmed raw labels (decision 1)"},
+        "nodes": {"$ref": "#/$defs/count", "description": "concept nodes"},
+        "mention_edges": {"$ref": "#/$defs/count"},
+        "dropped_long_aliases": {"$ref": "#/$defs/count", "description": "model aliases longer than 5 tokens, dropped (decision 6)"},
+        "dropped_shared_aliases": {"$ref": "#/$defs/count", "description": "aliases dropped because two concept nodes claimed the same alias key (ADR-0059 note of 2026-12-13)"},
+        "non_latin_labels": {"$ref": "#/$defs/count", "description": "concepts whose label is not in Latin script (decision 6 fallback)"},
+        "model_relations_seen": {"$ref": "#/$defs/count"},
+        "model_relations_used": {"$ref": "#/$defs/count", "description": "model_relation edges written (0 while the switch is off)"},
+        "merged_away_relations": {"$ref": "#/$defs/count", "description": "model relations dropped because both endpoints fell into one node"},
+        "failed_extraction_windows": {"$ref": "#/$defs/count"}
+      }
+    }
+  },
+  "$defs": {
+    "nonblank": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "\\S"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "count": {"type": "integer", "minimum": 0},
+    "window_id": {"type": "string", "pattern": "^w[0-9]{4,}$"},
+    "concept_id": {"type": "string", "pattern": "^c[0-9]{4,}$"},
+    "window_node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "index", "start_s", "end_s"],
+      "properties": {
+        "id": {"$ref": "#/$defs/window_id", "description": "w + the index, zero-padded to 4 digits"},
+        "index": {"type": "integer", "minimum": 0, "description": "window id in the index stage's windows.json"},
+        "start_s": {"type": "number", "minimum": 0},
+        "end_s": {"type": "number", "minimum": 0}
+      }
+    },
+    "concept_node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "aliases", "first_window", "support"],
+      "properties": {
+        "id": {"$ref": "#/$defs/concept_id", "description": "c0001, c0002, ... in list order; the list is ordered by first appearance"},
+        "label": {"$ref": "#/$defs/nonblank", "description": "one of the cluster's raw labels, or a model alias under the non-Latin fallback (decision 6)"},
+        "aliases": {"type": "array", "items": {"$ref": "#/$defs/nonblank"}, "description": "deduplicated by arm A key, sorted, none with the label's key"},
+        "first_window": {"$ref": "#/$defs/window_id", "description": "the earliest window the concept is mentioned in"},
+        "support": {"type": "integer", "minimum": 1, "description": "number of distinct windows with a mentioned_in edge from this concept; a ranking signal only, never a filter (Amendment 3)"}
+      }
+    },
+    "edge": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "source", "target"],
+          "properties": {
+            "type": {"const": "mentioned_in"},
+            "source": {"$ref": "#/$defs/concept_id"},
+            "target": {"$ref": "#/$defs/window_id"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "source", "target", "relation", "evaluated"],
+          "properties": {
+            "type": {"const": "model_relation"},
+            "source": {"$ref": "#/$defs/concept_id"},
+            "target": {"$ref": "#/$defs/concept_id"},
+            "relation": {"enum": ["prerequisite_of", "part_of", "example_of", "contrasts_with"]},
+            "evaluated": {"const": false}
+          }
+        }
+      ]
+    }
+  }
+}

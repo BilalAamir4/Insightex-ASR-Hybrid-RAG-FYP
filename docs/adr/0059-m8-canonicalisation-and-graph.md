@@ -1,6 +1,8 @@
 # ADR-0059: M8 concept canonicalisation, graph build and the duplicate-node gate
 
-Status: Accepted (2026-12-12), with Amendment 1 and Amendment 2 (see "Acceptance record (2026-12-12)"); Amendments 3 and 4 accepted 2026-12-13
+Status: Accepted
+
+**Accepted 2026-12-12** with Amendments 1 and 2 (see "Acceptance record (2026-12-12)"); Amendments 3 and 4 accepted 2026-12-13.
 
 **On hold (2026-12-03); hold lifted 2026-12-12 (extraction unchanged, configuration A kept by ADR-0060).**
 - M8 is paused for extraction-improvement work.
@@ -319,3 +321,16 @@ Status: Accepted (2026-12-13, Bilal). Replaces, for L2, decision 2's "Fatima if 
 2. **Second grouper for L2: Fatima, blind.** Her clustering never enters the reference; it gives only the agreement figure, pairwise F1 over same-cluster item pairs, always reported with the pair counts.
 3. **Fatima's blindness:** she sees no arm output on any lecture (nodes, merges or scores), no model labels for L2 before the canonicaliser freeze (after it, only through the export), and not Bilal's L2 clustering before her own is frozen.
 4. Both roles are recorded with `record-roles` (reference `bilal`, second `fatima`) before the L2 export.
+
+## Note (2026-12-13, M8 Session 1): key rule, shared aliases, node ids
+
+Recorded with Bilal's decisions of 2026-12-13, **before any arm output exists on any lecture**. They make decisions 4, 6 and 10 precise; they change no method.
+
+1. **Arm A key rule `key-v1`** (decision 4, `arm_a_key` in `backend/src/insightex/graph/graph_schema.py`): NFC; hyphens, underscores and slashes become spaces; Unicode punctuation removed; whitespace collapsed; a leading "the", "a" or "an" dropped; casefold. The last token is singularised:
+   - an all-caps acronym plus "s" (checked before casefolding: GPUs, CNNs, TPs) loses the "s";
+   - otherwise tokens of 3 characters or fewer are left alone;
+   - "ies" → "y"; "iases" → "ias" (biases → bias, aliases → alias); "sses", "xes", "zes", "ches", "shes" lose "es";
+   - any other final "s" is removed unless the token ends in "ss", "us", "is" or "as" ("as" added to decision 4's list: bias, atlas).
+   - Known limits, pinned in the tests: "analyses" → "analyse" and "axes" → "ax" (not "analysis", "axis"); plurals of words ending in "a" keep their "s" ("deltas", "schemas", a consequence of the "as" exception).
+2. **Shared aliases** (decisions 6 and 10): when two concept nodes claim the same alias key, the alias is dropped from both and counted in the new `stats.dropped_shared_aliases` (graph schema v1, before any graph artifact exists). The decision 10 check "no alias appears under two concepts" compares alias keys.
+3. **Ids** (decision 10): concept ids `c0001`, `c0002`, … in list order (ordered by first appearance); window ids `w` + the window index zero-padded to 4 digits (`w0000`, …); `first_window` is a window id.
