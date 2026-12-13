@@ -1,6 +1,6 @@
 # ADR-0059: M8 concept canonicalisation, graph build and the duplicate-node gate
 
-Status: Accepted (2026-12-12), with Amendment 1 and Amendment 2 (see "Acceptance record (2026-12-12)" at the end)
+Status: Accepted (2026-12-12), with Amendment 1 and Amendment 2 (see "Acceptance record (2026-12-12)"); Amendments 3 and 4 accepted 2026-12-13
 
 **On hold (2026-12-03); hold lifted 2026-12-12 (extraction unchanged, configuration A kept by ADR-0060).**
 - M8 is paused for extraction-improvement work.
@@ -296,3 +296,26 @@ Bilal accepted this ADR on 2026-12-12 after reviewing it with the M8 handoff 2:
 - **L2 is not chosen yet.** Its extraction key and `extraction.json` sha256 are recorded here before the canonicaliser freeze.
 - ADR-0019's status becomes "Superseded by ADR-0059" (decision 9).
 - Still open, not part of this acceptance: the noise-robustness options of handoff 2 section 4 (for example a per-concept support count in `graph.json`, which would need its own amendment), and the arm C confirmation prompt, approved separately before any arm C run.
+
+## Amendment 3 (Accepted 2026-12-13): per-concept support count in `graph.json`
+
+Status: Accepted (2026-12-13, Bilal), as drafted on 2026-12-12.
+
+**Why.** About 1.9 model concepts per window come out against 0.72 in gold, so many graph nodes are noise (ADR-0060 report). A hard support filter does not help on the dev evidence: keeping concepts seen in ≥ 2 windows removes real and noise concepts about equally (pooled F1 0.154 → 0.150; Day 4 loses half its matches; handoff 2, section 4). The count can still help consumers rank nodes. Decision 10 keeps window lists out of `concepts` (the edges are the single source), so the count is added as a derived integer, not as a list.
+
+**Changes:**
+1. **Field:** each entry in `concepts` gets `support`, an integer ≥ 1: the number of distinct window nodes the concept has a `mentioned_in` edge to, which is the number of distinct windows in which any of its items appears. Windows whose extraction failed contribute nothing. `model_relation` edges (decision 8) never count.
+2. **Ranking signal only, never a filter.** The graph stage never drops, hides or merges a node because of its support. No consumer (router, F5, F9, F10) may remove a node for its support without a later ADR with a passing evaluation; sorting or ranking by support is allowed. "Pruning noise nodes by support count" stays rejected (Alternatives).
+3. **Schema check added to decision 10:** each concept's `support` equals the number of distinct targets of its `mentioned_in` edges.
+4. **No other change.** The canonicaliser config, its hash and the D/W scoring are unaffected (support is computed after merging). `graph.schema.json` stays `schema_version` 1, because no graph artifact exists yet.
+
+**Limitation added:** support measures how often the model labelled a concept, not how important it is; over-labelling can give a noise concept high support. Importance stays unevaluated until M14 (ADR-0058).
+
+## Amendment 4 (Accepted 2026-12-13): L2 roles
+
+Status: Accepted (2026-12-13, Bilal). Replaces, for L2, decision 2's "Fatima if available" for the reference grouper (Amendment 1 point 2).
+
+1. **Reference grouper for L2: Bilal.** Limitation 8 applies: the reference is made by someone who will have seen the Day 4 and fresh arm output and the tuning.
+2. **Second grouper for L2: Fatima, blind.** Her clustering never enters the reference; it gives only the agreement figure, pairwise F1 over same-cluster item pairs, always reported with the pair counts.
+3. **Fatima's blindness:** she sees no arm output on any lecture (nodes, merges or scores), no model labels for L2 before the canonicaliser freeze (after it, only through the export), and not Bilal's L2 clustering before her own is frozen.
+4. Both roles are recorded with `record-roles` (reference `bilal`, second `fatima`) before the L2 export.

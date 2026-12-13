@@ -10,7 +10,7 @@ The reference has to be made by a person. Do not paste items or windows into an 
 - **You do not see the model's aliases.** The export leaves them out on purpose: they are merge evidence for the canonicaliser (ADR-0059 decision 4, arm A), and your clusters must not lean on them.
 - **You must never see any canonicaliser output for the lecture** (any arm's nodes, merges or scores) until your clustering is frozen.
 - **Fresh lecture (tuning data, ADR-0059 Amendment 2):** Bilal groups it and freezes it before any arm's output exists for it, as for Day 4.
-- **L2 only (the test lecture, ADR-0059 Amendment 1):** the grouper of L2 must not have seen any arm output on Day 4 or the fresh lecture, and L2's items are exported only after the canonicaliser is frozen (tag `m8-canonicaliser-frozen`). Before that freeze, nobody reads L2's model labels; after it, only the recorded grouper reads them, through the export. The tool will refuse the L2 export before that tag exists (guard moved from the fresh lecture to L2 in M8 step 2).
+- **L2 only (the test lecture, ADR-0059 Amendments 1 and 4):** L2's items are exported only after the canonicaliser is frozen (tag `m8-canonicaliser-frozen`). Before that freeze, nobody reads L2's model labels; after it, only the two recorded groupers read them, through the export. **Fatima (second grouper)** must see no arm output on any lecture (nodes, merges or scores), no L2 model labels before the freeze, and not Bilal's L2 clustering before hers is frozen. Bilal (reference) will have seen the arm output and the tuning; this is recorded as limitation 8. The tool will refuse the L2 export before that tag exists (guard moved from the fresh lecture to L2 in M8 step 2).
 
 ## Rules
 
@@ -30,7 +30,7 @@ These rules do not depend on the textbook. Two items are not one cluster because
 |---|---|---|
 | Day 4 (`sha256-de27cb67c2acbedebd0c2c7416932b8a`) | Bilal (recorded in `roles.json`, 29 Nov 2026) | none |
 | Fresh (`yt-YyXP7yCfOIU`), tuning data | Bilal (ADR-0059 Amendment 2) | none |
-| L2 (not chosen yet), test lecture | Fatima if available; otherwise Bilal, recorded as a limitation | optional: the other person, blind; it gives an agreement figure only (pairwise F1 with pair counts) and never enters the reference |
+| L2 (not chosen yet), test lecture | Bilal (ADR-0059 Amendment 4, 13 Dec 2026; limitation 8) | Fatima, blind (decided 13 Dec 2026); agreement figure only (pairwise F1 with pair counts), never enters the reference |
 
 Each lecture's roles are decided and recorded with `record-roles` **before** its export. The tool refuses an export without a `roles.json`.
 
@@ -60,7 +60,7 @@ $CC export --lecture $FRESH --extraction <stages/extract/1087b3195fc94410/extrac
 $CC template / validate / freeze as above; commit; git tag m8-fresh-clusters-frozen
 ```
 
-L2 (test lecture), only after `m8-canonicaliser-frozen` exists: `record-roles` (Fatima if available), `export`, `template` / `validate` / `freeze`, commit, tag `m8-l2-clusters-frozen`, all before the graph stage runs on it.
+L2 (test lecture), only after `m8-canonicaliser-frozen` exists: `record-roles --reference bilal --second fatima`, `export`, `template` / `validate` / `freeze`, commit, tag `m8-l2-clusters-frozen`, all before the graph stage runs on it.
 
 Order on Day 4 and the fresh lecture (ADR-0059 decision 2, Amendment 2): each reference is frozen and tagged **before any arm's output is shown on that lecture**.
 
