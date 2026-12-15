@@ -1,0 +1,402 @@
+{
+  "lecture_id": "yt-YyXP7yCfOIU",
+  "items_sha256": "608f78ba1b407705ab87384a23039b86dbb403d27ec720a718b6cacd97e20c71",
+  "labeller": "bilal",
+  "instructions": "Give every item a cluster name (any short text). Items with the same cluster name are the same idea. Rules: docs/labelling/m8_duplicate_clusters.md. Do not edit item_id or label.",
+  "entries": [
+    {
+      "item_id": "i001",
+      "label": "supervised learning",
+      "windows": [
+        0
+      ],
+      "cluster": "1"
+    },
+    {
+      "item_id": "i002",
+      "label": "unsupervised learning",
+      "windows": [
+        0
+      ],
+      "cluster": "2"
+    },
+    {
+      "item_id": "i003",
+      "label": "reinforcement learning",
+      "windows": [
+        0
+      ],
+      "cluster": "3"
+    },
+    {
+      "item_id": "i004",
+      "label": "support vector machine",
+      "windows": [
+        1
+      ],
+      "cluster": "4"
+    },
+    {
+      "item_id": "i005",
+      "label": "decision tree",
+      "windows": [
+        1
+      ],
+      "cluster": "5"
+    },
+    {
+      "item_id": "i006",
+      "label": "logistic regression",
+      "windows": [
+        1
+      ],
+      "cluster": "6"
+    },
+    {
+      "item_id": "i007",
+      "label": "clustering",
+      "windows": [
+        1,
+        2,
+        45
+      ],
+      "cluster": "7"
+    },
+    {
+      "item_id": "i008",
+      "label": "document classification",
+      "windows": [
+        2
+      ],
+      "cluster": "8"
+    },
+    {
+      "item_id": "i009",
+      "label": "fraud detection",
+      "windows": [
+        2
+      ],
+      "cluster": "9"
+    },
+    {
+      "item_id": "i010",
+      "label": "k-means algorithm",
+      "windows": [
+        2
+      ],
+      "cluster": "10"
+    },
+    {
+      "item_id": "i011",
+      "label": "cluster",
+      "windows": [
+        3,
+        5,
+        8,
+        9,
+        19,
+        23,
+        27,
+        37,
+        39,
+        46
+      ],
+      "cluster": "7"
+    },
+    {
+      "item_id": "i012",
+      "label": "k-means",
+      "windows": [
+        4,
+        19,
+        20,
+        33
+      ],
+      "cluster": "11"
+    },
+    {
+      "item_id": "i013",
+      "label": "parameter",
+      "windows": [
+        4
+      ],
+      "cluster": "12"
+    },
+    {
+      "item_id": "i014",
+      "label": "random point",
+      "windows": [
+        5
+      ],
+      "cluster": "13"
+    },
+    {
+      "item_id": "i015",
+      "label": "centroid",
+      "windows": [
+        6,
+        7,
+        11,
+        12,
+        36
+      ],
+      "cluster": "14"
+    },
+    {
+      "item_id": "i016",
+      "label": "center of gravity",
+      "windows": [
+        8
+      ],
+      "cluster": "15"
+    },
+    {
+      "item_id": "i017",
+      "label": "elbow technique",
+      "windows": [
+        10,
+        11
+      ],
+      "cluster": "16"
+    },
+    {
+      "item_id": "i018",
+      "label": "sum of squared error",
+      "windows": [
+        11,
+        12,
+        13,
+        14,
+        38,
+        42
+      ],
+      "cluster": "17"
+    },
+    {
+      "item_id": "i019",
+      "label": "elbow",
+      "windows": [
+        15
+      ],
+      "cluster": "16"
+    },
+    {
+      "item_id": "i020",
+      "label": "k means algorithm",
+      "windows": [
+        15
+      ],
+      "cluster": "11"
+    },
+    {
+      "item_id": "i021",
+      "label": "k means",
+      "windows": [
+        16,
+        39
+      ],
+      "cluster": "11"
+    },
+    {
+      "item_id": "i022",
+      "label": "data frame",
+      "windows": [
+        17
+      ],
+      "cluster": "18"
+    },
+    {
+      "item_id": "i023",
+      "label": "data visualization",
+      "windows": [
+        18
+      ],
+      "cluster": "19"
+    },
+    {
+      "item_id": "i024",
+      "label": "data cleaning",
+      "windows": [
+        18
+      ],
+      "cluster": "20"
+    },
+    {
+      "item_id": "i025",
+      "label": "scatter plot",
+      "windows": [
+        18,
+        24,
+        25,
+        35
+      ],
+      "cluster": "21"
+    },
+    {
+      "item_id": "i026",
+      "label": "fit method",
+      "windows": [
+        21
+      ],
+      "cluster": "22"
+    },
+    {
+      "item_id": "i027",
+      "label": "predict method",
+      "windows": [
+        21
+      ],
+      "cluster": "23"
+    },
+    {
+      "item_id": "i028",
+      "label": "predicted",
+      "windows": [
+        22
+      ],
+      "cluster": "23"
+    },
+    {
+      "item_id": "i029",
+      "label": "cluster center",
+      "windows": [
+        23,
+        34
+      ],
+      "cluster": "24"
+    },
+    {
+      "item_id": "i030",
+      "label": "minmax scalar",
+      "windows": [
+        28,
+        31
+      ],
+      "cluster": "25"
+    },
+    {
+      "item_id": "i031",
+      "label": "pre-processing",
+      "windows": [
+        28
+      ],
+      "cluster": "25"
+    },
+    {
+      "item_id": "i032",
+      "label": "scalar",
+      "windows": [
+        29
+      ],
+      "cluster": "26"
+    },
+    {
+      "item_id": "i033",
+      "label": "scalar.transform",
+      "windows": [
+        30,
+        32
+      ],
+      "cluster": "27"
+    },
+    {
+      "item_id": "i034",
+      "label": "normalize",
+      "windows": [
+        31
+      ],
+      "cluster": "28"
+    },
+    {
+      "item_id": "i035",
+      "label": "elbow plot",
+      "windows": [
+        38,
+        43,
+        45
+      ],
+      "cluster": "16"
+    },
+    {
+      "item_id": "i036",
+      "label": "error",
+      "windows": [
+        39
+      ],
+      "cluster": "29"
+    },
+    {
+      "item_id": "i037",
+      "label": "k means model",
+      "windows": [
+        40
+      ],
+      "cluster": "10"
+    },
+    {
+      "item_id": "i038",
+      "label": "inertia",
+      "windows": [
+        40,
+        41
+      ],
+      "cluster": "30"
+    },
+    {
+      "item_id": "i039",
+      "label": "sum of square error",
+      "windows": [
+        41
+      ],
+      "cluster": "17"
+    },
+    {
+      "item_id": "i040",
+      "label": "petal",
+      "windows": [
+        44
+      ],
+      "cluster": "31"
+    },
+    {
+      "item_id": "i041",
+      "label": "sapper",
+      "windows": [
+        44
+      ],
+      "cluster": "32"
+    },
+    {
+      "item_id": "i042",
+      "label": "petal width",
+      "windows": [
+        44
+      ],
+      "cluster": "33"
+    },
+    {
+      "item_id": "i043",
+      "label": "petal length",
+      "windows": [
+        44
+      ],
+      "cluster": "34"
+    },
+    {
+      "item_id": "i044",
+      "label": "feature",
+      "windows": [
+        44
+      ],
+      "cluster": "35"
+    },
+    {
+      "item_id": "i045",
+      "label": "preprocessing method",
+      "windows": [
+        44
+      ],
+      "cluster": "36"
+    }
+  ]
+}

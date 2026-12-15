@@ -1,0 +1,236 @@
+{
+  "tool_version": 2,
+  "lecture_id": "yt-YyXP7yCfOIU",
+  "labeller": "bilal",
+  "role": "reference",
+  "items_sha256": "608f78ba1b407705ab87384a23039b86dbb403d27ec720a718b6cacd97e20c71",
+  "working_file_sha256": "bd0b9b426d87e635320eb267b6c3831d5ea3a3a3ca404dfcb2783d8caaaff78f",
+  "frozen_at": "2026-12-15T16:32:33Z",
+  "clusters": [
+    {
+      "cluster_id": "k01",
+      "items": [
+        "i001"
+      ]
+    },
+    {
+      "cluster_id": "k02",
+      "items": [
+        "i002"
+      ]
+    },
+    {
+      "cluster_id": "k03",
+      "items": [
+        "i003"
+      ]
+    },
+    {
+      "cluster_id": "k04",
+      "items": [
+        "i004"
+      ]
+    },
+    {
+      "cluster_id": "k05",
+      "items": [
+        "i005"
+      ]
+    },
+    {
+      "cluster_id": "k06",
+      "items": [
+        "i006"
+      ]
+    },
+    {
+      "cluster_id": "k07",
+      "items": [
+        "i007",
+        "i011"
+      ]
+    },
+    {
+      "cluster_id": "k08",
+      "items": [
+        "i008"
+      ]
+    },
+    {
+      "cluster_id": "k09",
+      "items": [
+        "i009"
+      ]
+    },
+    {
+      "cluster_id": "k10",
+      "items": [
+        "i010",
+        "i037"
+      ]
+    },
+    {
+      "cluster_id": "k11",
+      "items": [
+        "i012",
+        "i020",
+        "i021"
+      ]
+    },
+    {
+      "cluster_id": "k12",
+      "items": [
+        "i013"
+      ]
+    },
+    {
+      "cluster_id": "k13",
+      "items": [
+        "i014"
+      ]
+    },
+    {
+      "cluster_id": "k14",
+      "items": [
+        "i015"
+      ]
+    },
+    {
+      "cluster_id": "k15",
+      "items": [
+        "i016"
+      ]
+    },
+    {
+      "cluster_id": "k16",
+      "items": [
+        "i017",
+        "i019",
+        "i035"
+      ]
+    },
+    {
+      "cluster_id": "k17",
+      "items": [
+        "i018",
+        "i039"
+      ]
+    },
+    {
+      "cluster_id": "k18",
+      "items": [
+        "i022"
+      ]
+    },
+    {
+      "cluster_id": "k19",
+      "items": [
+        "i023"
+      ]
+    },
+    {
+      "cluster_id": "k20",
+      "items": [
+        "i024"
+      ]
+    },
+    {
+      "cluster_id": "k21",
+      "items": [
+        "i025"
+      ]
+    },
+    {
+      "cluster_id": "k22",
+      "items": [
+        "i026"
+      ]
+    },
+    {
+      "cluster_id": "k23",
+      "items": [
+        "i027",
+        "i028"
+      ]
+    },
+    {
+      "cluster_id": "k24",
+      "items": [
+        "i029"
+      ]
+    },
+    {
+      "cluster_id": "k25",
+      "items": [
+        "i030",
+        "i031"
+      ]
+    },
+    {
+      "cluster_id": "k26",
+      "items": [
+        "i032"
+      ]
+    },
+    {
+      "cluster_id": "k27",
+      "items": [
+        "i033"
+      ]
+    },
+    {
+      "cluster_id": "k28",
+      "items": [
+        "i034"
+      ]
+    },
+    {
+      "cluster_id": "k29",
+      "items": [
+        "i036"
+      ]
+    },
+    {
+      "cluster_id": "k30",
+      "items": [
+        "i038"
+      ]
+    },
+    {
+      "cluster_id": "k31",
+      "items": [
+        "i040"
+      ]
+    },
+    {
+      "cluster_id": "k32",
+      "items": [
+        "i041"
+      ]
+    },
+    {
+      "cluster_id": "k33",
+      "items": [
+        "i042"
+      ]
+    },
+    {
+      "cluster_id": "k34",
+      "items": [
+        "i043"
+      ]
+    },
+    {
+      "cluster_id": "k35",
+      "items": [
+        "i044"
+      ]
+    },
+    {
+      "cluster_id": "k36",
+      "items": [
+        "i045"
+      ]
+    }
+  ]
+}
