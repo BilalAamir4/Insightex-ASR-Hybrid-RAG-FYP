@@ -1,0 +1,163 @@
+{
+  "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+  "items_sha256": "8c3bf0644566db428de67f14b44df655767ea56a8fc6afc80a164370c36dea70",
+  "labeller": "bilal",
+  "instructions": "Give every item a cluster name (any short text). Items with the same cluster name are the same idea. Rules: docs/labelling/m8_duplicate_clusters.md. Do not edit item_id or label.",
+  "entries": [
+    {
+      "item_id": "i001",
+      "label": "batch learning",
+      "windows": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11,
+        14,
+        15,
+        19,
+        20,
+        22
+      ],
+      "cluster": "2"
+    },
+    {
+      "item_id": "i002",
+      "label": "online learning",
+      "windows": [
+        0,
+        3,
+        22
+      ],
+      "cluster": "3"
+    },
+    {
+      "item_id": "i003",
+      "label": "supervised learning",
+      "windows": [
+        0
+      ],
+      "cluster": "4"
+    },
+    {
+      "item_id": "i004",
+      "label": "unsupervised learning",
+      "windows": [
+        0
+      ],
+      "cluster": "5"
+    },
+    {
+      "item_id": "i005",
+      "label": "semi-supervised learning",
+      "windows": [
+        0
+      ],
+      "cluster": "6"
+    },
+    {
+      "item_id": "i006",
+      "label": "reinforcement learning",
+      "windows": [
+        0
+      ],
+      "cluster": "7"
+    },
+    {
+      "item_id": "i007",
+      "label": "production",
+      "windows": [
+        1
+      ],
+      "cluster": "8"
+    },
+    {
+      "item_id": "i008",
+      "label": "production environment",
+      "windows": [
+        2
+      ],
+      "cluster": "9"
+    },
+    {
+      "item_id": "i009",
+      "label": "development environment",
+      "windows": [
+        3
+      ],
+      "cluster": "10"
+    },
+    {
+      "item_id": "i010",
+      "label": "incremental learning",
+      "windows": [
+        5,
+        14
+      ],
+      "cluster": "11"
+    },
+    {
+      "item_id": "i011",
+      "label": "offline learning",
+      "windows": [
+        6
+      ],
+      "cluster": "2"
+    },
+    {
+      "item_id": "i012",
+      "label": "machine learning model",
+      "windows": [
+        8,
+        10
+      ],
+      "cluster": "12"
+    },
+    {
+      "item_id": "i013",
+      "label": "recommendation engine",
+      "windows": [
+        8,
+        10
+      ],
+      "cluster": "13"
+    },
+    {
+      "item_id": "i014",
+      "label": "model",
+      "windows": [
+        9,
+        12,
+        17,
+        18
+      ],
+      "cluster": "14"
+    },
+    {
+      "item_id": "i015",
+      "label": "email spam classifier",
+      "windows": [
+        10
+      ],
+      "cluster": "15"
+    },
+    {
+      "item_id": "i016",
+      "label": "big data",
+      "windows": [
+        16
+      ],
+      "cluster": "16"
+    },
+    {
+      "item_id": "i017",
+      "label": "hardware limitation",
+      "windows": [
+        16
+      ],
+      "cluster": "17"
+    }
+  ]
+}
