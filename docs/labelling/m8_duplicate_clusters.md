@@ -80,3 +80,10 @@ These files hold model labels from the lecture. They are in the M20 list of lect
 Record any departure from this guide (for example, items or windows shown to a chat model, a grouper who saw arm output, or a refreeze after a crash) in a dated note next to the labels, before any score is computed.
 
 - **2026-12-13, Day 4 (`sha256-de27cb67c2acbedebd0c2c7416932b8a`), Bilal (reference):** before filling `bilal.json`, Bilal pasted the 17-item list into a chat with Claude (claude.ai) and asked how to group the items. As Bilal reports it, Claude declined to suggest any grouping and only explained the guide's general rules. All cluster decisions are Bilal's. No arm output existed at the time. Recorded before the Day 4 freeze and before any score. The chat transcript is not in the repo and was not checked.
+- **2026-12-15, Day 4 (`sha256-de27cb67c2acbedebd0c2c7416932b8a`), Bilal (reference), tag mix-up:** Bilal first pushed the tag `m8-day4-clusters-frozen` on the wrong commit, before freezing (the working and frozen files were not yet added). He deleted the tag locally and on origin, then froze, committed (`52f6558`) and re-tagged that commit. Checked on 2026-12-15:
+  - `m8-day4-clusters-frozen` points at `52f6558` both locally and on origin, and origin has only this one tag of that name;
+  - the commit contains `frozen/bilal.json` (sha256 `b9fabdbf…c638`, `frozen_at` 2026-12-15T16:17:06Z) and the working `bilal.json` (sha256 `e63c69ac…bad7ac`, equal to the frozen file's `working_file_sha256`);
+  - `items_sha256` is `8c3bf064…ea70`, equal to `items.json`;
+  - `validate`: 17 items, 0 unfilled, 16 clusters, 0 errors.
+
+  No arm output existed on Day 4 at any point. The wrong tag named a commit that held no clustering, so nothing could have been scored against it.
