@@ -42,7 +42,7 @@ _KEY16 = re.compile(r"^[0-9a-f]{16}$")
 _WID = re.compile(r"^w[0-9]{4,}$")
 _CID = re.compile(r"^c[0-9]{4,}$")
 _LEADING_ARTICLES = ("the", "a", "an")
-_SINGULAR_KEEP = ("ss", "us", "is", "as")  # no singularisation after these endings (decision 4, plus "as")
+_SINGULAR_KEEP = ("ss", "us", "is", "ias")  # no singularisation after these endings (decision 4, plus "-ias")
 _SIBILANT_ES = ("sses", "xes", "zes", "ches", "shes")  # "es" plurals; any other final "s" loses only the "s"
 _ACRONYM_PLURAL = re.compile(r"[A-Z][A-Z0-9]+s")  # an all-caps acronym + "s" (GPUs, CNNs, TPs)
 
@@ -75,9 +75,10 @@ def arm_a_key(label: str) -> str:
     - an all-caps acronym + "s" (checked before casefolding, e.g. GPUs, CNNs, TPs) loses the "s";
     - otherwise tokens of 3 characters or fewer are left alone;
     - "ies" -> "y"; "iases" -> "ias"; "sses", "xes", "zes", "ches", "shes" lose "es";
-    - any other final "s" is removed unless the token ends in "ss", "us", "is" or "as".
+    - any other final "s" is removed unless the token ends in "ss", "us", "is" or "ias" (bias, alias).
     Fixed before any arm output (ADR-0059, note of 2026-12-13). Known limits: "analyses" -> "analyse" and
-    "axes" -> "ax" (not "analysis", "axis"); plurals of words ending in "a" keep their "s" ("deltas", "schemas").
+    "axes" -> "ax" (not "analysis", "axis"); singular words in "-as" other than "-ias" lose the "s" ("atlas" ->
+    "atla"). The "-ias" limit replaced a wider "as" exception on 2026-12-15, before any arm output.
     """
     text = unicodedata.normalize("NFC", label)
     text = re.sub(r"[-_/]", " ", text)

@@ -229,3 +229,29 @@ extract:                            # M7 extraction evaluation harness (ADR-0048
     load_threshold_s: 1.0           # seconds; a call whose load_duration is at least this loaded the model (measured loads about 6 s)
     idle_vram_min_ratio: 0.9        # share; idle VRAM above baseline before a repeat must be at least this times the figure after Day 4 repeat 1
     out_dir: docs/evidence/m7/session3/keepalive  # one <UTC stamp>/ folder per session (session.json, windows.json, replies.jsonl)
+
+graph:                              # M8 lecture graph (ADR-0059); `insightex graph-eval`; the `graph` stage comes in M8 Session 3
+  use_model_relations: false        # decision 8: write model relations as unevaluated model_relation edges; turning it on needs a later ADR with a passing evaluation
+  canonicaliser:                    # decisions 4 to 6; this block's canonical JSON is hashed and pinned at the freeze (decision 5)
+    arm: A                          # A rules, B rules + BGE-M3 complete linkage, C rules + embedding/initials candidates confirmed by the LLM; chosen in M8 Session 4
+    key_rules: key-v1               # version of the arm A key rule (insightex.graph.graph_schema.arm_a_key)
+    alias_max_tokens: 5             # whitespace tokens; a longer model alias is neither merge evidence nor a node alias (dropped and counted)
+    embed_min_key_chars: 4          # characters, spaces not counted; a shorter key never merges by embedding (decision 4: "3 or shorter" never merges)
+    short_label_max_chars: 5        # characters, spaces not counted; a chosen label whose key is this short takes a long form when one expands it (decision 6)
+    tau: null                       # cosine; arm B merge threshold (complete linkage), set at the Session 4 freeze
+    tau_low: null                   # cosine; arm C candidate threshold, set at the Session 4 freeze
+    encoder_repo: BAAI/bge-m3       # arms B and C: embedding model, loaded from the offline cache on the CPU in fp32 (ADR-0045 query setup)
+    encoder_revision: 5617a9f61b028005a4858fdac845db406aefb181  # HF snapshot of encoder_repo; pinned so a cache update cannot change merges
+    confirm_prompt_file: config/prompts/m8_confirm_v1.txt  # arm C confirmation prompt (system prompt + <<<RETRY>>> template); DRAFT, awaiting Bilal's approval
+    confirm_prompt_sha256: null     # pinned sha256 of confirm_prompt_file; null refuses every arm C run until the prompt is approved
+    confirm_model: gemma4:e4b       # Ollama tag of the confirmation model; its digest and the Ollama version must equal extract.stage's frozen values
+    confirm_num_predict: 32         # tokens; output cap of one confirmation reply ({"same": true|false})
+  eval:                             # `insightex graph-eval` (M8 Session 4 comparison); none of this is hashed
+    tau_grid: [0.70, 0.95, 0.025]   # cosine; start, stop (inclusive) and step of the arm B tau grid (decision 4)
+    tau_low_grid: [0.60, 0.85, 0.025]  # cosine; start, stop (inclusive) and step of the arm C tau_low grid (decision 4)
+    reference_tags:                 # lecture id -> git tag of its frozen duplicate reference; an unlisted lecture or a missing tag refuses the run (no arm output before the reference)
+      sha256-de27cb67c2acbedebd0c2c7416932b8a: m8-day4-clusters-frozen  # Day 4 (tuning)
+      yt-YyXP7yCfOIU: m8-fresh-clusters-frozen  # fresh k-means lecture (tuning, ADR-0059 Amendment 2)
+    refuse_lectures: [yt-5vqk6HnITko]  # lecture ids never run (held-out, used up)
+    cache_dir: null                 # confirmation reply cache; null = <paths.data_dir>/eval_cache/m8. Never under /mnt/
+    lease_timeout_s: 600            # seconds to wait for the exclusive GPU lease before an arm C run gives up

@@ -334,3 +334,19 @@ Recorded with Bilal's decisions of 2026-12-13, **before any arm output exists on
    - Known limits, pinned in the tests: "analyses" → "analyse" and "axes" → "ax" (not "analysis", "axis"); plurals of words ending in "a" keep their "s" ("deltas", "schemas", a consequence of the "as" exception).
 2. **Shared aliases** (decisions 6 and 10): when two concept nodes claim the same alias key, the alias is dropped from both and counted in the new `stats.dropped_shared_aliases` (graph schema v1, before any graph artifact exists). The decision 10 check "no alias appears under two concepts" compares alias keys.
 3. **Ids** (decision 10): concept ids `c0001`, `c0002`, … in list order (ordered by first appearance); window ids `w` + the window index zero-padded to 4 digits (`w0000`, …); `first_window` is a window id.
+
+## Note (2026-12-15, M8 Session 2): key rule change, readings of decisions 4 and 6, arm C prompt draft
+
+Recorded **before any arm output exists on any lecture** (no arm has run on a real lecture; Session 2 used synthetic fixtures only).
+
+1. **`key-v1` changed (Bilal, 2026-12-15):** the "as" exception of the 2026-12-13 note is limited to "-ias" words: a final "s" is kept after "ss", "us", "is" or "ias" (bias, alias), so plurals such as deltas, betas, lambdas, schemas and formulas become singular. Known limits, pinned in the tests: "analyses" → "analyse", "axes" → "ax", and singular words in "-as" other than "-ias" lose the "s" ("atlas" → "atla"). The rule keeps its name `key-v1`, because no arm output exists yet.
+2. **Readings of decision 4** (code: `backend/src/insightex/graph/canonicalise.py`):
+   - "An item whose key is 3 characters or shorter never merges by embedding" applies to the arm A unit's embedded key (its first item's key), spaces not counted (`graph.canonicaliser.embed_min_key_chars` 4), in arm B and in arm C's cosine candidates. Arm C's initials candidates are exempt, because pairing a short key with its expansion is their purpose.
+   - An empty key (a label of punctuation only) never merges by rule and is never an alias.
+   - Complete linkage (arm B): at each step the cluster pair with the highest linkage merges; ties go to the smallest cluster indices (first-appearance order). Arm C takes confirmed candidates in order of cosine (highest first), then unit indices, and merges two clusters only if every cross pair of their units is a confirmed candidate.
+   - Arm C shows the LLM the two units' first items' raw labels, or the two matching labels of an initials pair, as `{"name_1", "name_2"}` in first-appearance order. The confirmation model must be the frozen extraction model with the frozen Ollama version (`extract.stage`), and the run includes the truncation self-test.
+   - Tuning: each pair is confirmed once at the lowest tau_low of the grid; each grid value clusters its own subset of the same confirmations.
+3. **Reading of decision 6, as written and pinned in the tests:** a model alias recorded on the item whose key is the short key counts as a long form whatever its initials, so if the model recorded a wrong long alias on a short label, that alias becomes the node label. The alternative, initials-only, would need a change to decision 6.
+4. **Config hash (decision 5):** sha256 over the canonical JSON of `graph.canonicaliser` (sorted keys, no spaces), with the prompt path relative to the repo root; `insightex graph-eval config-hash` prints it.
+5. **Evaluation guard:** `insightex graph-eval run` refuses a lecture whose duplicate-reference tag (`graph.eval.reference_tags`) does not exist, so no arm output exists before the reference is frozen (decision 2, Amendment 2).
+6. **Arm C confirmation prompt:** draft `config/prompts/m8_confirm_v1.txt` (sha256 in the M8 Session 2 report), awaiting Bilal's approval. `graph.canonicaliser.confirm_prompt_sha256` stays null, and every arm C run is refused until it is pinned. The prompt contains no lecture text; its examples are invented.

@@ -438,6 +438,71 @@ class Extract(_Section):
         return self.token_estimate_scale.get(model, 1.0)
 
 
+class GraphCanonicaliser(_Section):
+    """The canonicaliser config (ADR-0059 decisions 4 to 6). Its canonical JSON is hashed and pinned at the freeze
+    (decision 5); see insightex.graph.config.canonicaliser_sha256."""
+    arm: str
+    key_rules: str
+    alias_max_tokens: int
+    embed_min_key_chars: int
+    short_label_max_chars: int
+    tau: float | None
+    tau_low: float | None
+    encoder_repo: str
+    encoder_revision: str
+    confirm_prompt_file: Path
+    confirm_prompt_sha256: str | None
+    confirm_model: str
+    confirm_num_predict: int
+
+    @field_validator("arm", mode="after")
+    @classmethod
+    def _arm(cls, v: str) -> str:
+        if v not in ("A", "B", "C"):
+            raise ValueError(f"graph.canonicaliser.arm must be A, B or C: {v}")
+        return v
+
+    @field_validator("tau", "tau_low", mode="after")
+    @classmethod
+    def _cosine(cls, v: float | None) -> float | None:
+        if v is not None and not -1 <= v <= 1:
+            raise ValueError(f"a cosine threshold must be in [-1, 1]: {v}")
+        return v
+
+    @field_validator("confirm_prompt_file", mode="after")
+    @classmethod
+    def _under_repo(cls, v: Path) -> Path:
+        return _repo_relative(v)
+
+
+class GraphEval(_Section):
+    tau_grid: tuple[float, float, float]
+    tau_low_grid: tuple[float, float, float]
+    reference_tags: dict[str, str]
+    refuse_lectures: list[str]
+    cache_dir: Path
+    lease_timeout_s: float
+
+    @field_validator("cache_dir", mode="after")
+    @classmethod
+    def _local_absolute(cls, v: Path) -> Path:
+        return _local_path(v)
+
+    @field_validator("tau_grid", "tau_low_grid", mode="after")
+    @classmethod
+    def _grid(cls, v: tuple[float, float, float]) -> tuple[float, float, float]:
+        start, stop, step = v
+        if not (step > 0 and start <= stop):
+            raise ValueError(f"a grid is [start, stop, step] with step > 0 and start <= stop: {list(v)}")
+        return v
+
+
+class Graph(_Section):
+    use_model_relations: bool
+    canonicaliser: GraphCanonicaliser
+    eval: GraphEval
+
+
 class Settings(_Section):
     paths: Paths
     api: Api
@@ -452,6 +517,7 @@ class Settings(_Section):
     index: Index
     retrieval: Retrieval
     extract: Extract
+    graph: Graph
 
     @model_validator(mode="before")
     @classmethod
@@ -475,6 +541,11 @@ class Settings(_Section):
                 extract = data.get("extract")
                 if isinstance(extract, dict) and extract.get("cache_dir") is None:
                     data = {**data, "extract": {**extract, "cache_dir": str(Path(str(data_dir)) / "eval_cache" / "m7")}}
+                graph = data.get("graph")
+                g_eval = graph.get("eval") if isinstance(graph, dict) else None
+                if isinstance(g_eval, dict) and g_eval.get("cache_dir") is None:
+                    g_eval = {**g_eval, "cache_dir": str(Path(str(data_dir)) / "eval_cache" / "m8")}
+                    data = {**data, "graph": {**graph, "eval": g_eval}}
         return data
 
 

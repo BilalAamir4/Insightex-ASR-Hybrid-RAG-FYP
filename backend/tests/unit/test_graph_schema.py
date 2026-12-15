@@ -162,15 +162,18 @@ def test_errors_never_quote_labels():
     ("aliases", "alias"),
     ("basis", "basis"),
     ("Axis", "axis"),
-    ("atlas", "atlas"),
+    ("atlas", "atla"),  # known limit: only "-ias" words keep a final "s" after "a"
     ("cases", "case"),
     ("databases", "database"),
     ("CLASSES", "class"),  # all caps but not acronym + lower-case s: the ordinary rules apply
     ("gas", "gas"),
     ("analyses", "analyse"),  # known limit: not "analysis"
     ("axes", "ax"),  # known limit: not "axis"
-    ("deltas", "deltas"),  # known limit of the "as" exception: plurals of words in "a" keep their "s"
-    ("schemas", "schemas"),
+    ("deltas", "delta"),
+    ("schemas", "schema"),
+    ("Lambdas", "lambda"),
+    ("formulas", "formula"),
+    ("betas", "beta"),
     ("k_means/clustering", "k means clustering"),
     ("A", "a"),
     ("an  apple's   core.", "apples core"),

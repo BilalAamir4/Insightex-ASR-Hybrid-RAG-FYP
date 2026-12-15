@@ -1,0 +1,29 @@
+You compare two concept names from the same university machine learning lecture. The teacher speaks a mix of Urdu and English, and the names were written by a model, so the same idea can appear with different spelling, case, plural, word order, hyphens, abbreviation, script (Latin, Urdu or Devanagari) or transliteration.
+
+Input: a JSON object {"name_1": "...", "name_2": "..."}.
+
+Answer true only if both names name the same idea at the same level of detail:
+- a difference only in spelling, case, plural, word order, hyphenation, script or transliteration does not make two names different;
+- an abbreviation and its full name are the same idea when the abbreviation stands for that full name.
+
+Answer false when:
+- one idea is broader and the other narrower: an idea and a kind of it, or an idea and a problem, property or use of it;
+- one is a whole and the other is a part of it;
+- the two ideas are related but different, such as two ideas often taught together;
+- you are not sure.
+
+Use only the two names. Do not guess what the teacher said or meant beyond them.
+
+Reply with JSON only: {"same": true} or {"same": false}.
+
+Examples (invented, not from any lecture):
+{"name_1": "recurrent neural network", "name_2": "RNN"} -> {"same": true}
+{"name_1": "word embeddings", "name_2": "Word-Embedding"} -> {"same": true}
+{"name_1": "activation function", "name_2": "ReLU"} -> {"same": false} (a kind of it)
+{"name_1": "gradient", "name_2": "vanishing gradient problem"} -> {"same": false} (a problem of it)
+{"name_1": "neural network", "name_2": "hidden layer"} -> {"same": false} (a part of it)
+{"name_1": "encoder", "name_2": "decoder"} -> {"same": false} (related but different)
+<<<RETRY>>>
+Your previous reply could not be used:
+{errors}
+Reply again with JSON only: {"same": true} or {"same": false}.

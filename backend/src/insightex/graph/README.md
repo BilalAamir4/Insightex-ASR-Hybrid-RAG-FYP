@@ -2,8 +2,15 @@
 
 **Purpose:** the M8 lecture graph (ADR-0059): canonical concept nodes, window nodes and `mentioned_in` edges, written as `graph.json`.
 
-**Model used:** none yet (arms B and C will use BGE-M3 on the CPU; arm C also Gemma 4 E4B).
+**Model used:** arms B and C: BGE-M3 (`graph.canonicaliser.encoder_*`) on the CPU in fp32; arm C: Gemma 4 E4B (the frozen extraction model) to confirm candidate pairs.
 
 **Feature numbers:** used by F5, F9, F10 and the M9 router.
 
-**Status:** M8 Session 1 (13 Dec 2026): `graph.schema.json` (schema_version 1, with the Amendment 3 `support` field) and `graph_schema.py` (standard-library validator for the decision 10 checks, the arm A key rule `key-v1` and the Latin-script test). Byte-identical copies live in `tools/cluster_concepts/`; `backend/tests/unit/test_graph_schema.py` keeps them equal. The canonicaliser (Session 2) and the `graph` stage (Session 3) are not built yet.
+**Files:**
+- `graph.schema.json`, `graph_schema.py`: graph schema v1 and its standard-library validator (decision 10 checks, Amendment 3 `support`), the arm A key rule `key-v1` and the Latin-script test. Byte-identical copies in `tools/cluster_concepts/`; `backend/tests/unit/test_graph_schema.py` keeps them equal (Session 1).
+- `canonicalise.py`: items, arms 0/A/B/C and node names (decisions 1, 4 and 6); pure functions, no I/O (Session 2).
+- `confirm.py`: arm C confirmation calls with the frozen prompt, one retry, a reply cache (Session 2).
+- `config.py`: the `graph.canonicaliser` hash (decision 5).
+- `eval.py`, `cli.py`: `insightex graph-eval run|config-hash`, the comparison runner for Session 4; writes `m8-nodes-v1` files for `tools/cluster_concepts score` and a counts-only `run.json`.
+
+**Status:** Sessions 1 and 2 done (13 and 15 Dec 2026, synthetic fixtures only). The `graph` stage (Session 3) is not built yet. Arm C refuses to run until the confirmation prompt is approved and pinned.
