@@ -242,8 +242,8 @@ graph:                              # M8 lecture graph (ADR-0059); `insightex gr
     tau_low: null                   # cosine; arm C candidate threshold, set at the Session 4 freeze
     encoder_repo: BAAI/bge-m3       # arms B and C: embedding model, loaded from the offline cache on the CPU in fp32 (ADR-0045 query setup)
     encoder_revision: 5617a9f61b028005a4858fdac845db406aefb181  # HF snapshot of encoder_repo; pinned so a cache update cannot change merges
-    confirm_prompt_file: config/prompts/m8_confirm_v1.txt  # arm C confirmation prompt (system prompt + <<<RETRY>>> template); DRAFT, awaiting Bilal's approval
-    confirm_prompt_sha256: null     # pinned sha256 of confirm_prompt_file; null refuses every arm C run until the prompt is approved
+    confirm_prompt_file: config/prompts/m8_confirm_v1.txt  # FROZEN arm C confirmation prompt (system prompt + <<<RETRY>>> template): v1, approved by Bilal 2026-12-15
+    confirm_prompt_sha256: b1a20a763651764a81cd0f382e2126730b4ad232026c15d503cb6201e5f1bfe0  # pinned sha256 of confirm_prompt_file; any other hash refuses arm C
     confirm_model: gemma4:e4b       # Ollama tag of the confirmation model; its digest and the Ollama version must equal extract.stage's frozen values
     confirm_num_predict: 32         # tokens; output cap of one confirmation reply ({"same": true|false})
   eval:                             # `insightex graph-eval` (M8 Session 4 comparison); none of this is hashed

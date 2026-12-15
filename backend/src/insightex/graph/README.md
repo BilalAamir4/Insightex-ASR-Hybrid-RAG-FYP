@@ -13,4 +13,4 @@
 - `config.py`: the `graph.canonicaliser` hash (decision 5).
 - `eval.py`, `cli.py`: `insightex graph-eval run|config-hash`, the comparison runner for Session 4; writes `m8-nodes-v1` files for `tools/cluster_concepts score` and a counts-only `run.json`.
 
-**Status:** Sessions 1 and 2 done (13 and 15 Dec 2026, synthetic fixtures only). The `graph` stage (Session 3) is not built yet. Arm C refuses to run until the confirmation prompt is approved and pinned.
+**Status:** Sessions 1 and 2 done (13 and 15 Dec 2026, synthetic fixtures only). The `graph` stage (Session 3) is not built yet. The arm C confirmation prompt is approved and pinned (15 Dec 2026); arm C refuses any other prompt hash.

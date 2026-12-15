@@ -114,8 +114,10 @@ def test_short_label_takes_long_form():
     assert n.nodes[0].label == "support vector machine" and n.nodes[0].aliases == ["SVM"]
     _, n = _name([[("LR", ["learning rate"])], [("LR", [])]])  # a model alias recorded on the short item
     assert n.nodes[0].label == "learning rate" and n.nodes[0].aliases == ["LR"]
-    _, n = _name([[("LR", ["logistic"])]])  # decision 6 as written: any long model alias of the short item qualifies
-    assert n.nodes[0].label == "logistic" and n.nodes[0].aliases == ["LR"]
+    _, n = _name([[("LR", ["logistic"])]])  # initials do not match: the short label stays (note of 2026-12-15)
+    assert n.nodes[0].label == "LR" and n.nodes[0].aliases == ["logistic"]
+    _, n = _name([[("LR", ["logistic regression"])]])
+    assert n.nodes[0].label == "logistic regression" and n.nodes[0].aliases == ["LR"]
     _, n = _name([[("LR", ["L-R"])]])  # no long form: stays short
     assert n.nodes[0].label == "LR"
 

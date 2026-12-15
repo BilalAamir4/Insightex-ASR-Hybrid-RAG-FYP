@@ -350,3 +350,11 @@ Recorded **before any arm output exists on any lecture** (no arm has run on a re
 4. **Config hash (decision 5):** sha256 over the canonical JSON of `graph.canonicaliser` (sorted keys, no spaces), with the prompt path relative to the repo root; `insightex graph-eval config-hash` prints it.
 5. **Evaluation guard:** `insightex graph-eval run` refuses a lecture whose duplicate-reference tag (`graph.eval.reference_tags`) does not exist, so no arm output exists before the reference is frozen (decision 2, Amendment 2).
 6. **Arm C confirmation prompt:** draft `config/prompts/m8_confirm_v1.txt` (sha256 in the M8 Session 2 report), awaiting Bilal's approval. `graph.canonicaliser.confirm_prompt_sha256` stays null, and every arm C run is refused until it is pinned. The prompt contains no lecture text; its examples are invented.
+
+## Note (2026-12-15, second, before Session 3): decision 6 long forms need matching initials; arm C prompt approved
+
+Recorded **before any arm output exists on any lecture**.
+
+1. **Decision 6 changed (Bilal, 2026-12-15):** a long form (a cluster member's label or a recorded model alias, key longer than `short_label_max_chars`) replaces a short label only if its initials (the first letter of each key token) equal the short key with spaces removed. The second route of decision 6 ("recorded as a model alias of an item whose key is the short key") is removed: "LR" with the alias "logistic regression" takes the long form; "LR" with the alias "logistic" keeps "LR" (and "logistic" stays an alias). This replaces point 3 of the first 2026-12-15 note. **Naming does not affect D or W:** the scorer compares which items share a node, never node labels.
+2. **Arm C confirmation prompt approved (Bilal, 2026-12-15):** `config/prompts/m8_confirm_v1.txt`, sha256 `b1a20a763651764a81cd0f382e2126730b4ad232026c15d503cb6201e5f1bfe0`, pinned as `graph.canonicaliser.confirm_prompt_sha256`. A changed prompt is a new freeze.
+3. **Readings accepted (Bilal, 2026-12-15):** the arm C initials-candidate exemption from the 3-character rule and the other readings of the first 2026-12-15 note (points 2, 4 and 5).

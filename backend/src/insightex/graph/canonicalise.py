@@ -334,7 +334,6 @@ def name_cluster(items: Sequence[Item], cluster: Sequence[int], alias_max_tokens
     raw = [Name(items[i].label, items[i].key, is_latin_script(items[i].label), items[i].n_windows, items[i].first,
                 False) for i in cluster]
     aliases: list[Name] = []
-    alias_owner_key: list[str] = []  # key of the item each alias is recorded on
     dropped = 0
     seen_long: set[str] = set()
     for i in cluster:
@@ -347,7 +346,6 @@ def name_cluster(items: Sequence[Item], cluster: Sequence[int], alias_max_tokens
             # a model alias counts with the windows and first appearance of the item it is recorded on
             aliases.append(Name(a.text, arm_a_key(a.text), is_latin_script(a.text), items[i].n_windows,
                                 items[i].first, True))
-            alias_owner_key.append(items[i].key)
     latin_raw = [n for n in raw if n.latin]
     if latin_raw:
         label = _pick(latin_raw)
@@ -356,10 +354,9 @@ def name_cluster(items: Sequence[Item], cluster: Sequence[int], alias_max_tokens
         label = _pick(latin_aliases) if latin_aliases else _pick(raw)
     short = label.key.replace(" ", "")
     if short and len(short) <= short_max_chars:
-        long_forms = [n for n in raw if compact_len(n.key) > short_max_chars and _initials(n.key) == short]
-        long_forms += [n for n, owner in zip(aliases, alias_owner_key, strict=True)
-                       if compact_len(n.key) > short_max_chars
-                       and (_initials(n.key) == short or owner == label.key)]
+        # ADR-0059 note of 2026-12-15 (second): a long form (a member label or a recorded model alias) replaces the
+        # short label only if its initials equal the short key; otherwise the short label stays
+        long_forms = [n for n in raw + aliases if compact_len(n.key) > short_max_chars and _initials(n.key) == short]
         if long_forms:
             label = _pick(long_forms)
     others = [n for n in raw + aliases if n is not label]

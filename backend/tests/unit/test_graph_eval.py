@@ -70,10 +70,14 @@ class FakeClient:
 
 
 def test_prompt_refused_until_pinned():
+    unpinned = load_settings({"graph": {"canonicaliser": {"confirm_prompt_sha256": None}}})
     with pytest.raises(PromptNotFrozen):
-        cf.load_prompt(load_settings())  # default config: confirm_prompt_sha256 null
-    s, _ = settings_for()
-    assert cf.load_prompt(s).sha256 == PROMPT_SHA
+        cf.load_prompt(unpinned)
+    wrong = load_settings({"graph": {"canonicaliser": {"confirm_prompt_sha256": "0" * 64}}})
+    with pytest.raises(PromptNotFrozen):
+        cf.load_prompt(wrong)
+    assert cf.load_prompt(load_settings()).sha256 == PROMPT_SHA  # approved and pinned 2026-12-15
+    assert PROMPT_SHA == "b1a20a763651764a81cd0f382e2126730b4ad232026c15d503cb6201e5f1bfe0"
 
 
 def test_prompt_messages_and_format():
@@ -213,9 +217,10 @@ def test_refusals(tmp_path):
     ev.run(context(s), LECTURE, "A", tmp_path / "o5", ext)
     with pytest.raises(ev.EvalRefused, match="already holds a run"):
         ev.run(context(s), LECTURE, "A", tmp_path / "o5", ext)
-    with pytest.raises(PromptNotFrozen):  # default config: prompt not approved
-        ev.run(context(load_settings({"graph": {"eval": {"reference_tags": {LECTURE: "t-ref"}}}})), LECTURE, "C",
-               tmp_path / "o6", ext)
+    with pytest.raises(PromptNotFrozen):  # prompt not pinned
+        ev.run(context(load_settings({"graph": {"eval": {"reference_tags": {LECTURE: "t-ref"}},
+                                                "canonicaliser": {"confirm_prompt_sha256": None}}})),
+               LECTURE, "C", tmp_path / "o6", ext)
     assert not (tmp_path / "o6").exists()
 
 
