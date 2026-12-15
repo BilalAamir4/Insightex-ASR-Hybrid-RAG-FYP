@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -23,6 +24,8 @@ from insightex.core.config import Settings
 from insightex.extract.calls import ModelClient, prompt_overflow
 from insightex.extract.prompts import FrozenText, load_frozen, retry_messages, split_prompt
 from insightex.llm.ollama_client import OutputTruncated, PromptBudgetError, PromptTooLong
+
+log = logging.getLogger(__name__)
 
 FORMAT: dict[str, Any] = {"type": "object", "properties": {"same": {"type": "boolean"}}, "required": ["same"],
                           "additionalProperties": False}
@@ -159,3 +162,52 @@ class Confirmer:
             return False
         self.stats.confirmed += same
         return same
+
+
+class ConfirmSetupError(Exception):
+    """Arm C cannot start: the served model or Ollama version is not the frozen one. `kind` is `model` or
+    `version`."""
+
+    def __init__(self, kind: str, message: str) -> None:
+        super().__init__(message)
+        self.kind = kind
+
+
+@dataclass
+class ConfirmRun:
+    confirmed: set[tuple[int, int]]
+    stats: ConfirmStats
+    ollama_version: str
+    model_digest: str
+    self_test: dict[str, Any] | None
+
+
+def confirm_candidates(settings: Settings, client: ModelClient, prompt: FrozenText, candidates: list[Any],
+                       cache: ReplyCache) -> ConfirmRun:
+    """The arm C calls with the extraction stage's start checks; the caller holds the GPU lease.
+
+    Unloads every resident model, checks the served Ollama version and model digest against `extract.stage`'s frozen
+    values (ConfirmSetupError otherwise), runs the truncation self-test when there is a candidate, confirms each
+    candidate's names once and unloads the model in `finally`. `candidates` are `canonicalise.Candidate`s."""
+    from insightex.extract.calls import run_self_test
+
+    st = settings.extract.stage
+    model = settings.graph.canonicaliser.confirm_model
+    try:
+        for m in client.resident():
+            client.unload(m["name"])
+        version, digest = client.version(), client.digest(model)
+        if model != st.model or digest != st.frozen_model_digest:
+            raise ConfirmSetupError("model", f"the confirmation model must be the frozen extraction model ({st.model}, "
+                                             f"digest {st.frozen_model_digest}); served {model} with digest {digest}")
+        if version != st.frozen_ollama_version:
+            raise ConfirmSetupError("version", f"Ollama is {version}, not the frozen {st.frozen_ollama_version}")
+        self_test = run_self_test(client, settings, model) if candidates else None
+        conf = Confirmer(settings, client, prompt, digest, cache)
+        confirmed = {k.units for k in candidates if conf.confirm(*k.names)}
+    finally:
+        try:
+            client.unload(model)
+        except Exception as e:  # noqa: BLE001 - the unload must not hide the run's own error
+            log.warning("arm C: unload of the confirmation model failed: %s", e)
+    return ConfirmRun(confirmed, conf.stats, version, digest, self_test)

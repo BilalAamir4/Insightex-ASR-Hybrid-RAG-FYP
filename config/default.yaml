@@ -230,8 +230,12 @@ extract:                            # M7 extraction evaluation harness (ADR-0048
     idle_vram_min_ratio: 0.9        # share; idle VRAM above baseline before a repeat must be at least this times the figure after Day 4 repeat 1
     out_dir: docs/evidence/m7/session3/keepalive  # one <UTC stamp>/ folder per session (session.json, windows.json, replies.jsonl)
 
-graph:                              # M8 lecture graph (ADR-0059); `insightex graph-eval`; the `graph` stage comes in M8 Session 3
+graph:                              # M8 lecture graph (ADR-0059): the `graph` stage after `extract`, and `insightex graph-eval`
   use_model_relations: false        # decision 8: write model relations as unevaluated model_relation edges; turning it on needs a later ADR with a passing evaluation
+  frozen_config_sha256: null        # decision 5: sha256 of graph.canonicaliser pinned at the freeze (tag m8-canonicaliser-frozen); null skips the graph stage, any other hash than the config's fails it
+  stage:                            # the graph stage's run settings (not hashed into the canonicaliser config)
+    encode_timeout_s: 600           # seconds; arms B and C: the CPU encoder subprocess is killed after this long
+    kill_grace_s: 5                 # seconds between SIGTERM and SIGKILL when the encoder subprocess is stopped
   canonicaliser:                    # decisions 4 to 6; this block's canonical JSON is hashed and pinned at the freeze (decision 5)
     arm: A                          # A rules, B rules + BGE-M3 complete linkage, C rules + embedding/initials candidates confirmed by the LLM; chosen in M8 Session 4
     key_rules: key-v1               # version of the arm A key rule (insightex.graph.graph_schema.arm_a_key)

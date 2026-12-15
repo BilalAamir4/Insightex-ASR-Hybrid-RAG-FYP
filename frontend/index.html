@@ -277,6 +277,12 @@ const ERROR_MESSAGES = {
   EXTRACT_OLLAMA_ERROR: "Ollama returned an error during concept extraction. Retry the job.",
   EXTRACT_HOLD_AFTER_EXTRACTION: "This lecture has already been through concept extraction, so it can no longer be held.",
   EXTRACT_HOLD_JOB_ACTIVE: "A job for this lecture is already running, so it could not be held. Wait for it to finish.",
+  GRAPH_CONFIG_MISMATCH: "The concept graph settings differ from the frozen ones, so the concept graph was not built.",
+  GRAPH_CONFIG_INCOMPLETE: "The concept graph settings are incomplete, so the concept graph was not built.",
+  GRAPH_MODEL_MISMATCH: "The model in Ollama is not the one the concept graph was evaluated with.",
+  GRAPH_OLLAMA_VERSION: "Ollama is not the version the concept graph was evaluated on.",
+  GRAPH_OLLAMA_ERROR: "The concept graph could not use Ollama. Start Ollama, then retry the job.",
+  GRAPH_INVALID: "The concept graph failed its checks and was not saved. Retry the job.",
   // the ask box (ADR-0047)
   QUESTION_EMPTY: "Type a question first.",
   QUESTION_TOO_LONG: "That question is too long. Please shorten it.",

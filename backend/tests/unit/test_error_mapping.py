@@ -11,7 +11,7 @@ E = ErrorCode
 
 def test_every_code_has_a_message():
     assert set(DEFAULT_MESSAGES) == set(ErrorCode)
-    assert len(ErrorCode) == 49  # 28 ingest codes + 9 added by M4 session 2 + 3 added by M5 + 9 added by M7 Session 3
+    assert len(ErrorCode) == 55  # 28 ingest codes + 9 added by M4 session 2 + 3 added by M5 + 9 added by M7 Session 3 + 6 added by M8 Session 3
     err = IngestError("TOO_LONG")
     assert err.code is E.TOO_LONG and err.to_dict() == {"code": "TOO_LONG", "message": DEFAULT_MESSAGES[E.TOO_LONG]}
 

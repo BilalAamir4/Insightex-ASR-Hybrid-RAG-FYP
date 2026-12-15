@@ -497,8 +497,15 @@ class GraphEval(_Section):
         return v
 
 
+class GraphStage(_Section):
+    encode_timeout_s: float
+    kill_grace_s: float
+
+
 class Graph(_Section):
     use_model_relations: bool
+    frozen_config_sha256: str | None
+    stage: GraphStage
     canonicaliser: GraphCanonicaliser
     eval: GraphEval
 

@@ -21,7 +21,6 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
-import logging
 import subprocess
 import time
 from collections.abc import Callable
@@ -31,12 +30,16 @@ from pathlib import Path
 from typing import Any
 
 from insightex.core.config import Settings, repo_root
-from insightex.extract.calls import ModelClient, run_self_test
+from insightex.extract.calls import ModelClient
 from insightex.graph import canonicalise as cz
 from insightex.graph.config import canonicaliser_sha256
-from insightex.graph.confirm import Confirmer, ReplyCache, load_prompt
-
-log = logging.getLogger(__name__)
+from insightex.graph.confirm import (
+    ConfirmSetupError,
+    ConfirmStats,
+    ReplyCache,
+    confirm_candidates,
+    load_prompt,
+)
 
 NODES_FORMAT = "m8-nodes-v1"
 ARMS = ("0", "A", "B", "C")
@@ -186,14 +189,14 @@ def run(ctx: EvalContext, lecture_id: str, arm: str, out: Path, extraction_path:
             assert prompt is not None
             taus = grid(s.graph.eval.tau_low_grid)
             candidates = cz.arm_c_candidates(items, units, sim, taus[0], c.embed_min_key_chars)
-            confirmed, conf = _confirm_all(ctx, prompt, candidates, record)
+            confirmed, stats = _confirm_all(ctx, prompt, candidates, record)
             for tau_low in taus:
                 subset = [k for k in candidates if k.initials or k.cosine >= tau_low]
                 clusters = cz.arm_c(units, subset, confirmed)
                 add(f"nodes_C_taulow{tau_low:.3f}.json", clusters, {"tau_low": tau_low},
                     {"arm": "C", "tau_low": tau_low})
-            record["confirm"] = {k: v for k, v in asdict(conf.stats).items() if k != "failures"}
-            record["confirm"]["failure_kinds"] = sorted({f.split(":")[0] for f in conf.stats.failures})
+            record["confirm"] = {k: v for k, v in asdict(stats).items() if k != "failures"}
+            record["confirm"]["failure_kinds"] = sorted({f.split(":")[0] for f in stats.failures})
             record["candidates"] = {"total": len(candidates), "initials": sum(k.initials for k in candidates)}
     record["cost"]["wall_s"] = round(time.monotonic() - t0, 3)
     out.mkdir(parents=True, exist_ok=True)
@@ -207,32 +210,14 @@ def run(ctx: EvalContext, lecture_id: str, arm: str, out: Path, extraction_path:
 
 
 def _confirm_all(ctx: EvalContext, prompt: Any, candidates: list[cz.Candidate], record: dict[str, Any]
-                 ) -> tuple[set[tuple[int, int]], Confirmer]:
+                 ) -> tuple[set[tuple[int, int]], ConfirmStats]:
     s = ctx.settings
-    st = s.extract.stage
-    model = s.graph.canonicaliser.confirm_model
-    client = ctx.client_factory(s)
-    confirmed: set[tuple[int, int]] = set()
     with ctx.lease("m8-eval:arm-C"):
         try:
-            for m in client.resident():
-                client.unload(m["name"])
-            version, digest = client.version(), client.digest(model)
-            record["ollama_version_served"], record["model_digest_served"] = version, digest
-            if model != st.model or digest != st.frozen_model_digest:
-                raise EvalRefused(f"the confirmation model must be the frozen extraction model ({st.model}, digest "
-                                  f"{st.frozen_model_digest}); served {model} with digest {digest}")
-            if version != st.frozen_ollama_version:
-                raise EvalRefused(f"Ollama is {version}, not the frozen {st.frozen_ollama_version}")
-            record["self_test"] = run_self_test(client, s, model) if candidates else None
-            conf = Confirmer(s, client, prompt, digest, ReplyCache(s.graph.eval.cache_dir))
-            for k in candidates:
-                if conf.confirm(*k.names):
-                    confirmed.add(k.units)
-        finally:
-            try:
-                client.unload(model)
-            except Exception as e:  # noqa: BLE001 - the unload must not hide the run's own error
-                log.warning("graph-eval: unload of the confirmation model failed: %s", e)
+            res = confirm_candidates(s, ctx.client_factory(s), prompt, candidates, ReplyCache(s.graph.eval.cache_dir))
+        except ConfirmSetupError as e:
+            raise EvalRefused(str(e)) from e
+    record["ollama_version_served"], record["model_digest_served"] = res.ollama_version, res.model_digest
+    record["self_test"] = res.self_test
     record["prompt_sha256"] = prompt.sha256
-    return confirmed, conf
+    return res.confirmed, res.stats

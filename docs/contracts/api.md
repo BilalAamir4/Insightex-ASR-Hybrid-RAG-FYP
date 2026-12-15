@@ -116,6 +116,25 @@ The lecture's `extraction` is `{"state", "windows", "failed"}`. `state`, checked
 
 **The extraction hold** is CLI only: `insightex ingest <youtube url> --hold-extract` or `insightex ingest-file <path> --hold-extract` runs every stage except `extract` (`skipped`, no model call, no GPU lease) and records a sticky hold in the workspace manifest. It is refused before any job with `EXTRACT_HOLD_JOB_ACTIVE` (a job for the lecture is queued or running) or `EXTRACT_HOLD_AFTER_EXTRACTION` (the lecture was already extracted); a non-YouTube link is refused without a code. `insightex extract-hold release <lecture_id>` enqueues a job of kind `extract_hold_release` (no stages: `stages` is `[]`), which writes `released_at`; a later re-add extracts. `insightex extract-hold list` lists held lectures. A held lecture is never evicted from the cache.
 
+## Concept graph (M8 Session 3, ADR-0059)
+
+`ingest_link` and `ingest_file` jobs have a sixth stage, `graph` ("Build concept graph"), after `extract`. It writes `graph.json` (schema `backend/src/insightex/graph/graph.schema.json`) and `graph_run.json` (counts and costs only). It is `skipped`, with nothing published:
+- while `graph.frozen_config_sha256` is null (the canonicaliser is not frozen yet), with the message `canonicaliser not frozen`;
+- whenever `extract` is skipped (the extraction hold), with the message `extract skipped: extraction held`.
+
+A failed `extract` fails the job before `graph`. The stage fails with one of these codes:
+
+| Code | When |
+|---|---|
+| `GRAPH_CONFIG_MISMATCH` | `graph.canonicaliser` hashes to something other than `graph.frozen_config_sha256` (ADR-0059 decision 5) |
+| `GRAPH_CONFIG_INCOMPLETE` | arm B without `tau`, or arm C without `tau_low` |
+| `GRAPH_MODEL_MISMATCH` | arm C: the served confirmation model is not the frozen extraction model and digest |
+| `GRAPH_OLLAMA_VERSION` | arm C: Ollama is not the frozen version |
+| `GRAPH_OLLAMA_ERROR` | arm C: Ollama unreachable, an HTTP error, or the truncation self-test failed |
+| `GRAPH_INVALID` | the built graph failed the decision 10 checks; nothing was published |
+
+The graph is not exposed through the API yet (M9).
+
 ## Search
 
 | Request | Response |

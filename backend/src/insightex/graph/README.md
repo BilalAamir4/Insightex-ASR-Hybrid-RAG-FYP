@@ -11,6 +11,7 @@
 - `canonicalise.py`: items, arms 0/A/B/C and node names (decisions 1, 4 and 6); pure functions, no I/O (Session 2).
 - `confirm.py`: arm C confirmation calls with the frozen prompt, one retry, a reply cache (Session 2).
 - `config.py`: the `graph.canonicaliser` hash (decision 5).
+- `stage.py`, `build.py`: the `graph` stage (Session 3) and the pure `graph.json` writer; `graph_summary` for M9.
 - `eval.py`, `cli.py`: `insightex graph-eval run|config-hash`, the comparison runner for Session 4; writes `m8-nodes-v1` files for `tools/cluster_concepts score` and a counts-only `run.json`.
 
-**Status:** Sessions 1 and 2 done (13 and 15 Dec 2026, synthetic fixtures only). The `graph` stage (Session 3) is not built yet. The arm C confirmation prompt is approved and pinned (15 Dec 2026); arm C refuses any other prompt hash.
+**Status:** Sessions 1 and 2 done (13 and 15 Dec 2026, synthetic fixtures only). Session 3 done (15 Dec 2026): the `graph` stage runs after `extract` but is skipped until the Session 4 freeze pins `graph.frozen_config_sha256`. The arm C confirmation prompt is approved and pinned (15 Dec 2026); arm C refuses any other prompt hash.

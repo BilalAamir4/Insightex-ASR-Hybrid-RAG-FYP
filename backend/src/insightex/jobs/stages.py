@@ -111,7 +111,8 @@ class Stage(ABC):
 
     - `name`: lowercase identifier, unique within the pipeline; it is a directory name.
     - `version`: string; bump it whenever a code change alters this stage's outputs.
-    - `needs_gpu`: the runner holds the GPU lease for the duration of `run`.
+    - `needs_gpu`: the runner holds the GPU lease for the duration of `run` (`needs_gpu_for` may decide it from the
+      settings, e.g. the graph stage needs it only for canonicaliser arm C).
     - `outputs`: file names (relative to the stage directory) that `run` must create.
 
     `run` must be idempotent: it writes only into `ctx.staging_dir`, and a rerun after a crash starts
@@ -123,6 +124,10 @@ class Stage(ABC):
     version: str
     needs_gpu: bool = False
     outputs: tuple[str, ...] = ()
+
+    def needs_gpu_for(self, settings: Settings) -> bool:
+        """Whether the runner holds the GPU lease while this stage runs with these settings (default: `needs_gpu`)."""
+        return self.needs_gpu
 
     @abstractmethod
     def config_fingerprint(self, ctx: KeyContext) -> dict[str, Any]:
@@ -150,8 +155,9 @@ class Stage(ABC):
 
     def skip_reason(self, ctx: KeyContext, workspaces: Workspaces) -> str | None:
         """A reason to skip this stage for this job, or None to run it (default). A skipped stage calls nothing,
-        takes no GPU lease and publishes nothing; the runner marks it `skipped` and calls `on_skipped`. Only a last
-        stage may skip, so no later stage chains from it (ADR-0054 decision 8, the extraction hold)."""
+        takes no GPU lease and publishes nothing; the runner marks it `skipped` and calls `on_skipped`. Every later
+        stage is then skipped too (nothing could chain from it) and gets `on_upstream_skipped` (ADR-0054 decision 8,
+        the extraction hold; ADR-0059 decision 10, the graph stage after a held extraction)."""
         return None
 
     def skip_counts_as_current(self, ctx: KeyContext, workspaces: Workspaces) -> bool:
@@ -161,6 +167,10 @@ class Stage(ABC):
 
     def on_skipped(self, ctx: KeyContext, workspaces: Workspaces) -> None:
         """Called by the worker after the stage was skipped, for example to record why in the manifest. An error here
+        fails the job."""
+
+    def on_upstream_skipped(self, ctx: KeyContext, workspaces: Workspaces, upstream: str, reason: str) -> None:
+        """Called by the worker when this stage is skipped because the earlier stage `upstream` skipped. An error here
         fails the job."""
 
     def after_stage(self, ctx: KeyContext, upstream: dict[str, Path]) -> None:
@@ -238,8 +248,6 @@ def register_pipeline(
             raise ValueError(f"pipeline {kind!r}: a kind with an action has no stages")
     elif not stages or len(set(names)) != len(names):
         raise ValueError(f"pipeline {kind!r} needs at least one stage and unique stage names")
-    if any(type(s).skip_reason is not Stage.skip_reason for s in stages[:-1]):
-        raise ValueError(f"pipeline {kind!r}: only the last stage may skip")
     _PIPELINES[kind] = tuple(stages)
     if source_for is not None:
         _SOURCES[kind] = source_for

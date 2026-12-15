@@ -60,6 +60,12 @@ class ErrorCode(StrEnum):
     EXTRACT_OLLAMA_ERROR = "EXTRACT_OLLAMA_ERROR"
     EXTRACT_HOLD_AFTER_EXTRACTION = "EXTRACT_HOLD_AFTER_EXTRACTION"
     EXTRACT_HOLD_JOB_ACTIVE = "EXTRACT_HOLD_JOB_ACTIVE"
+    GRAPH_CONFIG_MISMATCH = "GRAPH_CONFIG_MISMATCH"
+    GRAPH_CONFIG_INCOMPLETE = "GRAPH_CONFIG_INCOMPLETE"
+    GRAPH_MODEL_MISMATCH = "GRAPH_MODEL_MISMATCH"
+    GRAPH_OLLAMA_VERSION = "GRAPH_OLLAMA_VERSION"
+    GRAPH_OLLAMA_ERROR = "GRAPH_OLLAMA_ERROR"
+    GRAPH_INVALID = "GRAPH_INVALID"
 
 
 DEFAULT_MESSAGES: dict[ErrorCode, str] = {
@@ -157,6 +163,19 @@ DEFAULT_MESSAGES: dict[ErrorCode, str] = {
         "A job for this lecture is already queued or running, so a hold could not stop it from extracting. "
         "Wait for it to finish, then ingest again with --hold-extract."
     ),
+    ErrorCode.GRAPH_CONFIG_MISMATCH: (
+        "The concept graph settings differ from the frozen ones, so the concept graph was not built. "
+        "Bilal must restore the frozen settings or freeze again."
+    ),
+    ErrorCode.GRAPH_CONFIG_INCOMPLETE: "The concept graph settings are incomplete, so the concept graph was not built.",
+    ErrorCode.GRAPH_MODEL_MISMATCH: (
+        "The model in Ollama is not the one the concept graph was evaluated with, so the concept graph was not built."
+    ),
+    ErrorCode.GRAPH_OLLAMA_VERSION: (
+        "Ollama is not the version the concept graph was evaluated on, so the concept graph was not built."
+    ),
+    ErrorCode.GRAPH_OLLAMA_ERROR: "The concept graph could not use Ollama. Start Ollama, then retry the job.",
+    ErrorCode.GRAPH_INVALID: "The concept graph failed its checks and was not saved. Retry the job; if it fails again, check the worker log.",
 }
 
 

@@ -168,7 +168,14 @@ def _run_pipeline(conn, job, settings, workspaces, gpu_lease, should_stop) -> st
                 store.update_stage(conn, job.id, idx, status="skipped", progress=1.0, message=skip, error=None,
                                    finished_at=utcnow())
                 log.info("stage skipped: %s", skip)
-                continue
+                # nothing can chain from a skipped stage: every later stage is skipped too (ADR-0059 decision 10)
+                for later_idx, later in enumerate(pipeline[idx + 1:], start=idx + 1):
+                    LOG_CONTEXT.set((job.id, later.name))
+                    later.on_upstream_skipped(key_ctx, workspaces, stage.name, skip)
+                    store.update_stage(conn, job.id, later_idx, status="skipped", progress=1.0,
+                                       message=f"{stage.name} skipped: {skip}", error=None, finished_at=utcnow())
+                    log.info("stage skipped: %s skipped", stage.name)
+                break
         except Exception as exc:  # noqa: BLE001 - a failed skip check or hold record fails the job, not the worker
             return _fail(conn, job, idx, exc, settings, workspaces)
         try:
@@ -221,7 +228,8 @@ def pipeline_is_current(kind: str, payload: dict, workspace_id: str, settings: S
     Uses the stages' own fingerprints and the same chain as `_run_pipeline` (including the rule for an input that a
     later stage consumed), so a re-add can be skipped exactly when a job would find every stage cached. A stage whose
     fingerprint cannot be built (for example a missing language) makes the answer False. A stage the job would skip
-    (the extraction hold, ADR-0054 decision 8) counts as current.
+    (the extraction hold, ADR-0054 decision 8) counts as current, and so do the stages after it, which a job would
+    skip with it.
     """
     pipeline = get_pipeline(kind)
     chain_root = get_chain_root(kind)
@@ -230,7 +238,7 @@ def pipeline_is_current(kind: str, payload: dict, workspace_id: str, settings: S
     for idx, stage in enumerate(pipeline):
         try:
             if stage.skip_counts_as_current(key_ctx, workspaces):  # a held stage counts as current (ADR-0054)
-                continue
+                return True  # every later stage would be skipped with it
             key = stage_key(stage.name, stage.version, stage.config_fingerprint(key_ctx), upstream_key)
         except Exception:  # noqa: BLE001 - the job itself reports a bad fingerprint
             return False
@@ -273,7 +281,7 @@ def _run_stage(
     staging = workspaces.staging_dir(job.workspace_id, stage.name, key, os.getpid())
     started = time.monotonic()
     try:
-        with lease.hold(job.id, stage.name) if stage.needs_gpu else nullcontext():
+        with lease.hold(job.id, stage.name) if stage.needs_gpu_for(settings) else nullcontext():
             shutil.rmtree(staging, ignore_errors=True)
             staging.mkdir(parents=True)
             store.update_stage(
