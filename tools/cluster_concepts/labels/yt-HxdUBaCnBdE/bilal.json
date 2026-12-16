@@ -1,0 +1,439 @@
+{
+  "lecture_id": "yt-HxdUBaCnBdE",
+  "items_sha256": "90d94e204c327a88776591b1196804f8e9a8faa09034fad1ffe9248ccda0b84d",
+  "labeller": "bilal",
+  "instructions": "Give every item a cluster name (any short text). Items with the same cluster name are the same idea. Rules: docs/labelling/m8_duplicate_clusters.md. Do not edit item_id or label.",
+  "entries": [
+    {
+      "item_id": "i001",
+      "label": "principal component analysis",
+      "windows": [
+        0,
+        9,
+        12,
+        13,
+        38,
+        39,
+        40,
+        42,
+        46,
+        47,
+        48,
+        50,
+        51
+      ],
+      "cluster": "1"
+    },
+    {
+      "item_id": "i002",
+      "label": "feature",
+      "windows": [
+        1,
+        5,
+        7,
+        8,
+        29,
+        46
+      ],
+      "cluster": "2"
+    },
+    {
+      "item_id": "i003",
+      "label": "target variable",
+      "windows": [
+        2,
+        3,
+        25
+      ],
+      "cluster": "3"
+    },
+    {
+      "item_id": "i004",
+      "label": "area",
+      "windows": [
+        3
+      ],
+      "cluster": "4"
+    },
+    {
+      "item_id": "i005",
+      "label": "bathroom",
+      "windows": [
+        3
+      ],
+      "cluster": "5"
+    },
+    {
+      "item_id": "i006",
+      "label": "classification",
+      "windows": [
+        4,
+        5
+      ],
+      "cluster": "6"
+    },
+    {
+      "item_id": "i007",
+      "label": "classification problem",
+      "windows": [
+        4
+      ],
+      "cluster": "6"
+    },
+    {
+      "item_id": "i008",
+      "label": "machine learning model",
+      "windows": [
+        5
+      ],
+      "cluster": "7"
+    },
+    {
+      "item_id": "i009",
+      "label": "principal component",
+      "windows": [
+        9,
+        13,
+        14,
+        45
+      ],
+      "cluster": "1"
+    },
+    {
+      "item_id": "i010",
+      "label": "pixel",
+      "windows": [
+        10
+      ],
+      "cluster": "8"
+    },
+    {
+      "item_id": "i011",
+      "label": "eigenvector",
+      "windows": [
+        14
+      ],
+      "cluster": "9"
+    },
+    {
+      "item_id": "i012",
+      "label": "eigenvalue",
+      "windows": [
+        14
+      ],
+      "cluster": "9"
+    },
+    {
+      "item_id": "i013",
+      "label": "pca",
+      "windows": [
+        15
+      ],
+      "cluster": "1"
+    },
+    {
+      "item_id": "i014",
+      "label": "component",
+      "windows": [
+        16
+      ],
+      "cluster": "1"
+    },
+    {
+      "item_id": "i015",
+      "label": "feature scaling",
+      "windows": [
+        17,
+        18
+      ],
+      "cluster": "10"
+    },
+    {
+      "item_id": "i016",
+      "label": "dimensionality reduction technique",
+      "windows": [
+        19
+      ],
+      "cluster": "11"
+    },
+    {
+      "item_id": "i017",
+      "label": "digits dataset",
+      "windows": [
+        20
+      ],
+      "cluster": "12"
+    },
+    {
+      "item_id": "i018",
+      "label": "sample",
+      "windows": [
+        21
+      ],
+      "cluster": "13"
+    },
+    {
+      "item_id": "i019",
+      "label": "numpy array",
+      "windows": [
+        22,
+        43
+      ],
+      "cluster": "14"
+    },
+    {
+      "item_id": "i020",
+      "label": "reshape",
+      "windows": [
+        22
+      ],
+      "cluster": "15"
+    },
+    {
+      "item_id": "i021",
+      "label": "array",
+      "windows": [
+        23
+      ],
+      "cluster": "16"
+    },
+    {
+      "item_id": "i022",
+      "label": "metric",
+      "windows": [
+        24
+      ],
+      "cluster": "17"
+    },
+    {
+      "item_id": "i023",
+      "label": "feature set",
+      "windows": [
+        25
+      ],
+      "cluster": "18"
+    },
+    {
+      "item_id": "i024",
+      "label": "pandas data frame",
+      "windows": [
+        26
+      ],
+      "cluster": "19"
+    },
+    {
+      "item_id": "i025",
+      "label": "column name",
+      "windows": [
+        27
+      ],
+      "cluster": "20"
+    },
+    {
+      "item_id": "i026",
+      "label": "data frame",
+      "windows": [
+        28,
+        29
+      ],
+      "cluster": "21"
+    },
+    {
+      "item_id": "i027",
+      "label": "data set",
+      "windows": [
+        29
+      ],
+      "cluster": "42"
+    },
+    {
+      "item_id": "i028",
+      "label": "standard scaler",
+      "windows": [
+        30,
+        31
+      ],
+      "cluster": "22"
+    },
+    {
+      "item_id": "i029",
+      "label": "min max scaler",
+      "windows": [
+        30
+      ],
+      "cluster": "23"
+    },
+    {
+      "item_id": "i030",
+      "label": "training data set",
+      "windows": [
+        32
+      ],
+      "cluster": "24"
+    },
+    {
+      "item_id": "i031",
+      "label": "test data set",
+      "windows": [
+        32
+      ],
+      "cluster": "25"
+    },
+    {
+      "item_id": "i032",
+      "label": "train-test split method",
+      "windows": [
+        33
+      ],
+      "cluster": "26"
+    },
+    {
+      "item_id": "i033",
+      "label": "training sample",
+      "windows": [
+        34
+      ],
+      "cluster": "27"
+    },
+    {
+      "item_id": "i034",
+      "label": "test sample",
+      "windows": [
+        34
+      ],
+      "cluster": "28"
+    },
+    {
+      "item_id": "i035",
+      "label": "random state",
+      "windows": [
+        34
+      ],
+      "cluster": "29"
+    },
+    {
+      "item_id": "i036",
+      "label": "train test split",
+      "windows": [
+        34
+      ],
+      "cluster": "26"
+    },
+    {
+      "item_id": "i037",
+      "label": "logistic regression",
+      "windows": [
+        35,
+        37,
+        48,
+        49
+      ],
+      "cluster": "30"
+    },
+    {
+      "item_id": "i038",
+      "label": "decision tree",
+      "windows": [
+        35
+      ],
+      "cluster": "31"
+    },
+    {
+      "item_id": "i039",
+      "label": "support vector machine",
+      "windows": [
+        35
+      ],
+      "cluster": "32"
+    },
+    {
+      "item_id": "i040",
+      "label": "model",
+      "windows": [
+        36
+      ],
+      "cluster": "7"
+    },
+    {
+      "item_id": "i041",
+      "label": "fit_transform method",
+      "windows": [
+        41
+      ],
+      "cluster": "33"
+    },
+    {
+      "item_id": "i042",
+      "label": "feature transform method",
+      "windows": [
+        42
+      ],
+      "cluster": "34"
+    },
+    {
+      "item_id": "i043",
+      "label": "variation ratio",
+      "windows": [
+        44
+      ],
+      "cluster": "35"
+    },
+    {
+      "item_id": "i044",
+      "label": "iteration",
+      "windows": [
+        49
+      ],
+      "cluster": "36"
+    },
+    {
+      "item_id": "i045",
+      "label": "gradient descent",
+      "windows": [
+        49
+      ],
+      "cluster": "37"
+    },
+    {
+      "item_id": "i046",
+      "label": "accuracy",
+      "windows": [
+        54,
+        55
+      ],
+      "cluster": "38"
+    },
+    {
+      "item_id": "i047",
+      "label": "principle component",
+      "windows": [
+        54
+      ],
+      "cluster": "1"
+    },
+    {
+      "item_id": "i048",
+      "label": "outlier removal",
+      "windows": [
+        56
+      ],
+      "cluster": "39"
+    },
+    {
+      "item_id": "i049",
+      "label": "label encoding",
+      "windows": [
+        57
+      ],
+      "cluster": "40"
+    },
+    {
+      "item_id": "i050",
+      "label": "scaling",
+      "windows": [
+        57
+      ],
+      "cluster": "41"
+    }
+  ]
+}
