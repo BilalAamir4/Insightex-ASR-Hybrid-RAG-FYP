@@ -1,0 +1,719 @@
+{
+  "tool_version": 2,
+  "item_rule": "nfc-strip-v1",
+  "lecture_id": "yt-HxdUBaCnBdE",
+  "extraction_key": "1fe5b694b23b1c52",
+  "extraction_sha256": "cac8fe6484987cffc560bbdcd59988730e37be8ab569b487b622fd27490d611c",
+  "windows_sha256": "18c5e8db9d71df4c7742a5948614311be55d052f8936ccad082db3ac31e7fc47",
+  "exported_at": "2026-12-16T16:58:57Z",
+  "records": 81,
+  "windows_in_extraction": 58,
+  "windows_in_grid": 59,
+  "items": [
+    {
+      "item_id": "i001",
+      "label": "principal component analysis",
+      "windows": [
+        {
+          "window_index": 0,
+          "start_s": 0.0,
+          "end_s": 30.0
+        },
+        {
+          "window_index": 9,
+          "start_s": 270.0,
+          "end_s": 300.0
+        },
+        {
+          "window_index": 12,
+          "start_s": 360.0,
+          "end_s": 390.0
+        },
+        {
+          "window_index": 13,
+          "start_s": 390.0,
+          "end_s": 420.0
+        },
+        {
+          "window_index": 38,
+          "start_s": 1140.0,
+          "end_s": 1170.0
+        },
+        {
+          "window_index": 39,
+          "start_s": 1170.0,
+          "end_s": 1200.0
+        },
+        {
+          "window_index": 40,
+          "start_s": 1200.0,
+          "end_s": 1230.0
+        },
+        {
+          "window_index": 42,
+          "start_s": 1260.0,
+          "end_s": 1290.0
+        },
+        {
+          "window_index": 46,
+          "start_s": 1380.0,
+          "end_s": 1410.0
+        },
+        {
+          "window_index": 47,
+          "start_s": 1410.0,
+          "end_s": 1440.0
+        },
+        {
+          "window_index": 48,
+          "start_s": 1440.0,
+          "end_s": 1470.0
+        },
+        {
+          "window_index": 50,
+          "start_s": 1500.0,
+          "end_s": 1530.0
+        },
+        {
+          "window_index": 51,
+          "start_s": 1530.0,
+          "end_s": 1560.0
+        }
+      ]
+    },
+    {
+      "item_id": "i002",
+      "label": "feature",
+      "windows": [
+        {
+          "window_index": 1,
+          "start_s": 30.0,
+          "end_s": 60.0
+        },
+        {
+          "window_index": 5,
+          "start_s": 150.0,
+          "end_s": 180.0
+        },
+        {
+          "window_index": 7,
+          "start_s": 210.0,
+          "end_s": 240.0
+        },
+        {
+          "window_index": 8,
+          "start_s": 240.0,
+          "end_s": 270.0
+        },
+        {
+          "window_index": 29,
+          "start_s": 870.0,
+          "end_s": 900.0
+        },
+        {
+          "window_index": 46,
+          "start_s": 1380.0,
+          "end_s": 1410.0
+        }
+      ]
+    },
+    {
+      "item_id": "i003",
+      "label": "target variable",
+      "windows": [
+        {
+          "window_index": 2,
+          "start_s": 60.0,
+          "end_s": 90.0
+        },
+        {
+          "window_index": 3,
+          "start_s": 90.0,
+          "end_s": 120.0
+        },
+        {
+          "window_index": 25,
+          "start_s": 750.0,
+          "end_s": 780.0
+        }
+      ]
+    },
+    {
+      "item_id": "i004",
+      "label": "area",
+      "windows": [
+        {
+          "window_index": 3,
+          "start_s": 90.0,
+          "end_s": 120.0
+        }
+      ]
+    },
+    {
+      "item_id": "i005",
+      "label": "bathroom",
+      "windows": [
+        {
+          "window_index": 3,
+          "start_s": 90.0,
+          "end_s": 120.0
+        }
+      ]
+    },
+    {
+      "item_id": "i006",
+      "label": "classification",
+      "windows": [
+        {
+          "window_index": 4,
+          "start_s": 120.0,
+          "end_s": 150.0
+        },
+        {
+          "window_index": 5,
+          "start_s": 150.0,
+          "end_s": 180.0
+        }
+      ]
+    },
+    {
+      "item_id": "i007",
+      "label": "classification problem",
+      "windows": [
+        {
+          "window_index": 4,
+          "start_s": 120.0,
+          "end_s": 150.0
+        }
+      ]
+    },
+    {
+      "item_id": "i008",
+      "label": "machine learning model",
+      "windows": [
+        {
+          "window_index": 5,
+          "start_s": 150.0,
+          "end_s": 180.0
+        }
+      ]
+    },
+    {
+      "item_id": "i009",
+      "label": "principal component",
+      "windows": [
+        {
+          "window_index": 9,
+          "start_s": 270.0,
+          "end_s": 300.0
+        },
+        {
+          "window_index": 13,
+          "start_s": 390.0,
+          "end_s": 420.0
+        },
+        {
+          "window_index": 14,
+          "start_s": 420.0,
+          "end_s": 450.0
+        },
+        {
+          "window_index": 45,
+          "start_s": 1350.0,
+          "end_s": 1380.0
+        }
+      ]
+    },
+    {
+      "item_id": "i010",
+      "label": "pixel",
+      "windows": [
+        {
+          "window_index": 10,
+          "start_s": 300.0,
+          "end_s": 330.0
+        }
+      ]
+    },
+    {
+      "item_id": "i011",
+      "label": "eigenvector",
+      "windows": [
+        {
+          "window_index": 14,
+          "start_s": 420.0,
+          "end_s": 450.0
+        }
+      ]
+    },
+    {
+      "item_id": "i012",
+      "label": "eigenvalue",
+      "windows": [
+        {
+          "window_index": 14,
+          "start_s": 420.0,
+          "end_s": 450.0
+        }
+      ]
+    },
+    {
+      "item_id": "i013",
+      "label": "pca",
+      "windows": [
+        {
+          "window_index": 15,
+          "start_s": 450.0,
+          "end_s": 480.0
+        }
+      ]
+    },
+    {
+      "item_id": "i014",
+      "label": "component",
+      "windows": [
+        {
+          "window_index": 16,
+          "start_s": 480.0,
+          "end_s": 510.0
+        }
+      ]
+    },
+    {
+      "item_id": "i015",
+      "label": "feature scaling",
+      "windows": [
+        {
+          "window_index": 17,
+          "start_s": 510.0,
+          "end_s": 540.0
+        },
+        {
+          "window_index": 18,
+          "start_s": 540.0,
+          "end_s": 570.0
+        }
+      ]
+    },
+    {
+      "item_id": "i016",
+      "label": "dimensionality reduction technique",
+      "windows": [
+        {
+          "window_index": 19,
+          "start_s": 570.0,
+          "end_s": 600.0
+        }
+      ]
+    },
+    {
+      "item_id": "i017",
+      "label": "digits dataset",
+      "windows": [
+        {
+          "window_index": 20,
+          "start_s": 600.0,
+          "end_s": 630.0
+        }
+      ]
+    },
+    {
+      "item_id": "i018",
+      "label": "sample",
+      "windows": [
+        {
+          "window_index": 21,
+          "start_s": 630.0,
+          "end_s": 660.0
+        }
+      ]
+    },
+    {
+      "item_id": "i019",
+      "label": "numpy array",
+      "windows": [
+        {
+          "window_index": 22,
+          "start_s": 660.0,
+          "end_s": 690.0
+        },
+        {
+          "window_index": 43,
+          "start_s": 1290.0,
+          "end_s": 1320.0
+        }
+      ]
+    },
+    {
+      "item_id": "i020",
+      "label": "reshape",
+      "windows": [
+        {
+          "window_index": 22,
+          "start_s": 660.0,
+          "end_s": 690.0
+        }
+      ]
+    },
+    {
+      "item_id": "i021",
+      "label": "array",
+      "windows": [
+        {
+          "window_index": 23,
+          "start_s": 690.0,
+          "end_s": 720.0
+        }
+      ]
+    },
+    {
+      "item_id": "i022",
+      "label": "metric",
+      "windows": [
+        {
+          "window_index": 24,
+          "start_s": 720.0,
+          "end_s": 750.0
+        }
+      ]
+    },
+    {
+      "item_id": "i023",
+      "label": "feature set",
+      "windows": [
+        {
+          "window_index": 25,
+          "start_s": 750.0,
+          "end_s": 780.0
+        }
+      ]
+    },
+    {
+      "item_id": "i024",
+      "label": "pandas data frame",
+      "windows": [
+        {
+          "window_index": 26,
+          "start_s": 780.0,
+          "end_s": 810.0
+        }
+      ]
+    },
+    {
+      "item_id": "i025",
+      "label": "column name",
+      "windows": [
+        {
+          "window_index": 27,
+          "start_s": 810.0,
+          "end_s": 840.0
+        }
+      ]
+    },
+    {
+      "item_id": "i026",
+      "label": "data frame",
+      "windows": [
+        {
+          "window_index": 28,
+          "start_s": 840.0,
+          "end_s": 870.0
+        },
+        {
+          "window_index": 29,
+          "start_s": 870.0,
+          "end_s": 900.0
+        }
+      ]
+    },
+    {
+      "item_id": "i027",
+      "label": "data set",
+      "windows": [
+        {
+          "window_index": 29,
+          "start_s": 870.0,
+          "end_s": 900.0
+        }
+      ]
+    },
+    {
+      "item_id": "i028",
+      "label": "standard scaler",
+      "windows": [
+        {
+          "window_index": 30,
+          "start_s": 900.0,
+          "end_s": 930.0
+        },
+        {
+          "window_index": 31,
+          "start_s": 930.0,
+          "end_s": 960.0
+        }
+      ]
+    },
+    {
+      "item_id": "i029",
+      "label": "min max scaler",
+      "windows": [
+        {
+          "window_index": 30,
+          "start_s": 900.0,
+          "end_s": 930.0
+        }
+      ]
+    },
+    {
+      "item_id": "i030",
+      "label": "training data set",
+      "windows": [
+        {
+          "window_index": 32,
+          "start_s": 960.0,
+          "end_s": 990.0
+        }
+      ]
+    },
+    {
+      "item_id": "i031",
+      "label": "test data set",
+      "windows": [
+        {
+          "window_index": 32,
+          "start_s": 960.0,
+          "end_s": 990.0
+        }
+      ]
+    },
+    {
+      "item_id": "i032",
+      "label": "train-test split method",
+      "windows": [
+        {
+          "window_index": 33,
+          "start_s": 990.0,
+          "end_s": 1020.0
+        }
+      ]
+    },
+    {
+      "item_id": "i033",
+      "label": "training sample",
+      "windows": [
+        {
+          "window_index": 34,
+          "start_s": 1020.0,
+          "end_s": 1050.0
+        }
+      ]
+    },
+    {
+      "item_id": "i034",
+      "label": "test sample",
+      "windows": [
+        {
+          "window_index": 34,
+          "start_s": 1020.0,
+          "end_s": 1050.0
+        }
+      ]
+    },
+    {
+      "item_id": "i035",
+      "label": "random state",
+      "windows": [
+        {
+          "window_index": 34,
+          "start_s": 1020.0,
+          "end_s": 1050.0
+        }
+      ]
+    },
+    {
+      "item_id": "i036",
+      "label": "train test split",
+      "windows": [
+        {
+          "window_index": 34,
+          "start_s": 1020.0,
+          "end_s": 1050.0
+        }
+      ]
+    },
+    {
+      "item_id": "i037",
+      "label": "logistic regression",
+      "windows": [
+        {
+          "window_index": 35,
+          "start_s": 1050.0,
+          "end_s": 1080.0
+        },
+        {
+          "window_index": 37,
+          "start_s": 1110.0,
+          "end_s": 1140.0
+        },
+        {
+          "window_index": 48,
+          "start_s": 1440.0,
+          "end_s": 1470.0
+        },
+        {
+          "window_index": 49,
+          "start_s": 1470.0,
+          "end_s": 1500.0
+        }
+      ]
+    },
+    {
+      "item_id": "i038",
+      "label": "decision tree",
+      "windows": [
+        {
+          "window_index": 35,
+          "start_s": 1050.0,
+          "end_s": 1080.0
+        }
+      ]
+    },
+    {
+      "item_id": "i039",
+      "label": "support vector machine",
+      "windows": [
+        {
+          "window_index": 35,
+          "start_s": 1050.0,
+          "end_s": 1080.0
+        }
+      ]
+    },
+    {
+      "item_id": "i040",
+      "label": "model",
+      "windows": [
+        {
+          "window_index": 36,
+          "start_s": 1080.0,
+          "end_s": 1110.0
+        }
+      ]
+    },
+    {
+      "item_id": "i041",
+      "label": "fit_transform method",
+      "windows": [
+        {
+          "window_index": 41,
+          "start_s": 1230.0,
+          "end_s": 1260.0
+        }
+      ]
+    },
+    {
+      "item_id": "i042",
+      "label": "feature transform method",
+      "windows": [
+        {
+          "window_index": 42,
+          "start_s": 1260.0,
+          "end_s": 1290.0
+        }
+      ]
+    },
+    {
+      "item_id": "i043",
+      "label": "variation ratio",
+      "windows": [
+        {
+          "window_index": 44,
+          "start_s": 1320.0,
+          "end_s": 1350.0
+        }
+      ]
+    },
+    {
+      "item_id": "i044",
+      "label": "iteration",
+      "windows": [
+        {
+          "window_index": 49,
+          "start_s": 1470.0,
+          "end_s": 1500.0
+        }
+      ]
+    },
+    {
+      "item_id": "i045",
+      "label": "gradient descent",
+      "windows": [
+        {
+          "window_index": 49,
+          "start_s": 1470.0,
+          "end_s": 1500.0
+        }
+      ]
+    },
+    {
+      "item_id": "i046",
+      "label": "accuracy",
+      "windows": [
+        {
+          "window_index": 54,
+          "start_s": 1620.0,
+          "end_s": 1650.0
+        },
+        {
+          "window_index": 55,
+          "start_s": 1650.0,
+          "end_s": 1680.0
+        }
+      ]
+    },
+    {
+      "item_id": "i047",
+      "label": "principle component",
+      "windows": [
+        {
+          "window_index": 54,
+          "start_s": 1620.0,
+          "end_s": 1650.0
+        }
+      ]
+    },
+    {
+      "item_id": "i048",
+      "label": "outlier removal",
+      "windows": [
+        {
+          "window_index": 56,
+          "start_s": 1680.0,
+          "end_s": 1710.0
+        }
+      ]
+    },
+    {
+      "item_id": "i049",
+      "label": "label encoding",
+      "windows": [
+        {
+          "window_index": 57,
+          "start_s": 1710.0,
+          "end_s": 1740.0
+        }
+      ]
+    },
+    {
+      "item_id": "i050",
+      "label": "scaling",
+      "windows": [
+        {
+          "window_index": 57,
+          "start_s": 1710.0,
+          "end_s": 1740.0
+        }
+      ]
+    }
+  ]
+}
