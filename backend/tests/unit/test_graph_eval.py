@@ -139,7 +139,7 @@ def test_config_hash_is_stable_and_sensitive():
     assert canonicaliser_sha256(c) == canonicaliser_sha256(c)
     assert canonicaliser_block(c)["confirm_prompt_file"] == "config/prompts/m8_confirm_v1.txt"
     assert canonicaliser_sha256(c, tau=0.8) != canonicaliser_sha256(c, tau=0.825)
-    assert canonicaliser_sha256(c, arm="B") != canonicaliser_sha256(c)
+    assert canonicaliser_sha256(c, arm="A") != canonicaliser_sha256(c)
     with pytest.raises(KeyError):
         canonicaliser_sha256(c, nope=1)
 

@@ -112,9 +112,12 @@ class RecordingLease:
         yield
 
 
-def settings_for(arm="A", frozen=True, **canon):
-    c = {"arm": arm, **canon}
-    over: dict[str, Any] = {"jobs": {"progress_min_interval_s": 0.0}, "graph": {"canonicaliser": c}}
+def settings_for(arm="A", frozen=True, use_model_relations=False, **canon):
+    """Settings for one arm (tau and tau_low null unless given), pinned to their own hash or not pinned."""
+    c = {"arm": arm, "tau": None, "tau_low": None, **canon}
+    over: dict[str, Any] = {"jobs": {"progress_min_interval_s": 0.0},
+                            "graph": {"canonicaliser": c, "use_model_relations": use_model_relations,
+                                      "frozen_config_sha256": None}}
     if frozen:
         cfg = load_settings(over).graph.canonicaliser
         over["graph"]["frozen_config_sha256"] = canonicaliser_sha256(cfg)
@@ -167,9 +170,12 @@ def test_not_frozen_skips_and_records_it(env):
     assert pipeline_is_current(KIND, {}, WS, s, env[2])
 
 
-def test_the_default_config_is_not_frozen():
-    assert load_settings().graph.frozen_config_sha256 is None
-    assert load_settings().graph.use_model_relations is False
+def test_the_default_config_is_frozen_at_arm_b():
+    """The Session 4 freeze (ADR-0059 Outcome, 2026-12-16): arm B, tau 0.95, pinned hash equals the config's."""
+    g = load_settings().graph
+    assert (g.canonicaliser.arm, g.canonicaliser.tau, g.use_model_relations) == ("B", 0.95, False)
+    assert g.frozen_config_sha256 == canonicaliser_sha256(g.canonicaliser)
+    assert g.frozen_config_sha256 == "ec05249e7edc46e9a8d5c05571db1bfd411bb63f2d78b612afda25730c0ee64e"
 
 
 def test_a_hash_mismatch_fails_the_job(env):
@@ -242,8 +248,7 @@ def test_rerun_is_cached_and_the_relation_switch_changes_the_key(env):
     run(env, s)
     again = run(env, s)
     assert graph_row(again).status == "cached"
-    on = load_settings({"jobs": {"progress_min_interval_s": 0.0},
-                        "graph": {"frozen_config_sha256": s.graph.frozen_config_sha256, "use_model_relations": True}})
+    on = settings_for(use_model_relations=True)
     assert graph_summary(env[2], on, WS)["state"] == "outdated"
     job = run(env, on)
     assert graph_row(job).status == "succeeded"

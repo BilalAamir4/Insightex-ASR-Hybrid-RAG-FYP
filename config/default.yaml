@@ -232,18 +232,18 @@ extract:                            # M7 extraction evaluation harness (ADR-0048
 
 graph:                              # M8 lecture graph (ADR-0059): the `graph` stage after `extract`, and `insightex graph-eval`
   use_model_relations: false        # decision 8: write model relations as unevaluated model_relation edges; turning it on needs a later ADR with a passing evaluation
-  frozen_config_sha256: null        # decision 5: sha256 of graph.canonicaliser pinned at the freeze (tag m8-canonicaliser-frozen); null skips the graph stage, any other hash than the config's fails it
+  frozen_config_sha256: ec05249e7edc46e9a8d5c05571db1bfd411bb63f2d78b612afda25730c0ee64e  # decision 5: FROZEN 2026-12-16 (tag m8-canonicaliser-frozen), arm B tau 0.95; null skips the graph stage, any other hash than the config's fails it
   stage:                            # the graph stage's run settings (not hashed into the canonicaliser config)
     encode_timeout_s: 600           # seconds; arms B and C: the CPU encoder subprocess is killed after this long
     kill_grace_s: 5                 # seconds between SIGTERM and SIGKILL when the encoder subprocess is stopped
   canonicaliser:                    # decisions 4 to 6; this block's canonical JSON is hashed and pinned at the freeze (decision 5)
-    arm: A                          # A rules, B rules + BGE-M3 complete linkage, C rules + embedding/initials candidates confirmed by the LLM; chosen in M8 Session 4
+    arm: B                          # FROZEN 2026-12-16 (ADR-0059 Outcome, Session 4): A rules, B rules + BGE-M3 complete linkage, C rules + embedding/initials candidates confirmed by the LLM
     key_rules: key-v1               # version of the arm A key rule (insightex.graph.graph_schema.arm_a_key)
     alias_max_tokens: 5             # whitespace tokens; a longer model alias is neither merge evidence nor a node alias (dropped and counted)
     embed_min_key_chars: 4          # characters, spaces not counted; a shorter key never merges by embedding (decision 4: "3 or shorter" never merges)
     short_label_max_chars: 5        # characters, spaces not counted; a chosen label whose key is this short takes a long form when one expands it (decision 6)
-    tau: null                       # cosine; arm B merge threshold (complete linkage), set at the Session 4 freeze
-    tau_low: null                   # cosine; arm C candidate threshold, set at the Session 4 freeze
+    tau: 0.95                       # cosine; arm B merge threshold (complete linkage); FROZEN 2026-12-16 (top of the tuning grid)
+    tau_low: null                   # cosine; arm C candidate threshold; unused by arm B
     encoder_repo: BAAI/bge-m3       # arms B and C: embedding model, loaded from the offline cache on the CPU in fp32 (ADR-0045 query setup)
     encoder_revision: 5617a9f61b028005a4858fdac845db406aefb181  # HF snapshot of encoder_repo; pinned so a cache update cannot change merges
     confirm_prompt_file: config/prompts/m8_confirm_v1.txt  # FROZEN arm C confirmation prompt (system prompt + <<<RETRY>>> template): v1, approved by Bilal 2026-12-15

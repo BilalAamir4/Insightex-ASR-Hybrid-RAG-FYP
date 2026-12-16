@@ -35,7 +35,7 @@ def test_second_language_wins_and_one_transcript_stays_current(media, fake_asr):
     second, job2 = run_file_job(clip, settings, conn, language="english")
     assert job2.status == "succeeded", job2.error
     assert second.workspace_id == first.workspace_id and not second.deduplicated
-    assert [s.status for s in job2.stages][1:] == ["cached", "succeeded", "succeeded", "succeeded", "skipped"]
+    assert [s.status for s in job2.stages][1:] == ["cached", "succeeded", "succeeded", "succeeded", "succeeded"]
     assert [c.language for c in fake_asr[0].calls] == ["ur", "en"]
 
     ws = Workspaces(settings.jobs.workspaces_dir)
@@ -66,7 +66,7 @@ def test_upload_resumes_after_an_interruption_during_asr(media, fake_asr):
     fake_asr[0].error = None
     assert run_job(conn, store.claim_next(conn, 1), settings, ws) == "succeeded"
     job = store.get_job(conn, result.job_id)
-    assert [s.status for s in job.stages] == ["cached", "cached", "succeeded", "succeeded", "succeeded", "skipped"], [s.error for s in job.stages]
+    assert [s.status for s in job.stages] == ["cached", "cached", "succeeded", "succeeded", "succeeded", "succeeded"], [s.error for s in job.stages]
 
 
 # One case per stage that has settings (the upload `fetch` stage's only input is the file's hash: a different file is a

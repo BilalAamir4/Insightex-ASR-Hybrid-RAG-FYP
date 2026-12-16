@@ -1,8 +1,9 @@
 {
-  "_comment": "M8 lecture registry (ADR-0059 Amendments 1 and 2). The tool exports and scores only lectures listed here. role: tuning (Day 4 and fresh: arm, tau and tau_low choice), test (L2: exported only after tag m8-canonicaliser-frozen, scored once), never (held-out: refused). clusters_tag: the git tag of the frozen reference; scoring refuses until it exists. L2 is added here when Bilal chooses it.",
+  "_comment": "M8 lecture registry (ADR-0059 Amendments 1 and 2). The tool exports and scores only lectures listed here. role: tuning (Day 4 and fresh: arm, tau and tau_low choice), test (L2: exported only after tag m8-canonicaliser-frozen, scored once), never (held-out: refused). clusters_tag: the git tag of the frozen reference; scoring refuses until it exists. L2 = yt-HxdUBaCnBdE (Amendment 5).",
   "lectures": {
     "sha256-de27cb67c2acbedebd0c2c7416932b8a": {"name": "Day 4", "role": "tuning", "clusters_tag": "m8-day4-clusters-frozen"},
     "yt-YyXP7yCfOIU": {"name": "fresh (k-means)", "role": "tuning", "clusters_tag": "m8-fresh-clusters-frozen"},
-    "yt-5vqk6HnITko": {"name": "held-out", "role": "never", "clusters_tag": null}
+    "yt-5vqk6HnITko": {"name": "held-out", "role": "never", "clusters_tag": null},
+    "yt-HxdUBaCnBdE": {"name": "L2 (PCA, ADR-0059 Amendment 5)", "role": "test", "clusters_tag": "m8-l2-clusters-frozen"}
   }
 }

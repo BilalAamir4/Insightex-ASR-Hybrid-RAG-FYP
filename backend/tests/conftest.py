@@ -56,6 +56,9 @@ def fake_asr(request, monkeypatch):
 
     monkeypatch.setattr(index_stage, "make_encoder", lambda settings: FakeEncoder())
     monkeypatch.setattr(index_stage, "gpu_vram", gpu)
+    from insightex.graph import stage as graph_stage
+
+    monkeypatch.setattr(graph_stage, "make_encoder", lambda settings: FakeEncoder())  # graph arms B/C: no BGE-M3
     yield transcriber, gpu
 
 

@@ -30,7 +30,7 @@ These rules do not depend on the textbook. Two items are not one cluster because
 |---|---|---|
 | Day 4 (`sha256-de27cb67c2acbedebd0c2c7416932b8a`) | Bilal (recorded in `roles.json`, 29 Nov 2026) | none |
 | Fresh (`yt-YyXP7yCfOIU`), tuning data | Bilal (ADR-0059 Amendment 2) | none |
-| L2 (not chosen yet), test lecture | Bilal (ADR-0059 Amendment 4, 13 Dec 2026; limitation 8) | Fatima, blind (decided 13 Dec 2026); agreement figure only (pairwise F1 with pair counts), never enters the reference |
+| L2 (`yt-HxdUBaCnBdE`, ADR-0059 Amendment 5), test lecture | Bilal (ADR-0059 Amendment 4, 13 Dec 2026; limitation 8) | Fatima, blind (decided 13 Dec 2026); agreement figure only (pairwise F1 with pair counts), never enters the reference |
 
 Each lecture's roles are decided and recorded with `record-roles` **before** its export. The tool refuses an export without a `roles.json`.
 

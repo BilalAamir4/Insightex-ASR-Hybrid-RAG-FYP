@@ -322,6 +322,28 @@ Status: Accepted (2026-12-13, Bilal). Replaces, for L2, decision 2's "Fatima if 
 3. **Fatima's blindness:** she sees no arm output on any lecture (nodes, merges or scores), no model labels for L2 before the canonicaliser freeze (after it, only through the export), and not Bilal's L2 clustering before her own is frozen.
 4. Both roles are recorded with `record-roles` (reference `bilal`, second `fatima`) before the L2 export.
 
+## Amendment 5 (Accepted 2026-12-16): L2 from a reused speaker
+
+Status: Accepted (2026-12-16, Bilal).
+
+**Why.** Amendment 1, point 2, asks Bilal to choose L2 "from a speaker not used so far (not CampusX, Krish Naik Hindi or codebasics Hindi)". Bilal found no suitable 15 to 40 minute Hindi/Urdu machine learning teaching lecture from a new channel.
+
+1. **A reused speaker is allowed for L2.** This replaces only the speaker condition of Amendment 1, point 2. Every other L2 criterion, the blindness rule and the order of point 4 are unchanged.
+2. **L2 = `yt-HxdUBaCnBdE`:** codebasics Hindi, "Hindi Machine Learning Tutorial 16 - Principal Component Analysis (PCA) with Python Code", 1758 s (29.3 min, about 59 windows). The metadata check of 2026-12-16 (metadata only, no download) found that:
+   - it is not a dev lecture and had no workspace;
+   - it is an ML teaching lecture;
+   - it is within the 15 to 40 minute bound;
+   - it is Hindi, the tested language, confirmed by Bilal listening to a minute;
+   - PCA, principal components, dimensionality, eigenvectors and variance appear in neither extraction prompt v2, the M7 labelling guide, the M8 grouping guide nor the confirmation prompt, and PCA is not a dev lecture topic.
+3. **Limitation:** L2 shares its speaker with the fresh tuning lecture (`yt-YyXP7yCfOIU`, codebasics Hindi). That speaker's naming habits were in the data used to choose the arm and τ (Amendment 2), so L2's D and W may be slightly optimistic.
+4. **Nothing else changes.**
+5. **L2 extraction record (2026-12-16, before the canonicaliser freeze; counts and hashes only, nobody read a label):**
+   - **Ingest:** `--language hindi --hold-extract` (job `f386a255…`). The first attempt (job `f8320f9e…`) failed at fetch with a YouTube HTTP 403 on the video data, and a retry downloaded it. Normalise, ASR and index succeeded: 59 windows, 837 segments, speech to 1757 s of 1758 s, no gap over 60 s, Hindi (tested tier). Extraction was held and the graph stage was skipped with it.
+   - **Release and extraction:** hold released (job `63c2e8c5…`), then re-added (job `c769a744…`). Pre-check `check_ollama_frozen.py` OK.
+   - **Extraction:** stage v2, key **`1fe5b694b23b1c52`**, `extraction.json` sha256 **`cac8fe6484987cffc560bbdcd59988730e37be8ab569b487b622fd27490d611c`**. Extract `config_id` `5849f87a7eb9`, equal to Day 4's and the fresh lecture's (configuration A). Ollama 0.40.2, `gemma4:e4b` digest `dc35e8d9c606…`, prompt v2 `c7e061fc…`, self-test refused.
+   - **Counts:** 59 windows; 57 ok, 1 ok after retry, 1 failed; 81 concept records in 58 windows; 6 dropped relations, 0 self-relations; 61 calls; 605 s.
+   - **Graph stage:** skipped (`canonicaliser not frozen`), so no arm output exists for L2.
+
 ## Note (2026-12-13, M8 Session 1): key rule, shared aliases, node ids
 
 Recorded with Bilal's decisions of 2026-12-13, **before any arm output exists on any lecture**. They make decisions 4, 6 and 10 precise; they change no method.
@@ -371,3 +393,10 @@ Recorded **before any arm output exists on any lecture**. Session 3 used synthet
 6. **Model relations (decision 8, switch on):** a relation whose endpoint has no item is counted as seen and not used. The same relation between the same two nodes in several windows is written once.
 7. **Outputs:** `graph.json` (schema v1, checked by `validate_graph` with the lecture's `windows.json` before publishing; any error fails with `GRAPH_INVALID`), and `graph_run.json` (counts, hashes and costs only).
 8. **`tools/m8_verify`:** Day 4 only, refused before the freeze tag; it runs after the Session 4 freeze.
+
+## Note (2026-12-16): the canonicaliser freeze (decision 5)
+
+- **Frozen config:** arm B, τ 0.95 (Bilal's choice, 2026-12-15), with every other `graph.canonicaliser` field unchanged. Its hash is `ec05249e7edc46e9a8d5c05571db1bfd411bb63f2d78b612afda25730c0ee64e`, equal to the hash computed for that configuration in the Session 4 comparison. It is pinned as `graph.frozen_config_sha256`, and the commit is tagged `m8-canonicaliser-frozen`.
+- **Order kept (Amendment 1, point 4):** L2 was chosen (Amendment 5), ingested and extracted (point 5 of Amendment 5) before the freeze.
+- **From now on the `graph` stage runs on every lecture it reaches.** L2 must not be re-added, and no job may run on it, until `m8-l2-clusters-frozen` exists. Then the graph stage runs on it once and it is scored once.
+- **The Outcome section stays a placeholder in the repo until Fatima's L2 clustering is frozen,** because the Session 4 scores are arm output she must not see (Amendment 2, point 5; Amendment 4, point 3). The draft is kept outside the repo.
