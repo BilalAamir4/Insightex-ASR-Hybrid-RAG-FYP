@@ -236,6 +236,8 @@ graph:                              # M8 lecture graph (ADR-0059): the `graph` s
   stage:                            # the graph stage's run settings (not hashed into the canonicaliser config)
     encode_timeout_s: 600           # seconds; arms B and C: the CPU encoder subprocess is killed after this long
     kill_grace_s: 5                 # seconds between SIGTERM and SIGKILL when the encoder subprocess is stopped
+    hold_until_tag:                 # lecture id -> git tag; the graph stage is skipped on that lecture until the tag exists (no arm output before its reference is frozen)
+      yt-HxdUBaCnBdE: m8-l2-clusters-frozen  # L2 (ADR-0059 Amendment 1 point 4, Amendment 5): graph once, after both L2 clusterings are frozen
   canonicaliser:                    # decisions 4 to 6; this block's canonical JSON is hashed and pinned at the freeze (decision 5)
     arm: B                          # FROZEN 2026-12-16 (ADR-0059 Outcome, Session 4): A rules, B rules + BGE-M3 complete linkage, C rules + embedding/initials candidates confirmed by the LLM
     key_rules: key-v1               # version of the arm A key rule (insightex.graph.graph_schema.arm_a_key)

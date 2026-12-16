@@ -386,3 +386,55 @@ def test_arm_c_refuses_another_model_digest(env, encoder, monkeypatch):
     job = run(env, settings_for("C", tau_low=0.7))
     assert job.status == "failed" and "GRAPH_MODEL_MISMATCH" in job.error
     assert client.unloaded[-1] == load_settings().graph.canonicaliser.confirm_model
+
+
+# -- hold until a tag (L2: ADR-0059 Amendment 1 point 4) ---------------------------------------------------------------
+
+
+def held_settings():
+    s = settings_for()
+    return load_settings({"jobs": {"progress_min_interval_s": 0.0},
+                          "graph": {"canonicaliser": {"arm": "A", "tau": None, "tau_low": None},
+                                    "frozen_config_sha256": s.graph.frozen_config_sha256,
+                                    "stage": {"hold_until_tag": {WS: "t-l2"}}}})
+
+
+def test_a_held_lecture_is_skipped_until_its_tag_exists(env, monkeypatch):
+    tags: set[str] = set()
+    monkeypatch.setattr(graph_stage, "tag_exists", lambda tag: tag in tags)
+    s = held_settings()
+    lease = RecordingLease()
+    job = run(env, s, lease=lease)
+    assert job.status == "succeeded" and graph_row(job).status == "skipped"
+    assert graph_row(job).message == "graph held until tag t-l2 exists"
+    assert env[2].stage_output_dir(WS, "graph") is None and lease.held == []
+    assert env[2].read_manifest(WS)["graph_skip"]["reason"] == "graph held until tag t-l2 exists"
+    assert pipeline_is_current(KIND, {}, WS, s, env[2])  # a re-add creates no job while held
+    tags.add("t-l2")
+    assert not pipeline_is_current(KIND, {}, WS, s, env[2])
+    job = run(env, s)
+    assert graph_row(job).status == "succeeded"
+    assert "graph_skip" not in env[2].read_manifest(WS)
+
+
+def test_the_real_tag_check_is_false_for_a_missing_tag_or_repo(tmp_path):
+    from insightex.graph.eval import git_tag_exists
+
+    assert git_tag_exists("no-such-tag-anywhere-0000") is False
+    assert git_tag_exists("m8-canonicaliser-frozen", repo=tmp_path) is False  # not a git repo: holds
+
+
+def test_other_lectures_are_not_held(env, monkeypatch):
+    monkeypatch.setattr(graph_stage, "tag_exists", lambda tag: False)
+    s = load_settings({"jobs": {"progress_min_interval_s": 0.0},
+                       "graph": {"canonicaliser": {"arm": "A", "tau": None, "tau_low": None},
+                                 "frozen_config_sha256": settings_for().graph.frozen_config_sha256,
+                                 "stage": {"hold_until_tag": {"yt-other": "t-l2"}}}})
+    assert graph_row(run(env, s)).status == "succeeded"
+
+
+def test_the_default_config_holds_l2_and_the_hold_is_not_in_the_key():
+    g = load_settings().graph
+    assert g.stage.hold_until_tag == {"yt-HxdUBaCnBdE": "m8-l2-clusters-frozen"}
+    assert _key(load_settings({"graph": {"stage": {"hold_until_tag": {}}}})) == _key(load_settings())
+    assert canonicaliser_sha256(g.canonicaliser) == g.frozen_config_sha256

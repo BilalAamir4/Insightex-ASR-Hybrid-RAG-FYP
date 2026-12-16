@@ -8,6 +8,8 @@ Sixth stage of `ingest_link` and `ingest_file`, after `extract`. It reads `extra
 - **Freeze (decision 5):** while `graph.frozen_config_sha256` is null the stage is skipped (`canonicaliser not
   frozen`), so no arm output exists on a lecture before the freeze; a pinned hash other than the config's fails the
   job (GRAPH_CONFIG_MISMATCH).
+- **Hold until a tag:** a lecture listed in `graph.stage.hold_until_tag` is skipped (`graph held until tag <tag>
+  exists`) until that git tag exists; L2 waits for `m8-l2-clusters-frozen` (ADR-0059 Amendment 1 point 4).
 - **Skips:** the runner skips this stage whenever `extract` is skipped (the extraction hold); a failed `extract`
   fails the job before it. `on_skipped` / `on_upstream_skipped` record why in the manifest (`graph_skip`).
 - **GPU:** none for arms A and B (arm B encodes on the CPU in a subprocess); arm C runs under the lease with the
@@ -44,6 +46,7 @@ log = logging.getLogger(__name__)
 
 GRAPH_JSON, GRAPH_RUN_JSON = "graph.json", "graph_run.json"
 NOT_FROZEN_REASON = "canonicaliser not frozen"
+HOLD_REASON = "graph held until tag {tag} exists"
 MANIFEST_SKIP_KEY = "graph_skip"
 
 
@@ -57,6 +60,13 @@ def make_encoder(settings: Settings) -> Encoder:
     """BGE-M3 on the CPU in fp32, in a subprocess (arms B and C). Tests monkeypatch this name."""
     g = settings.graph.stage
     return SubprocessEncoder(kill_grace_s=g.kill_grace_s, vram_poll_interval_s=60.0, vram_used=lambda: None)
+
+
+def tag_exists(tag: str) -> bool:
+    """Whether the git tag exists in the repo checkout. Tests monkeypatch this name."""
+    from insightex.graph.eval import git_tag_exists
+
+    return git_tag_exists(tag)
 
 
 def make_client(settings: Settings) -> ModelClient:
@@ -105,10 +115,16 @@ class GraphStage(Stage):
         return graph_fingerprint(ctx.settings)
 
     def skip_reason(self, ctx: KeyContext, workspaces: Workspaces) -> str | None:
-        return NOT_FROZEN_REASON if ctx.settings.graph.frozen_config_sha256 is None else None
+        if ctx.settings.graph.frozen_config_sha256 is None:
+            return NOT_FROZEN_REASON
+        tag = ctx.settings.graph.stage.hold_until_tag.get(ctx.workspace_id)
+        if tag is not None and not tag_exists(tag):  # a failed git check also holds: never build early
+            return HOLD_REASON.format(tag=tag)
+        return None
 
     def on_skipped(self, ctx: KeyContext, workspaces: Workspaces) -> None:
-        _record_skip(workspaces, ctx.workspace_id, ctx.job_id, NOT_FROZEN_REASON)
+        reason = self.skip_reason(ctx, workspaces) or NOT_FROZEN_REASON
+        _record_skip(workspaces, ctx.workspace_id, ctx.job_id, reason)
 
     def on_upstream_skipped(self, ctx: KeyContext, workspaces: Workspaces, upstream: str, reason: str) -> None:
         _record_skip(workspaces, ctx.workspace_id, ctx.job_id, f"{upstream} skipped: {reason}")

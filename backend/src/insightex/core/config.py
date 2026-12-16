@@ -500,6 +500,7 @@ class GraphEval(_Section):
 class GraphStage(_Section):
     encode_timeout_s: float
     kill_grace_s: float
+    hold_until_tag: dict[str, str]
 
 
 class Graph(_Section):

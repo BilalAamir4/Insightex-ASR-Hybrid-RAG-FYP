@@ -120,7 +120,8 @@ The lecture's `extraction` is `{"state", "windows", "failed"}`. `state`, checked
 
 `ingest_link` and `ingest_file` jobs have a sixth stage, `graph` ("Build concept graph"), after `extract`. It writes `graph.json` (schema `backend/src/insightex/graph/graph.schema.json`) and `graph_run.json` (counts and costs only). It is `skipped`, with nothing published:
 - while `graph.frozen_config_sha256` is null (the canonicaliser is not frozen yet), with the message `canonicaliser not frozen`;
-- whenever `extract` is skipped (the extraction hold), with the message `extract skipped: extraction held`.
+- whenever `extract` is skipped (the extraction hold), with the message `extract skipped: extraction held`;
+- on a lecture listed in `graph.stage.hold_until_tag` until its git tag exists, with the message `graph held until tag <tag> exists` (L2 waits for `m8-l2-clusters-frozen`).
 
 A failed `extract` fails the job before `graph`. The stage fails with one of these codes:
 
