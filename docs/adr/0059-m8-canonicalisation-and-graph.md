@@ -232,7 +232,62 @@ All arms are deterministic given their config. Items are processed in first-appe
 
 ## Outcome
 
-To be filled after the Day 4 comparison (the arm and its parameters), and after the fresh measurement (D, W and counts, measured once).
+### Tuning comparison (Session 4, 2026-12-15; Day 4 + fresh, Amendment 2)
+
+Run before the freeze, after both references were frozen and tagged (`m8-day4-clusters-frozen` → `52f6558`, frozen sha256 `b9fabdbf…c638`; `m8-fresh-clusters-frozen` → `2410aa7`, frozen sha256 `3e3dd9cb…9f98`). Inputs: Day 4 extraction `7a2b02a4…413e` (key `a92d9cabba3b68fe`), 17 items, 16 reference clusters; fresh extraction `30214199…313d` (key `1087b3195fc94410`), 45 items, 36 reference clusters. Pre-checks: `check_ollama_frozen.py` OK (Ollama 0.40.2, `gemma4:e4b` digest `dc35e8d9c606…`), no model resident, lease free. Arm C: prompt `b1a20a76…`, self-test refused on both lectures, 0 retried, 0 failed, 0 overflow; candidates 32 (Day 4) and 35 (fresh), 0 by initials; confirmed 1 and 6. Cost: arm B encoding 13.4 s and 5.9 s (CPU fp32); arm C 296 s and 284 s (reload per call). Runs, nodes files and score files: `~/insightex-data/eval/m8/session4/` (outside the repo: they are arm output, which Fatima must not see).
+
+|N|, duplicate count / D and wrong-merge count / W per lecture; duplicate counts summed. Admissible = W ≤ 0.05 on **both** lectures.
+
+| Config | Day 4 \|N\| | dup | D | wm | W | Fresh \|N\| | dup | D | wm | W | Summed dup | Admissible |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| arm 0 (identity) | 17 | 1 | 0.059 | 0 | 0.000 | 45 | 9 | 0.200 | 0 | 0.000 | 10 | (reference only) |
+| arm A | 16 | 0 | 0.000 | 0 | 0.000 | 42 | 8 | 0.190 | 2 | 0.048 | 8 | yes |
+| arm B, τ 0.700 | 10 | 0 | 0.000 | 6 | 0.600 | 30 | 1 | 0.033 | 7 | 0.233 | 1 | no |
+| arm B, τ 0.725 | 11 | 0 | 0.000 | 5 | 0.455 | 30 | 1 | 0.033 | 7 | 0.233 | 1 | no |
+| arm B, τ 0.750 | 11 | 0 | 0.000 | 5 | 0.455 | 31 | 2 | 0.065 | 7 | 0.226 | 2 | no |
+| arm B, τ 0.775 | 14 | 0 | 0.000 | 2 | 0.143 | 32 | 4 | 0.125 | 8 | 0.250 | 4 | no |
+| arm B, τ 0.800–0.850 | 15 | 0 | 0.000 | 1 | 0.067 | 34–37 | 5 | 0.135–0.147 | 4–7 | 0.108–0.206 | 5 | no |
+| arm B, τ 0.875–0.900 | 16 | 0 | 0.000 | 0 | 0.000 | 40 | 7 | 0.175 | 3 | 0.075 | 7 | no |
+| arm B, τ 0.925–0.950 | 16 | 0 | 0.000 | 0 | 0.000 | 41 | 7 | 0.171 | 2 | 0.049 | 7 | yes |
+| arm C, τ_low 0.600–0.675 | 15 | 0 | 0.000 | 1 | 0.067 | 37 | 3 | 0.081 | 2 | 0.054 | 3 | no |
+| arm C, τ_low 0.700–0.725 | 16 | 0 | 0.000 | 0 | 0.000 | 37 | 3 | 0.081 | 2 | 0.054 | 3 | no |
+| arm C, τ_low 0.750–0.800 | 16 | 0 | 0.000 | 0 | 0.000 | 38 | 4 | 0.105 | 2 | 0.053 | 4 | no |
+| arm C, τ_low 0.825–0.850 | 16 | 0 | 0.000 | 0 | 0.000 | 40 | 6 | 0.150 | 2 | 0.050 | 6 | yes |
+
+(Rows with a range group grid values whose counts are equal on Day 4 and whose summed duplicates are equal; per-value files are in the score folder.)
+
+- **τ choice (equal sum → highest):** arm B τ = 0.950 (0.925 and 0.950 both sum to 7); arm C τ_low = 0.850 (0.825 and 0.850 both sum to 6). Both are at the top of their grids.
+- **Fresh wrong merges:** all three admissible arms have the same 2 wrong merges on the fresh lecture. They come from arm A's rules and are carried into B and C (every arm A node lies inside one B or C node). B adds 1 merge and C adds 2, none of them wrong. Arm A's W on fresh (2/42 = 0.048) is just under the gate; arm C's (2/40 = 0.050) is at it.
+- **Config hashes (decision 5), not pinned:** arm A `053a37ce…9bc4`; arm B τ 0.950 `ec05249e…e64e`; arm C τ_low 0.850 `56bff001…b4f5`.
+- **Arm choice: arm B, τ 0.950 (Bilal, 2026-12-15).** Summed duplicates of the admissible arms: A 8, B 7, C 6. Decision 3 (and Amendment 2, point 4) says two arms tie when their duplicate counts differ by 1 or less, and a tie goes to the simpler arm. It does not say how to handle a chain of ties: C ties with B, B ties with A, but C does not tie with A. **This reading was chosen after seeing the Session 4 results**, because the rule did not cover chains. The three readings were:
+  1. ties are judged against the lowest count: the arms within 1 of the best count (6) are B and C, and the simpler of the two is B → **B** (chosen);
+  2. ties are applied as a chain (C to B, then B to A) → A;
+  3. only pairwise ties count, so the lowest count wins outright → C.
+
+  Reading 1 was chosen because it keeps the rule's purpose: an arm wins only by being within 1 of the best count, and among those the simpler arm wins. Reading 2 would let a chain choose an arm 2 duplicates worse than the best; reading 3 would ignore the tie rule. No rule was changed.
+- **Limitations recorded with this choice (no rule changes):**
+  1. **Arm A's key rules cause the only 2 wrong merges on the fresh lecture, and arms B and C inherit them** (every arm A node lies inside one B or C node). Arm B's W on fresh is 2/41 = 0.049, just under the gate, so L2 may exceed W ≤ 0.05 through arm A's rules alone.
+  2. **The chosen thresholds are at the top of their grids** (τ 0.950 for B, τ_low 0.850 for C), so higher values were never tested.
+- **Freeze (as written on 2026-12-15: not yet done; done 2026-12-16):** L2 was chosen and extracted first (Amendment 1, point 4; Amendment 5), then arm B τ 0.950 was written to `graph.canonicaliser`, `graph.frozen_config_sha256` pinned to `ec05249e…e64e` and the commit tagged `m8-canonicaliser-frozen` (`8e54e6d`); see the freeze note of 2026-12-16.
+- **Held outside the repo until Fatima's L2 clustering was frozen** (Amendment 2, point 5; Amendment 4, point 3), because it holds arm output. Drafted 2026-12-15 (draft sha256 `7d6602b9…ad58`), committed 2026-12-20 after the tag `m8-l2-clusters-frozen`, with only the two bullets above updated for the freeze.
+
+### Test measurement on L2 (Session 5, 2026-12-20; measured once)
+
+- **Order kept (Amendment 1, point 4):** L2 (`yt-HxdUBaCnBdE`, Amendment 5) extracted 2026-12-16 → canonicaliser frozen (`m8-canonicaliser-frozen`, `8e54e6d`) → roles recorded and items exported (`587ef0c`) → both L2 clusterings frozen (`d9b9cc1`, tag `m8-l2-clusters-frozen`; procedure note of 2026-12-20 in the grouping guide) → graph stage run once → scored once. Until the tag existed, the graph stage was held on L2 (`graph.stage.hold_until_tag`), so no arm output existed for L2 before both clusterings were frozen.
+- **Pre-checks:** `check_ollama_frozen.py` OK (Ollama 0.40.2, `gemma4:e4b` digest `dc35e8d9c606…`); GPU lease free.
+- **Scoring method:** `graph.json` does not list each concept's items, so `docs/evidence/m8/scripts/l2_nodes_from_graph.py` recomputes the published graph with the same code and frozen settings, requires the result to equal the published `graph.json` exactly, and only then writes the `m8-nodes-v1` file that `tools/cluster_concepts score` reads. **Cross-check on Day 4 first (tuning data):** Day 4 re-added (job `a100c1fc…`, every earlier stage cached, graph key `1bc8845a0ebee58b`, 17 items → 16 concepts); `tools/m8_verify` 5/5 (`docs/evidence/m8/m8_verify_20261220T133204Z.json`); the recomputed graph equals the published one; its nodes equal Session 4's `nodes_B_tau0.950.json` for Day 4 exactly (same nodes and order); score D 0, W 0, as in Session 4.
+- **The L2 run:** one re-add (job `d9476f95…`), fetch to extract cached (extract key `1fe5b694b23b1c52`), graph stage succeeded: key `792d544bc832b2f8`, `graph.json` sha256 `4a2fc0619e616855f3e8f6bc2072bb89bf6c6dbbfde54ee49611afc243c5d7be`, arm B, config `ec05249e…e64e`. 50 items → 49 after arm A → 49 concepts (arm B at τ 0.95 merged nothing further); 81 `mentioned_in` edges over 59 windows; 0 dropped long or shared aliases, 0 non-Latin labels; 15 model relations seen, 0 used (switch off); 1 failed extraction window. `check-graph` 0 errors. Encoding 5.2 s on CPU, stage wall 6.8 s.
+- **Score (reference: Bilal, `frozen/bilal.json`, 42 clusters):** nodes file sha256 `7802fadb…ea1e`, score file sha256 `b2696a27…5a10` (both in `~/insightex-data/eval/m8/session5/`).
+
+| Lecture | Items | Reference clusters | \|N\| | Duplicates | D | Wrong merges | W | W ≤ 0.05 |
+|---|---|---|---|---|---|---|---|---|
+| L2 (`yt-HxdUBaCnBdE`) | 50 | 42 | 49 | 7 | **0.143** | 0 | **0.000** | **yes** |
+
+- **Gate:** W ≤ 0.05 holds on L2 (0 wrong merges). The ADR sets no threshold on D; D is reported as measured. The risk recorded with the choice (that arm A's rules might push W over the gate on L2) did not happen.
+- **Agreement between groupers (Amendment 4; agreement only, not a score of the arm):** Fatima (second, blind) 40 clusters; same-cluster pairs: Bilal 14, Fatima 14, in both 10; pairwise P = R = F1 = 0.714. It rests on Bilal's account of how her file was handled (procedure note of 2026-12-20).
+- **Reading the result:** 49 nodes for 42 reference clusters with no wrong merge, so 7 nodes are duplicates that the reference would have merged into another node. On L2 the embedding step merged nothing at τ 0.95, so every merge came from arm A's key rules; arm B behaved on L2 as arm A would have. No other arm and no other τ was run on L2, so whether a lower τ would have helped on L2 is unknown, and it must not be checked on L2.
+- **Limitations:** (1) L2 shares its speaker with the fresh tuning lecture (Amendment 5), so D and W may be slightly optimistic. (2) One lecture, 50 items: one wrong merge would have given W 0.020, so the gate margin is small in count terms. (3) The chosen τ is at the top of its grid (Session 4). (4) The second clustering's independence rests on Bilal's account.
+- **L2 is now used up for M8:** no change made after seeing this score may be evaluated on it.
 
 ## Review state (2026-12-03)
 

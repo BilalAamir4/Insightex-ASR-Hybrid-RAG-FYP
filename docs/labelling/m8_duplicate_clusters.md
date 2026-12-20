@@ -87,3 +87,10 @@ Record any departure from this guide (for example, items or windows shown to a c
   - `validate`: 17 items, 0 unfilled, 16 clusters, 0 errors.
 
   No arm output existed on Day 4 at any point. The wrong tag named a commit that held no clustering, so nothing could have been scored against it.
+- **2026-12-20, L2 (`yt-HxdUBaCnBdE`), both groupers, recorded before any L2 score and before the L2 graph stage ran:** as Bilal reports it, Fatima did not run the tool herself. Bilal sent her the empty template, she filled it and returned it, and Bilal placed it as `fatima.json`, validated it and froze it under `--labeller fatima` **without opening it**. Both clusterings were frozen on 2026-12-16 and committed together (`d9b9cc1`); Bilal tagged that commit `m8-l2-clusters-frozen` on 2026-12-20. Checked on 2026-12-20 (counts and hashes only):
+  - the tag points at `d9b9cc1` locally and on origin, and that commit holds `items.json`, `roles.json`, both working files and both frozen files;
+  - `frozen/bilal.json` (`frozen_at` 2026-12-16T17:06:42Z, role reference) and `frozen/fatima.json` (`frozen_at` 2026-12-16T17:18:56Z, role second) both carry the `items.json` sha256 `90d94e20…b84d`, and each `working_file_sha256` equals its committed working file;
+  - `items.json` was exported from extraction `1fe5b694b23b1c52` (sha256 `cac8fe64…611c`): 50 items from 81 records;
+  - both validate with 0 unfilled and 0 errors.
+  
+  **Consequences:** Bilal's reference was frozen before Fatima's file was frozen. Fatima saw neither Bilal's clustering nor any arm output; the template she received holds only the exported items. What cannot be checked: that the file Bilal froze is byte-for-byte the one Fatima returned, and that Bilal did not see her groupings before his own freeze (his `frozen_at` is 12 minutes earlier than hers). The agreement figure rests on Bilal's account.

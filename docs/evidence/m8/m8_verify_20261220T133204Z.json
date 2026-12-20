@@ -1,0 +1,49 @@
+{
+ "lecture_id": "sha256-de27cb67c2acbedebd0c2c7416932b8a",
+ "at": "20261220T133204Z",
+ "checks": [
+  {
+   "check": "freeze",
+   "ok": true,
+   "detail": "tag m8-canonicaliser-frozen; frozen ec05249e7edc, config ec05249e7edc",
+   "frozen": "ec05249e7edc46e9a8d5c05571db1bfd411bb63f2d78b612afda25730c0ee64e",
+   "config": "ec05249e7edc46e9a8d5c05571db1bfd411bb63f2d78b612afda25730c0ee64e"
+  },
+  {
+   "check": "published graph",
+   "ok": true,
+   "detail": "key 1bc8845a0ebee58b, arm B, items 17, concepts 16, mention edges 35, failed extraction windows 0",
+   "graph_key": "1bc8845a0ebee58b",
+   "graph_sha256": "1b1ed49f09726747b400dffb16371029d3f93776c5b35db52518f32182e597ab",
+   "stats": {
+    "items": 17,
+    "nodes": 16,
+    "mention_edges": 35,
+    "dropped_long_aliases": 0,
+    "dropped_shared_aliases": 0,
+    "non_latin_labels": 0,
+    "model_relations_seen": 8,
+    "model_relations_used": 0,
+    "merged_away_relations": 0,
+    "failed_extraction_windows": 0
+   },
+   "extraction_sha256": "7a2b02a48d956b5ef1f4ad61adfd3561a9ba5cfc7c1b3dec22f51a1d0d92413e"
+  },
+  {
+   "check": "decision 10 checks",
+   "ok": true,
+   "detail": "check-graph exit 0, 0 errors",
+   "errors": 0
+  },
+  {
+   "check": "relation switch off",
+   "ok": true,
+   "detail": "switch false, model_relation edges 0, seen 8"
+  },
+  {
+   "check": "GPU lease free",
+   "ok": true,
+   "detail": "insightex gpu status: free"
+  }
+ ]
+}
