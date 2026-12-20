@@ -1,10 +1,10 @@
 # Insightex M8 handoff 3 (20 Dec 2026): M8 measured, handing over to M9
 
-This handoff follows handoff 2 (`Insightex_M8_handoff_2.md`, 12 Dec 2026). Like the earlier handoffs, it holds counts, hashes and decisions only: no labels, no model output and no transcript text. The full account is the M8 report, `docs/reports/M8_canonicalisation_report.md` (draft for Bilal's review); the rules and numbers are in ADR-0059 (Outcome section and dated notes).
+This handoff follows handoff 2 (`Insightex_M8_handoff_2.md`, 12 Dec 2026). Like the earlier handoffs, it holds counts, hashes and decisions only: no labels, no model output and no transcript text. The full account is the M8 report, `docs/reports/M8_canonicalisation_report.md` (approved by Bilal, 20 Dec 2026; M8 closed); the rules and numbers are in ADR-0059 (Outcome section and dated notes).
 
 ## 1. State at handover
 
-- **M8's exit criterion is met, pending Bilal's review of the report:** duplicate-node rate measured on Day 4 and fresh (tuning) and once on the test lecture L2; the graphs pass the decision 10 schema checks.
+- **M8 is closed (20 Dec 2026). Its exit criterion is met:** duplicate-node rate measured on Day 4 and fresh (tuning) and once on the test lecture L2; the graphs pass the decision 10 schema checks.
 - **Frozen canonicaliser:** arm B (arm A rules, then BGE-M3 CPU fp32, complete linkage), τ 0.95. `graph.frozen_config_sha256` `ec05249e7edc46e9a8d5c05571db1bfd411bb63f2d78b612afda25730c0ee64e`, tag `m8-canonicaliser-frozen` (`8e54e6d`). Changing anything in `graph.canonicaliser` makes the graph stage fail with `GRAPH_CONFIG_MISMATCH` until a new ADR re-freezes it.
 - **L2 result (measured once, 20 Dec 2026):** 50 items, 42 reference clusters, 49 nodes; D 0.143 (7 duplicates), W 0.000; gate passed. Grouper agreement pairwise F1 0.714 (pairs 14 / 14 / 10 in both).
 - **On L2 the embedding step merged nothing,** so arm B equalled arm A there. B's added value over A is not demonstrated on the test lecture.
@@ -23,7 +23,7 @@ This handoff follows handoff 2 (`Insightex_M8_handoff_2.md`, 12 Dec 2026). Like 
 | API / UI | **no graph API and no UI yet**; `docs/contracts/api.md` says "not exposed through the API yet (M9)" | |
 | Published graphs | Day 4 (`sha256-de27cb67c2acbedebd0c2c7416932b8a`, key `1bc8845a0ebee58b`, 16 concepts); L2 (`yt-HxdUBaCnBdE`, key `792d544bc832b2f8`, 49 concepts) | `Workspaces.stage_output_dir(id, "graph")` |
 | Other lectures | no graph yet; a re-add builds one (every earlier stage cached, seconds on the CPU) | |
-| L2 guard | `graph.stage.hold_until_tag` still lists L2 with `m8-l2-clusters-frozen`; the tag exists, so it no longer holds anything. It can stay or be removed by a later commit | `config/default.yaml` |
+| L2 guard | `graph.stage.hold_until_tag` still lists L2 with `m8-l2-clusters-frozen`; the tag exists, so it no longer holds anything. **Kept on purpose (Bilal, 20 Dec 2026):** harmless, and it documents the L2 procedure. Do not remove it | `config/default.yaml` |
 
 ## 3. Rules that carry into M9
 

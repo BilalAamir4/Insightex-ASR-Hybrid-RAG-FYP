@@ -1,6 +1,6 @@
 # M8 report: concept canonicalisation and the lecture graph
 
-**Status: draft for Bilal's review (20 Dec 2026).** Rules: ADR-0059 (decisions 1–10, Amendments 1–5, dated notes); the measured numbers are in its Outcome section. This report adds no new measurement.
+**Status: approved by Bilal (20 Dec 2026).** M8 is closed. M9 planning starts from `docs/evidence/m8/Insightex_M8_handoff_3.md`. Rules: ADR-0059 (decisions 1–10, Amendments 1–5, dated notes); the measured numbers are in its Outcome section. This report adds no new measurement.
 
 M8's exit criterion (`docs/BUILD_ORDER.md`): the duplicate-node rate measured on 2 lectures, and the graph JSON passes schema checks. Both are met. The rate was measured on Day 4 and the fresh lecture as tuning data (Session 4), and once on the test lecture L2 after the freeze (Session 5). The graphs of Day 4 and L2 pass the decision 10 checks.
 
@@ -98,7 +98,7 @@ These figures are tuned on the same data they are reported on.
 ## 6. Limitations
 
 1. **L2 shares its speaker with the fresh tuning lecture** (Amendment 5: no suitable lecture from a new channel was found). His naming habits were in the data used to choose the arm and τ, so L2's D and W may be slightly optimistic.
-2. **One test lecture, 50 items.** The test figures rest on 49 nodes. One wrong merge would have made W 0.020, two 0.041 and three 0.061, so the gate passed with a margin of two wrong merges.
+2. **One test lecture, 50 items.** The test figures rest on 49 nodes. It would still have passed with up to 2 wrong merges; a 3rd would have failed (W 0.061).
 3. **τ is at the top of its grid** (0.95; arm C's τ_low 0.85 likewise). Higher values were never tested. At τ 0.95 the embedding step merges almost nothing (one merge on fresh, none on Day 4 beyond arm A, none on L2).
 4. **The arm choice rests on a tie reading chosen after the results were seen** (section 4).
 5. **Tuning and comparison used the same data** (Day 4 + fresh). L2 is the only untuned figure.
