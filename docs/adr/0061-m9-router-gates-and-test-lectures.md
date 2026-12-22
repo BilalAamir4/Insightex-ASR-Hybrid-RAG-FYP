@@ -195,3 +195,31 @@ Test C (English concept summaries against raw text, `docs/reports/Embedding_Repo
 
 - Decisions 7, 8 and 9 as written, each run and scored once.
 - Revisit the router if a later extraction change reduces node noise, or when relations are evaluated (ADR-0058). Either needs a new lecture.
+
+## Amendment 1 (Accepted 2026-12-22): CampusX as a reused speaker for L3 and L4
+
+Status: Accepted (2026-12-22, Bilal, as drafted; point 5 records the metadata checks).
+
+**Why.** Bilal's candidates for L3 and L4 are CampusX lectures. CampusX is not a new speaker: Day 4, M9's dev lecture, is CampusX's "100 Days of Machine Learning, Day 4" (`docs/reports/M7_extraction_report.md`, Day 4 lecture line), and ADR-0059 Amendment 1 named CampusX as a speaker already used. Decision 5 allows a reused speaker only on the terms of ADR-0059 Amendment 5.
+
+1. **CampusX is allowed as the speaker of L3 and L4** on the terms of ADR-0059 Amendment 5. Before a lecture is ingested, its metadata check is recorded in this ADR:
+   - video id, title, uploader, duration and upload date, read from metadata only (no download);
+   - no existing workspace and no job, workspace or stage row for the id;
+   - the decision 5 topic check: the topic is not used in extraction prompt v2, the M7 labelling guide, the M8 grouping guide or the arm C prompt, and is not the topic of an earlier lecture;
+   - the language (Hindi) confirmed by Bilal listening.
+2. **The topic rule of decision 5 is unchanged.** Every other criterion, the hold, the blindness rules, the roles and the order of decision 10 are unchanged.
+3. **Limitation (replaces limitation 4 for CampusX lectures):** CampusX is the speaker of Day 4, the M9 dev lecture. The Day 4 router run is a bug check on that speaker's lecture, and Bilal has read Day 4's model labels and graph. That speaker's naming habits, and the way the model names his concepts, were seen during development, so **M9 test scores on L3 and L4 may be slightly optimistic.** The router has no tunables (decision 3), so the effect goes through the question writer's familiarity and the extraction's naming, not through any fitted setting. If both test lectures are CampusX, the pooled gate rests on a single speaker, the dev lecture's.
+4. **Candidates checked and not used** (metadata only; neither was ingested):
+   - `mDEV0Iucwz0` (CampusX, "Decision Trees - Hyperparameters | Overfitting and Underfitting in Decision Trees", about 27 min): **fails the topic rule.** Overfitting is the worked example in extraction prompt v2 (Example 5) and a guide-example topic (ADR-0059 Amendment 1), and it is central to the video. Dropped by Bilal on 2026-12-22, before ingest. Checked first: no workspace and no job row for the id.
+   - `iRbsBi5W0-c` (CampusX, "Principle Component Analysis (PCA) | Part 1 | Geometric Intuition", 2034 s = 33.9 min, uploaded 2021-05-06, metadata language `hi`, no workspace): **fails the topic rule.** PCA is the topic of an earlier lecture (L2 `yt-HxdUBaCnBdE`).
+5. **Metadata checks (2026-12-22; yt-dlp metadata only, no download; chapters and description read, no subtitles or transcript):**
+   - **File search** for each lecture's topic words (regression tree, regression, best fit, splitting, feature importance, Streamlit, feature engineering, feature selection, feature extraction, feature construction, missing values, imputation, categorical, encoding, one-hot, outlier, scaling, standardisation, ensemble, bagging, boosting, random forest, stacking, voting, wisdom of the crowd, mean squared, variance) in extraction prompt v2, the M7 labelling guide, the M8 grouping guide and the arm C prompt: **0 matches.** The one near-hit, "normalisation" in the grouping guide, is Unicode text normalisation.
+   - **No ingestion:** none of the three ids has a workspace or any row in `jobs`, `workspaces` or `job_stages` (database opened read-only).
+   - **L3 = `RANHxyAvtM4`:** CampusX, "Regression Trees | Decision Trees Part 3", 2114 s (35.2 min, about 71 windows), uploaded 2021-07-05, metadata language `hi`. Chapters: intro, best fit line, finding the splitting criteria, final criteria, a Streamlit web app (1250–1867 s), a code example, feature importance. **Passes:** the main topic is regression trees and their splitting criterion. The Streamlit demo may show tree depth and overfitting, but no chapter is about overfitting. It is part 3 of a series that includes the rejected `mDEV0Iucwz0`; the chapters suggest it is self-contained (unverified until watched).
+   - **L4 = `sluoVhT0ehg`:** CampusX, "What is Feature Engineering | Day 23 | 100 Days of Machine Learning", 1491 s (24.9 min, about 50 windows), uploaded 2021-04-08, metadata language `hi`. An overview: its chapters are feature engineering, its types, missing-value imputation, categorical values, outlier detection, feature scaling, feature construction, feature selection and feature extraction (1212–1491 s, 279 s, 19% of the video). **Passes:** PCA, the topic of L2, may be mentioned as an example in the feature-extraction chapter, but it is not the topic of the video or of any chapter. Same series as Day 4 (point 3).
+   - **Backup = `bHK1fE_BUms`:** CampusX, "Introduction to Ensemble Learning | Ensemble Techniques in Machine Learning", 2262 s (37.7 min), uploaded 2021-07-12, metadata language `hi`. **Passes**; not used unless L3 or L4 is dropped.
+   - **Language:** Hindi confirmed by Bilal listening, for L3 and L4, on 2026-12-22 before ingest (point 1).
+6. **Pre-registered question rule (2026-12-22, fixed before any question is written):**
+   - **L3 (`RANHxyAvtM4`):** no question, graph-shaped or ordinary, whose named concept is overfitting or underfitting (overfitting is the worked example of extraction prompt v2).
+   - **L4 (`sluoVhT0ehg`):** no question, graph-shaped or ordinary, whose named concept is PCA (L2's topic). Questions about feature extraction itself are allowed.
+   - The rule binds the writer (Bilal) when writing and the span checker (Fatima) when checking; a question that breaks it is removed before the freeze, and the removal is logged. It does not change decision 6's minimum counts.
