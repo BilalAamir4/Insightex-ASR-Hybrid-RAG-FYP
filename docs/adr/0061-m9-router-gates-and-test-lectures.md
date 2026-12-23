@@ -223,3 +223,26 @@ Status: Accepted (2026-12-22, Bilal, as drafted; point 5 records the metadata ch
    - **L3 (`RANHxyAvtM4`):** no question, graph-shaped or ordinary, whose named concept is overfitting or underfitting (overfitting is the worked example of extraction prompt v2).
    - **L4 (`sluoVhT0ehg`):** no question, graph-shaped or ordinary, whose named concept is PCA (L2's topic). Questions about feature extraction itself are allowed.
    - The rule binds the writer (Bilal) when writing and the span checker (Fatima) when checking; a question that breaks it is removed before the freeze, and the removal is logged. It does not change decision 6's minimum counts.
+
+## Amendment 2 (Accepted 2026-12-23): question roles, graph-shaped minimum, L3's first questions
+
+Status: Accepted (2026-12-23, Bilal). Made before any further question is written and before any run.
+
+1. **Roles (replaces the roles of decision 6 for L3 and L4):**
+   - **Graph-shaped questions and their Roman Urdu twins: written by Bilal.**
+   - **Ordinary questions and their Roman Urdu twins: written by Fatima.** She has not seen either lecture or any model output for them.
+   - **Span checks are crossed:** Fatima checks the spans of Bilal's questions; Bilal checks the spans of Fatima's. The checker agrees or the writer revises, as in decision 6, and each check is written in the question's `span_check`.
+   - The blindness rules of decision 6 and the question rule of Amendment 1 point 6 bind both writers and both checkers.
+   - `roles.json` of both lectures records this.
+   - Limitation 1 (the writer knows Gemma's naming habits) now concerns the graph-shaped questions. Fatima has read model labels before (L2 items, M8 Session 5), but not for L3 or L4, and ordinary questions name no concept.
+2. **Graph-shaped minimum (replaces decision 6's 15 per lecture):**
+   - **At least 6 graph-shaped independent questions per lecture,** and **at least 20 pooled over every frozen test lecture.** Reason: Bilal judged, from watching L3, that it supports 6 suitable named-concept questions.
+   - Unchanged: at least 10 ordinary independent questions per lecture, and 10 Roman Urdu twin pairs per lecture (at least 4 graph-shaped and at least 4 ordinary).
+   - **If the pooled minimum of 20 is not met, the gate still runs, and the M9 report states that the test is underpowered,** in the same terms as decision 7's one-lecture statement (router-off is then the expected outcome and is not evidence against concept-name routing).
+   - Headroom at the pooled minimum: at a Day 4-like miss rate, 20 graph-shaped questions leave about 3 misses, so rule 1 of decision 7 (net ≥ +2) needs about 2 of them fixed net of any loss.
+3. **L3's six graph-shaped questions are recorded** in `tools/eval_retrieval/lectures/yt-RANHxyAvtM4/questions.json` (ids `L3-G01` to `L3-G06`, writer Bilal, `span_check` empty), as Bilal gave them on 2026-12-23. Times were given as mm:ss and are stored in seconds.
+4. **Disclosed departure from decision 6:** Claude recorded these six questions, so Claude has seen L3's graph-shaped questions before `m9-router-frozen`. Mitigation:
+   - The router rule (decision 3) was fully specified on 2026-12-20, before any question existed, and has no tunable. Session 1 builds it as written.
+   - Any change to decision 3 before the freeze needs its own amendment, and the M9 report lists this exposure.
+   - From now on, the writers enter their questions themselves, and Claude does not open a test lecture's `questions.json` before `m9-router-frozen` (decision 6 again applies in full).
+5. **Question ids:** `L<n>-G<nn>` for graph-shaped, `L<n>-O<nn>` for ordinary; a twin is its partner's id + `r`. The two writers' ids therefore cannot collide. Each entry also records its `writer`.

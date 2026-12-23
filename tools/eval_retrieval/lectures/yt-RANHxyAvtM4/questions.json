@@ -1,0 +1,124 @@
+{
+  "format": "m9-questions-v1",
+  "lecture_id": "yt-RANHxyAvtM4",
+  "name": "L3",
+  "status": "draft",
+  "rules": [
+    "ADR-0061 decision 6 (definitions, minimum counts, spans, blindness)",
+    "ADR-0061 Amendment 1 point 6: No question, graph-shaped or ordinary, whose named concept is overfitting or underfitting.",
+    "ADR-0061 Amendment 2 (roles, minimum 6 graph-shaped per lecture and 20 pooled, ids)"
+  ],
+  "minimums": {
+    "graph_shaped_independent": 6,
+    "ordinary_independent": 10,
+    "roman_twin_pairs": 10,
+    "twins_graph_shaped_min": 4,
+    "twins_ordinary_min": 4,
+    "graph_shaped_pooled": 20
+  },
+  "questions": [
+    {
+      "id": "L3-G01",
+      "writer": "bilal",
+      "question": "Where does he explain linear regression?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          118.0,
+          180.0
+        ]
+      ],
+      "verified_by": null,
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L3-G02",
+      "writer": "bilal",
+      "question": "Where does he explain sum of squared error?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          600.0,
+          610.0
+        ]
+      ],
+      "verified_by": null,
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L3-G03",
+      "writer": "bilal",
+      "question": "Where does he explain the random splitter?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          1408.0,
+          1434.0
+        ]
+      ],
+      "verified_by": null,
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L3-G04",
+      "writer": "bilal",
+      "question": "Where does he explain max leaf nodes?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          1694.0,
+          1736.0
+        ]
+      ],
+      "verified_by": null,
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L3-G05",
+      "writer": "bilal",
+      "question": "Where does he explain min impurity decrease?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          1744.0,
+          1797.0
+        ]
+      ],
+      "verified_by": null,
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L3-G06",
+      "writer": "bilal",
+      "question": "Where does he mention max features?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          1806.0,
+          1830.0
+        ]
+      ],
+      "verified_by": null,
+      "span_check": null,
+      "note": null
+    }
+  ],
+  "removed": []
+}

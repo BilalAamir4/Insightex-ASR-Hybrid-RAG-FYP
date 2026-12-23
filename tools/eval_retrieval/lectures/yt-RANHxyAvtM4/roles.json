@@ -1,0 +1,20 @@
+{
+  "lecture_id": "yt-RANHxyAvtM4",
+  "name": "L3",
+  "role": "test",
+  "adr": "ADR-0061 decision 5, Amendments 1 and 2",
+  "title": "Regression Trees | Decision Trees Part 3",
+  "duration_s": 2114.432,
+  "language": "hindi",
+  "held_until_tag": "m9-yt-RANHxyAvtM4-questions-frozen",
+  "recorded_at": "2026-12-22",
+  "writers": {
+    "graph-shaped": "bilal",
+    "ordinary": "fatima"
+  },
+  "span_checkers": {
+    "graph-shaped": "fatima",
+    "ordinary": "bilal"
+  },
+  "roles_updated_at": "2026-12-23"
+}

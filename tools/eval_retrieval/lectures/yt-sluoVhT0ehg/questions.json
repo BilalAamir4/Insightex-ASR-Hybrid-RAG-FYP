@@ -1,0 +1,21 @@
+{
+  "format": "m9-questions-v1",
+  "lecture_id": "yt-sluoVhT0ehg",
+  "name": "L4",
+  "status": "draft",
+  "rules": [
+    "ADR-0061 decision 6 (definitions, minimum counts, spans, blindness)",
+    "ADR-0061 Amendment 1 point 6: No question, graph-shaped or ordinary, whose named concept is PCA. Questions about feature extraction itself are allowed.",
+    "ADR-0061 Amendment 2 (roles, minimum 6 graph-shaped per lecture and 20 pooled, ids)"
+  ],
+  "minimums": {
+    "graph_shaped_independent": 6,
+    "ordinary_independent": 10,
+    "roman_twin_pairs": 10,
+    "twins_graph_shaped_min": 4,
+    "twins_ordinary_min": 4,
+    "graph_shaped_pooled": 20
+  },
+  "questions": [],
+  "removed": []
+}
