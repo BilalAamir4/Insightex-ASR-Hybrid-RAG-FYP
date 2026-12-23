@@ -6,16 +6,591 @@
   "rules": [
     "ADR-0061 decision 6 (definitions, minimum counts, spans, blindness)",
     "ADR-0061 Amendment 1 point 6: No question, graph-shaped or ordinary, whose named concept is PCA. Questions about feature extraction itself are allowed.",
-    "ADR-0061 Amendment 2 (roles, minimum 6 graph-shaped per lecture and 20 pooled, ids)"
+    "ADR-0061 Amendment 2 (roles, minimum 6 graph-shaped per lecture and 20 pooled, ids)",
+    "ADR-0061 Amendment 3 (all questions from Bilal's notes, Fatima checks every span; end_estimated = start + 30 s, no freeze while any remains; [CT] twins translated by Claude; ordinary minimum 2 per lecture and 12 pooled)"
   ],
   "minimums": {
     "graph_shaped_independent": 6,
-    "ordinary_independent": 10,
+    "ordinary_independent": 2,
     "roman_twin_pairs": 10,
     "twins_graph_shaped_min": 4,
     "twins_ordinary_min": 4,
-    "graph_shaped_pooled": 20
+    "graph_shaped_pooled": 20,
+    "ordinary_pooled": 12
   },
-  "questions": [],
+  "questions": [
+    {
+      "id": "L4-G01",
+      "writer": "bilal",
+      "question": "Where does he mention feature construction?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          305.0,
+          321.0
+        ],
+        [
+          836.0,
+          965.0
+        ]
+      ],
+      "end_estimated": false,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L4-G02",
+      "writer": "bilal",
+      "question": "Where does he mention feature selection?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          323.0,
+          333.0
+        ]
+      ],
+      "end_estimated": false,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": "Span check: may also need a span inside its chapter (from 16:40)."
+    },
+    {
+      "id": "L4-G03",
+      "writer": "bilal",
+      "question": "Where does he mention feature extraction?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          336.0,
+          347.0
+        ]
+      ],
+      "end_estimated": false,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": "Span check: may also need a span inside its chapter (from 20:12)."
+    },
+    {
+      "id": "L4-G04",
+      "writer": "bilal",
+      "question": "Where does he explain missing values imputation?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          380.0,
+          463.0
+        ]
+      ],
+      "end_estimated": false,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L4-G04r",
+      "writer": "bilal",
+      "question": "missing values imputation kahan explain ki hai?",
+      "set": "roman",
+      "shape": "graph-shaped",
+      "pair_of": "L4-G04",
+      "spans": [
+        [
+          380.0,
+          463.0
+        ]
+      ],
+      "end_estimated": false,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
+    },
+    {
+      "id": "L4-G05",
+      "writer": "bilal",
+      "question": "Where does he explain handling categorical values?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          495.0,
+          568.0
+        ]
+      ],
+      "end_estimated": false,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L4-G05r",
+      "writer": "bilal",
+      "question": "categorical values ko handle karna kahan samjhaya hai?",
+      "set": "roman",
+      "shape": "graph-shaped",
+      "pair_of": "L4-G05",
+      "spans": [
+        [
+          495.0,
+          568.0
+        ]
+      ],
+      "end_estimated": false,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
+    },
+    {
+      "id": "L4-G06",
+      "writer": "bilal",
+      "question": "Where does he explain binning?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          568.0,
+          588.0
+        ]
+      ],
+      "end_estimated": false,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L4-G07",
+      "writer": "bilal",
+      "question": "Where does he explain outliers?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          600.0,
+          656.0
+        ]
+      ],
+      "end_estimated": false,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L4-G07r",
+      "writer": "bilal",
+      "question": "outliers kahan explain kiye hain?",
+      "set": "roman",
+      "shape": "graph-shaped",
+      "pair_of": "L4-G07",
+      "spans": [
+        [
+          600.0,
+          656.0
+        ]
+      ],
+      "end_estimated": false,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
+    },
+    {
+      "id": "L4-G08",
+      "writer": "bilal",
+      "question": "Where does he explain feature scaling?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          696.0,
+          788.0
+        ]
+      ],
+      "end_estimated": false,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L4-G08r",
+      "writer": "bilal",
+      "question": "feature scaling kahan explain ki hai?",
+      "set": "roman",
+      "shape": "graph-shaped",
+      "pair_of": "L4-G08",
+      "spans": [
+        [
+          696.0,
+          788.0
+        ]
+      ],
+      "end_estimated": false,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
+    },
+    {
+      "id": "L4-G09",
+      "writer": "bilal",
+      "question": "Where is feature engineering explained?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          110.0,
+          140.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L4-G10",
+      "writer": "bilal",
+      "question": "What is ML pipeline?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          200.0,
+          230.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L4-G11",
+      "writer": "bilal",
+      "question": "outliers remove karne k baad line kispe focus karega?",
+      "set": "roman",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          649.0,
+          679.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L4-G11e",
+      "writer": "bilal",
+      "question": "After removing outliers, what will the line focus on?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": "L4-G11",
+      "spans": [
+        [
+          649.0,
+          679.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
+    },
+    {
+      "id": "L4-O01",
+      "writer": "bilal",
+      "question": "Why do we prepare data for ML models?",
+      "set": "en",
+      "shape": "ordinary",
+      "pair_of": null,
+      "spans": [
+        [
+          101.0,
+          131.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L4-O01r",
+      "writer": "bilal",
+      "question": "ML models ke liye data kyun prepare karte hain?",
+      "set": "roman",
+      "shape": "ordinary",
+      "pair_of": "L4-O01",
+      "spans": [
+        [
+          101.0,
+          131.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
+    },
+    {
+      "id": "L4-O02",
+      "writer": "bilal",
+      "question": "main library konsi hai aur woh kya accept nahi karti?",
+      "set": "roman",
+      "shape": "ordinary",
+      "pair_of": null,
+      "spans": [
+        [
+          408.0,
+          438.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L4-O02e",
+      "writer": "bilal",
+      "question": "Which is the main library, and what does it not accept?",
+      "set": "en",
+      "shape": "ordinary",
+      "pair_of": "L4-O02",
+      "spans": [
+        [
+          408.0,
+          438.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
+    },
+    {
+      "id": "L4-O03",
+      "writer": "bilal",
+      "question": "what to do before training a model?",
+      "set": "en",
+      "shape": "ordinary",
+      "pair_of": null,
+      "spans": [
+        [
+          418.0,
+          448.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L4-O04",
+      "writer": "bilal",
+      "question": "fill karne k kya kya tarike hain?",
+      "set": "roman",
+      "shape": "ordinary",
+      "pair_of": null,
+      "spans": [
+        [
+          453.0,
+          483.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L4-O04e",
+      "writer": "bilal",
+      "question": "What are the ways to fill in the values?",
+      "set": "en",
+      "shape": "ordinary",
+      "pair_of": "L4-O04",
+      "spans": [
+        [
+          453.0,
+          483.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
+    },
+    {
+      "id": "L4-O05",
+      "writer": "bilal",
+      "question": "what's required for age?",
+      "set": "en",
+      "shape": "ordinary",
+      "pair_of": null,
+      "spans": [
+        [
+          577.0,
+          607.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L4-O06",
+      "writer": "bilal",
+      "question": "where is line drawn?",
+      "set": "en",
+      "shape": "ordinary",
+      "pair_of": null,
+      "spans": [
+        [
+          626.0,
+          656.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L4-O07",
+      "writer": "bilal",
+      "question": "total pixels in image?",
+      "set": "en",
+      "shape": "ordinary",
+      "pair_of": null,
+      "spans": [
+        [
+          1049.0,
+          1079.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L4-O08",
+      "writer": "bilal",
+      "question": "image ko kis data mein convert kiya hai?",
+      "set": "roman",
+      "shape": "ordinary",
+      "pair_of": null,
+      "spans": [
+        [
+          1075.0,
+          1105.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": "Start digit unclear in the writer's notes; Fatima to confirm the start."
+    },
+    {
+      "id": "L4-O08e",
+      "writer": "bilal",
+      "question": "What kind of data is the image converted into?",
+      "set": "en",
+      "shape": "ordinary",
+      "pair_of": "L4-O08",
+      "spans": [
+        [
+          1075.0,
+          1105.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
+    },
+    {
+      "id": "L4-O09",
+      "writer": "bilal",
+      "question": "what is each pixel?",
+      "set": "en",
+      "shape": "ordinary",
+      "pair_of": null,
+      "spans": [
+        [
+          1135.0,
+          1165.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L4-O10",
+      "writer": "bilal",
+      "question": "kis axis se data ko hatana hai?",
+      "set": "roman",
+      "shape": "ordinary",
+      "pair_of": null,
+      "spans": [
+        [
+          1358.0,
+          1388.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": "In the feature-extraction part; names no PCA, allowed under Amendment 1 point 6 (Amendment 3 point 6)."
+    },
+    {
+      "id": "L4-O10e",
+      "writer": "bilal",
+      "question": "Along which axis do we remove the data?",
+      "set": "en",
+      "shape": "ordinary",
+      "pair_of": "L4-O10",
+      "spans": [
+        [
+          1358.0,
+          1388.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
+    }
+  ],
   "removed": []
 }

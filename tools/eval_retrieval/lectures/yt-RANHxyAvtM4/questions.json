@@ -6,15 +6,17 @@
   "rules": [
     "ADR-0061 decision 6 (definitions, minimum counts, spans, blindness)",
     "ADR-0061 Amendment 1 point 6: No question, graph-shaped or ordinary, whose named concept is overfitting or underfitting.",
-    "ADR-0061 Amendment 2 (roles, minimum 6 graph-shaped per lecture and 20 pooled, ids)"
+    "ADR-0061 Amendment 2 (roles, minimum 6 graph-shaped per lecture and 20 pooled, ids)",
+    "ADR-0061 Amendment 3 (all questions from Bilal's notes, Fatima checks every span; end_estimated = start + 30 s, no freeze while any remains; [CT] twins translated by Claude; ordinary minimum 2 per lecture and 12 pooled)"
   ],
   "minimums": {
     "graph_shaped_independent": 6,
-    "ordinary_independent": 10,
+    "ordinary_independent": 2,
     "roman_twin_pairs": 10,
     "twins_graph_shaped_min": 4,
-    "twins_ordinary_min": 4,
-    "graph_shaped_pooled": 20
+    "twins_ordinary_min": 2,
+    "graph_shaped_pooled": 20,
+    "ordinary_pooled": 12
   },
   "questions": [
     {
@@ -30,9 +32,29 @@
           180.0
         ]
       ],
-      "verified_by": null,
+      "end_estimated": false,
+      "verified_by": "watching",
       "span_check": null,
       "note": null
+    },
+    {
+      "id": "L3-G01r",
+      "writer": "bilal",
+      "question": "linear regression kahan explain kiya hai?",
+      "set": "roman",
+      "shape": "graph-shaped",
+      "pair_of": "L3-G01",
+      "spans": [
+        [
+          118.0,
+          180.0
+        ]
+      ],
+      "end_estimated": false,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
     },
     {
       "id": "L3-G02",
@@ -47,9 +69,29 @@
           610.0
         ]
       ],
-      "verified_by": null,
+      "end_estimated": false,
+      "verified_by": "watching",
       "span_check": null,
       "note": null
+    },
+    {
+      "id": "L3-G02r",
+      "writer": "bilal",
+      "question": "sum of squared error kahan explain kiya hai?",
+      "set": "roman",
+      "shape": "graph-shaped",
+      "pair_of": "L3-G02",
+      "spans": [
+        [
+          600.0,
+          610.0
+        ]
+      ],
+      "end_estimated": false,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
     },
     {
       "id": "L3-G03",
@@ -64,9 +106,29 @@
           1434.0
         ]
       ],
-      "verified_by": null,
+      "end_estimated": false,
+      "verified_by": "watching",
       "span_check": null,
       "note": null
+    },
+    {
+      "id": "L3-G03r",
+      "writer": "bilal",
+      "question": "random splitter kahan explain kiya hai?",
+      "set": "roman",
+      "shape": "graph-shaped",
+      "pair_of": "L3-G03",
+      "spans": [
+        [
+          1408.0,
+          1434.0
+        ]
+      ],
+      "end_estimated": false,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
     },
     {
       "id": "L3-G04",
@@ -81,9 +143,29 @@
           1736.0
         ]
       ],
-      "verified_by": null,
+      "end_estimated": false,
+      "verified_by": "watching",
       "span_check": null,
       "note": null
+    },
+    {
+      "id": "L3-G04r",
+      "writer": "bilal",
+      "question": "max leaf nodes kahan explain kiye hain?",
+      "set": "roman",
+      "shape": "graph-shaped",
+      "pair_of": "L3-G04",
+      "spans": [
+        [
+          1694.0,
+          1736.0
+        ]
+      ],
+      "end_estimated": false,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
     },
     {
       "id": "L3-G05",
@@ -98,9 +180,29 @@
           1797.0
         ]
       ],
-      "verified_by": null,
+      "end_estimated": false,
+      "verified_by": "watching",
       "span_check": null,
       "note": null
+    },
+    {
+      "id": "L3-G05r",
+      "writer": "bilal",
+      "question": "min impurity decrease kahan samjhaya hai?",
+      "set": "roman",
+      "shape": "graph-shaped",
+      "pair_of": "L3-G05",
+      "spans": [
+        [
+          1744.0,
+          1797.0
+        ]
+      ],
+      "end_estimated": false,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
     },
     {
       "id": "L3-G06",
@@ -115,9 +217,213 @@
           1830.0
         ]
       ],
-      "verified_by": null,
+      "end_estimated": false,
+      "verified_by": "watching",
       "span_check": null,
       "note": null
+    },
+    {
+      "id": "L3-G06r",
+      "writer": "bilal",
+      "question": "max features ka zikr kahan kiya hai?",
+      "set": "roman",
+      "shape": "graph-shaped",
+      "pair_of": "L3-G06",
+      "spans": [
+        [
+          1806.0,
+          1830.0
+        ]
+      ],
+      "end_estimated": false,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
+    },
+    {
+      "id": "L3-G07",
+      "writer": "bilal",
+      "question": "how to find equation of best fit line?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          129.0,
+          159.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L3-G08",
+      "writer": "bilal",
+      "question": "how to find splitting criteria?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          453.0,
+          483.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L3-G08r",
+      "writer": "bilal",
+      "question": "splitting criteria kaise find karte hain?",
+      "set": "roman",
+      "shape": "graph-shaped",
+      "pair_of": "L3-G08",
+      "spans": [
+        [
+          453.0,
+          483.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
+    },
+    {
+      "id": "L3-G09",
+      "writer": "bilal",
+      "question": "what can we do in minimum sample split?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          1536.0,
+          1566.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L3-G10",
+      "writer": "bilal",
+      "question": "max leaf node ki value barhane aur ghatane se kya hoga?",
+      "set": "roman",
+      "shape": "graph-shaped",
+      "pair_of": null,
+      "spans": [
+        [
+          1729.0,
+          1759.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L3-G10e",
+      "writer": "bilal",
+      "question": "What happens when we increase or decrease the max leaf nodes value?",
+      "set": "en",
+      "shape": "graph-shaped",
+      "pair_of": "L3-G10",
+      "spans": [
+        [
+          1729.0,
+          1759.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
+    },
+    {
+      "id": "L3-O01",
+      "writer": "bilal",
+      "question": "Random use karne se kya hoga?",
+      "set": "roman",
+      "shape": "ordinary",
+      "pair_of": null,
+      "spans": [
+        [
+          1440.0,
+          1470.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L3-O01e",
+      "writer": "bilal",
+      "question": "What happens if we use random?",
+      "set": "en",
+      "shape": "ordinary",
+      "pair_of": "L3-O01",
+      "spans": [
+        [
+          1440.0,
+          1470.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
+    },
+    {
+      "id": "L3-O02",
+      "writer": "bilal",
+      "question": "split parne k baad minimum rows kitni honi chahiye?",
+      "set": "roman",
+      "shape": "ordinary",
+      "pair_of": null,
+      "spans": [
+        [
+          1645.0,
+          1675.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null
+    },
+    {
+      "id": "L3-O02e",
+      "writer": "bilal",
+      "question": "After a split, how many minimum rows should there be?",
+      "set": "en",
+      "shape": "ordinary",
+      "pair_of": "L3-O02",
+      "spans": [
+        [
+          1645.0,
+          1675.0
+        ]
+      ],
+      "end_estimated": true,
+      "verified_by": "watching",
+      "span_check": null,
+      "note": null,
+      "translated_by": "claude"
     }
   ],
   "removed": []
