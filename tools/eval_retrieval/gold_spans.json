@@ -2,6 +2,7 @@
   {
     "id": "A01",
     "set": "en",
+    "shape": "graph-shaped",
     "question": "How does the lecturer define \"production\" in simple terms?",
     "spans": [
       [
@@ -16,6 +17,7 @@
   {
     "id": "A02",
     "set": "en",
+    "shape": "graph-shaped",
     "question": "What is the difference between a production environment and a development environment?",
     "spans": [
       [
@@ -30,6 +32,7 @@
   {
     "id": "A03",
     "set": "en",
+    "shape": "graph-shaped",
     "question": "Why isn't batch learning trained directly on the server?",
     "spans": [
       [
@@ -44,6 +47,7 @@
   {
     "id": "A04",
     "set": "en",
+    "shape": "graph-shaped",
     "question": "Why does a recommendation engine like Netflix's need to keep updating?",
     "spans": [
       [
@@ -58,6 +62,7 @@
   {
     "id": "A05",
     "set": "en",
+    "shape": "graph-shaped",
     "question": "How does the email spam classifier example show a weakness of batch learning?",
     "spans": [
       [
@@ -72,6 +77,7 @@
   {
     "id": "A06",
     "set": "en",
+    "shape": "graph-shaped",
     "question": "What is the hardware limitation problem with batch learning?",
     "spans": [
       [
@@ -86,6 +92,7 @@
   {
     "id": "A07",
     "set": "en",
+    "shape": "graph-shaped",
     "question": "What example shows the availability problem of batch learning?",
     "spans": [
       [
@@ -104,6 +111,7 @@
   {
     "id": "A08",
     "set": "en",
+    "shape": "graph-shaped",
     "question": "What does the lecturer say about the previous video on types of machine learning?",
     "spans": [
       [
@@ -118,6 +126,7 @@
   {
     "id": "A09",
     "set": "en",
+    "shape": "graph-shaped",
     "question": "Why does software need to be deployed on a server for customers to use it?",
     "spans": [
       [
@@ -132,6 +141,7 @@
   {
     "id": "A10",
     "set": "en",
+    "shape": "graph-shaped",
     "question": "What is incremental training and why doesn't batch learning use it?",
     "spans": [
       [
@@ -146,6 +156,7 @@
   {
     "id": "A11",
     "set": "en",
+    "shape": "graph-shaped",
     "question": "How does the lecturer draw the batch learning flow from data to model to server?",
     "spans": [
       [
@@ -160,6 +171,7 @@
   {
     "id": "A12",
     "set": "en",
+    "shape": "graph-shaped",
     "question": "How often do people typically retrain batch learning models?",
     "spans": [
       [
@@ -174,6 +186,7 @@
   {
     "id": "A13",
     "set": "en",
+    "shape": "graph-shaped",
     "question": "Where does the data scientist train a batch model and where does the trained model go?",
     "spans": [
       [
@@ -188,6 +201,7 @@
   {
     "id": "A14",
     "set": "en",
+    "shape": "graph-shaped",
     "question": "Which two types of machine learning will be covered in this video?",
     "spans": [
       [
@@ -202,6 +216,7 @@
   {
     "id": "A15",
     "set": "en",
+    "shape": "graph-shaped",
     "question": "How does the lecturer describe training a Netflix recommendation engine and putting it on the server?",
     "spans": [
       [
@@ -216,6 +231,7 @@
   {
     "id": "A16",
     "set": "hard",
+    "shape": "ordinary",
     "question": "Why can't a model on a remote device just be refreshed when new data arrives?",
     "spans": [
       [
@@ -238,6 +254,7 @@
   {
     "id": "A17",
     "set": "hard",
+    "shape": "ordinary",
     "question": "What goes wrong when a model learns once and then stays frozen?",
     "spans": [
       [
@@ -252,6 +269,7 @@
   {
     "id": "A18",
     "set": "hard",
+    "shape": "ordinary",
     "question": "Why would a daily-refreshed system show stale content during breaking news?",
     "spans": [
       [
@@ -266,6 +284,7 @@
   {
     "id": "A19",
     "set": "hard",
+    "shape": "ordinary",
     "question": "What happens when the dataset becomes too big for the available tools?",
     "spans": [
       [
@@ -280,6 +299,7 @@
   {
     "id": "A20",
     "set": "hard",
+    "shape": "ordinary",
     "question": "How do teams stop a deployed model from going out of date?",
     "spans": [
       [
@@ -302,6 +322,7 @@
   {
     "id": "A21",
     "set": "hard",
+    "shape": "graph-shaped",
     "question": "What is the basis for the types of machine learning discussed today, compared with the supervision-based ones?",
     "spans": [
       [
@@ -316,6 +337,7 @@
   {
     "id": "A22",
     "set": "hard",
+    "shape": "ordinary",
     "question": "Why does knowing this difference matter for someone who builds models?",
     "spans": [
       [
@@ -330,6 +352,7 @@
   {
     "id": "A23",
     "set": "hard",
+    "shape": "ordinary",
     "question": "What does the lecturer say happens when a platform's user base keeps doubling?",
     "spans": [
       [
@@ -344,6 +367,7 @@
   {
     "id": "A24",
     "set": "roman",
+    "shape": "graph-shaped",
     "question": "production environment kya hota hai",
     "spans": [
       [
@@ -359,6 +383,7 @@
   {
     "id": "A25",
     "set": "roman",
+    "shape": "ordinary",
     "question": "batch learning mein model ko dobara train kyun karna parta hai",
     "spans": [
       [
@@ -378,6 +403,7 @@
   {
     "id": "A26",
     "set": "roman",
+    "shape": "ordinary",
     "question": "satellite ya drone par batch learning kyun fail ho jati hai",
     "spans": [
       [
@@ -393,6 +419,7 @@
   {
     "id": "A27",
     "set": "roman",
+    "shape": "ordinary",
     "question": "news feed update hone mein 24 ghante kyun lagte hain",
     "spans": [
       [
@@ -412,6 +439,7 @@
   {
     "id": "A28",
     "set": "roman",
+    "shape": "graph-shaped",
     "question": "batch learning mein pura data ek saath kaise use hota hai",
     "spans": [
       [
@@ -426,6 +454,7 @@
   {
     "id": "A01r",
     "set": "roman",
+    "shape": "graph-shaped",
     "pair_of": "A01",
     "question": "production ko simple alfaaz mein kaise define kiya hai",
     "spans": [
@@ -441,6 +470,7 @@
   {
     "id": "A03r",
     "set": "roman",
+    "shape": "graph-shaped",
     "pair_of": "A03",
     "question": "batch learning ko seedha server pe train kyun nahi karte",
     "spans": [
@@ -456,6 +486,7 @@
   {
     "id": "A04r",
     "set": "roman",
+    "shape": "graph-shaped",
     "pair_of": "A04",
     "question": "Netflix jaisa recommendation engine baar baar update kyun karna parta hai",
     "spans": [
@@ -471,6 +502,7 @@
   {
     "id": "A05r",
     "set": "roman",
+    "shape": "graph-shaped",
     "pair_of": "A05",
     "question": "email spam classifier wali example se batch learning ki kya kamzori pata chalti hai",
     "spans": [
@@ -486,6 +518,7 @@
   {
     "id": "A06r",
     "set": "roman",
+    "shape": "graph-shaped",
     "pair_of": "A06",
     "question": "batch learning mein hardware limitation wala masla kya hai",
     "spans": [
@@ -501,6 +534,7 @@
   {
     "id": "A07r",
     "set": "roman",
+    "shape": "graph-shaped",
     "pair_of": "A07",
     "question": "batch learning ki availability problem kis example se samjhai hai",
     "spans": [
@@ -520,6 +554,7 @@
   {
     "id": "A08r",
     "set": "roman",
+    "shape": "graph-shaped",
     "pair_of": "A08",
     "question": "pichli video mein types of machine learning ke baare mein kya bataya tha",
     "spans": [
@@ -535,6 +570,7 @@
   {
     "id": "A09r",
     "set": "roman",
+    "shape": "graph-shaped",
     "pair_of": "A09",
     "question": "customers ke use ke liye software ko server pe deploy kyun karna parta hai",
     "spans": [
@@ -550,6 +586,7 @@
   {
     "id": "A10r",
     "set": "roman",
+    "shape": "graph-shaped",
     "pair_of": "A10",
     "question": "incremental training kya hoti hai aur batch learning isay use kyun nahi karti",
     "spans": [
@@ -565,6 +602,7 @@
   {
     "id": "A11r",
     "set": "roman",
+    "shape": "graph-shaped",
     "pair_of": "A11",
     "question": "batch learning ka flow data se model aur server tak kaise draw kiya hai",
     "spans": [
@@ -580,6 +618,7 @@
   {
     "id": "A12r",
     "set": "roman",
+    "shape": "graph-shaped",
     "pair_of": "A12",
     "question": "am taur par log batch learning models  ko kitni bar dubarah retrain krtay hain?",
     "spans": [
@@ -595,6 +634,7 @@
   {
     "id": "A13r",
     "set": "roman",
+    "shape": "graph-shaped",
     "pair_of": "A13",
     "question": "data scientist batch model kahan train karta hai aur trained model kahan jata hai",
     "spans": [
@@ -610,6 +650,7 @@
   {
     "id": "A14r",
     "set": "roman",
+    "shape": "graph-shaped",
     "pair_of": "A14",
     "question": "is video mein machine learning ki kaunsi do types parhayi jayengi",
     "spans": [
@@ -625,6 +666,7 @@
   {
     "id": "A15r",
     "set": "roman",
+    "shape": "graph-shaped",
     "pair_of": "A15",
     "question": "Lecturer Netflix recommendation engine ko train kar ke server pe dalne ko kis tarah bayan kar raha hai",
     "spans": [
@@ -640,6 +682,7 @@
   {
     "id": "A17r",
     "set": "roman",
+    "shape": "ordinary",
     "pair_of": "A17",
     "question": "agar model ek dafa seekh ke wahin ruk jaye to kya masla hota hai",
     "spans": [
@@ -655,6 +698,7 @@
   {
     "id": "A19r",
     "set": "roman",
+    "shape": "ordinary",
     "pair_of": "A19",
     "question": "jab data itna bara ho jaye ke tools handle na kar sakein to kya hota hai",
     "spans": [
@@ -670,6 +714,7 @@
   {
     "id": "A21r",
     "set": "roman",
+    "shape": "graph-shaped",
     "pair_of": "A21",
     "question": "aaj wali types kis cheez pe based hain, supervision wali types ke muqable mein",
     "spans": [
@@ -685,6 +730,7 @@
   {
     "id": "A22r",
     "set": "roman",
+    "shape": "ordinary",
     "pair_of": "A22",
     "question": "model banane wale ke liye yeh difference janna kyun zaroori hai",
     "spans": [
@@ -700,6 +746,7 @@
   {
     "id": "A23r",
     "set": "roman",
+    "shape": "ordinary",
     "pair_of": "A23",
     "question": "Lecturer k mutabiq , Agar platform ke users har mahine double hote jayein to kya hota hai,",
     "spans": [

@@ -15,7 +15,7 @@ python tools/eval_retrieval/score.py compare --a runA.json --b runB.json --subse
 
 `g0_compare.py` checks the production encoder against the legacy bake-off encoder (rank order and cosine scores).
 
-**Inputs:** `gold_spans.json` (frozen at commit `0f5e5ab`; never edited by M5), a lecture with a search index.
+**Inputs:** `gold_spans.json` (frozen at commit `0f5e5ab`; never edited by M5; on 2026-12-23 a `shape` field, `graph-shaped` or `ordinary`, was added to every entry for M9 router development: Day 4 is dev data and never decides a gate; rule of ADR-0061 Amendment 3 point 2 applied mechanically, a question naming a concept is graph-shaped, a twin takes its partner's shape; tagged before any router output existed; no question, span or other field changed), a lecture with a search index.
 
 **Outputs:** Recall@3 and MRR per subset, per-query hits, wins/losses/net between two configs. Gate evidence is committed under `docs/evidence/m5/`.
 
