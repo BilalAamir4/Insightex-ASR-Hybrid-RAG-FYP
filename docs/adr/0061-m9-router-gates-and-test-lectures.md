@@ -258,3 +258,36 @@ Status: Accepted (2026-12-23, Bilal). Made before the freeze and before any run.
 5. **Ordinary minimum (replaces 10 per lecture):** at least 2 ordinary independent questions per lecture and **at least 12 pooled**. The trigger limit stays 20% of ordinary questions, pooled (decision 7 rule 3). L3's twin pairs are 8 graph-shaped + 2 ordinary, so for L3 the twin minimum of at least 4 ordinary is lowered to 2; L4 keeps 4. Counts now: L3 10 graph-shaped + 2 ordinary + 10 twins; L4 11 graph-shaped + 10 ordinary + 10 twins (5 + 5); pooled 21 graph-shaped (minimum 20 met) and 12 ordinary (minimum 12 met). With 12 ordinary questions the 20% limit allows at most 2 triggers.
 6. **L4 O10** (the axis question, 22:38) lies in the feature-extraction part of L4. It names no PCA, so Amendment 1 point 6 allows it.
 7. **Ids and exposure.** A Roman Urdu twin of an English question is its partner's id + `r`; an English twin of a Roman Urdu question is its partner's id + `e` (extends Amendment 2 point 5). Claude (Claude Code) wrote the files in this session and so has seen every L3 and L4 question; Amendment 2 point 4's mitigation applies. **The router-building session is a separate session: it does not see this session's transcript and does not open any test lecture's `questions.json`** before `m9-router-frozen`.
+
+## Amendment 4 (Accepted 2026-12-23): span check by Claude from the transcript
+
+Status: Accepted (2026-12-23, Bilal). Written before Claude read either test transcript.
+
+**Why.** Bilal and Fatima set the starts and ends while watching, so Fatima's check (Amendment 3 point 1) would not be independent. A check by Claude against the transcript replaces it.
+
+**Limitation (disclosed):** there is no second human span check on L3 or L4.
+
+**CLAUDE.md's rule "do not generate labelled query ranges from the SRT" is set aside only for adjusting the edges of writer-set spans (rules 2 and 3 below), never for creating new spans.** Bilal's proposed rule for adding extra spans was dropped before any transcript was read, because spans added where a concept is named would sit where the router's `mentioned_in` windows are and would favour the router by construction.
+
+Rules, fixed before the transcripts were read:
+
+1. Only spans change. Question text, shape and pairing never change.
+2. **Estimated ends** (`end_estimated: true`): the end becomes the end of the last transcript segment that still answers the question (the same topic continuing), at most 90 s after the start. `end_estimated` is then cleared.
+3. **Starts:** the writer's start is kept unless the transcript shows that the answer begins more than 10 s earlier or later; then it is adjusted and the reason logged.
+4. **No new spans.** For L4 G02 and G03 (the chapters from 16:40 and 20:12) and L4 O08 (its start), Claude logs notes only; Bilal judges them by watching. O08's start is not changed by Claude.
+5. Amendment 1 point 6 still holds: no span is moved onto a passage whose subject is PCA (L4) or overfitting/underfitting (L3).
+6. Twins copy their partner's final spans.
+7. Every change is logged (id, old, new, reason) in `docs/evidence/m9/span_check_claude.md`, with no transcript text quoted. Each entry's `span_check` is `{"by": "claude-transcript", "result": "agreed" | "revised", "note": …}`.
+
+**Decisions on the span-check notes (Bilal, 2026-12-23, after the check and before the freeze):**
+
+- **L4-O10 kept.** Disclosed: its passage leads into the lecture's PCA example; the span (1358–1365.9) ends before PCA is named, and the question does not name PCA.
+- **L3-G10 and L3-O01 kept.** Disclosed: their answers are close to overfitting (a high or low max-leaf-nodes value over- or underfits; the random splitter reduces overfitting), though neither question names it.
+- **L4-G09:** the 90 s cap of rule 2 counts from the moved start (span 65.7–154.3).
+- **L4-G01, G02, G03 and O08 unchanged.** Claude's notes on them (chapter ranges, O08's start) are in the log; no span was added.
+
+8. **Long spans are split (decided after a hittability check, before any run or model output).** Under the ADR-0043 hit rule (`tools/eval_retrieval/score.py`: one window must cover at least 50% of one span), no 30 s window can hit a span longer than 60 s. The check found 7 graph-shaped questions (and 5 twins) that neither arm could ever hit: L3-G01, G08, G09 and L4-G04, G05, G08, G09 (3 of them caused by rule-2 ends). So, uniformly and regardless of who set the span:
+   - **Every span longer than 60 s is stored as consecutive equal parts of at most 30 s covering exactly the same range** (for example 89.7 s → 3 × 29.9 s). Spans of 60 s or less are unchanged. This covers L3-G01, G08, G09; L4-G04, G05, G08, G09; and L4-G01's second span.
+   - Each such entry records its range before splitting in `original_spans`, so the report can show both. Twins copy their partner's split spans.
+   - After the split, every question and twin is hittable by at least one window (log, hittability table).
+   - **Disclosed:** a long explanation becomes easier to hit than a short span (2 to 5 windows can hit a split span, against 1 for most short spans). The effect is the same for both arms of every gate.

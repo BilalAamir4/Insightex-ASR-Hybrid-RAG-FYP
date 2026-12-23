@@ -1,6 +1,6 @@
 # M9 test-lecture questions (ADR-0061)
 
-One folder per test lecture: `roles.json` (role, writer, span checker, the freeze tag) and `questions.json` (the questions and gold spans). Writers (ADR-0061 Amendment 3, replacing Amendment 2's roles): every question in L3 and L4 comes from Bilal's notes; twins marked [CT] were translated by Claude; Fatima checks every span. All stay blind to the lecture's model labels and graph and run no search or ask on it (decision 6). Claude does not open a `questions.json` before tag `m9-router-frozen`; tools print counts only.
+One folder per test lecture: `roles.json` (role, writer, span checker, the freeze tag) and `questions.json` (the questions and gold spans). Writers (ADR-0061 Amendment 3, replacing Amendment 2's roles): every question in L3 and L4 comes from Bilal's notes; twins marked [CT] were translated by Claude; spans are checked by Claude against the transcript (Amendment 4: edges only, no new spans). All stay blind to the lecture's model labels and graph and run no search or ask on it (decision 6). Claude does not open a `questions.json` before tag `m9-router-frozen`; tools print counts only.
 
 ## `questions.json`, format `m9-questions-v1`
 
@@ -18,9 +18,10 @@ Each entry in `questions` (the `gold_spans.json` fields plus `shape`, `pair_of` 
 | `shape` | `graph-shaped` (names a concept the lecture teaches) or `ordinary` (names none); a twin has its partner's shape |
 | `pair_of` | on a twin only: the partner's id; otherwise omit or `null` |
 | `spans` | gold spans in seconds, `[[start, end], …]`, from watching the video; a twin carries its partner's spans |
+| `original_spans` | only where Amendment 4 rule 8 split a span longer than 60 s into equal parts of at most 30 s: the spans before splitting |
 | `end_estimated` | `true` if the writer gave only a start and end = start + 30 s; the span checker sets the true end and makes it `false`; no freeze while any entry is `true` |
 | `verified_by` | how the times were fixed: `watching`, or `watching+transcript` if checked against transcript times |
-| `span_check` | filled by the span checker (Fatima, Amendment 3): `{"by": "fatima", "result": "agreed" \| "revised", "note": "…"}`; a revision and its resolution are written here |
+| `span_check` | filled by the span checker (Claude from the transcript, Amendment 4; log `docs/evidence/m9/span_check_claude.md`): `{"by": "claude-transcript", "result": "agreed" \| "revised", "note": "…"}`; a revision and its resolution are written here |
 | `note` | optional, the writer's own note |
 
 `removed`: questions taken out before the freeze, each `{"id", "reason"}` (for example a break of Amendment 1 point 6). Twins (entries with `pair_of`) never count in the router or reranker gates.

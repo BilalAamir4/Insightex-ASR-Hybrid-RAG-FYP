@@ -2,12 +2,14 @@
   "format": "m9-questions-v1",
   "lecture_id": "yt-RANHxyAvtM4",
   "name": "L3",
-  "status": "draft",
+  "status": "frozen",
   "rules": [
     "ADR-0061 decision 6 (definitions, minimum counts, spans, blindness)",
     "ADR-0061 Amendment 1 point 6: No question, graph-shaped or ordinary, whose named concept is overfitting or underfitting.",
     "ADR-0061 Amendment 2 (roles, minimum 6 graph-shaped per lecture and 20 pooled, ids)",
-    "ADR-0061 Amendment 3 (all questions from Bilal's notes, Fatima checks every span; end_estimated = start + 30 s, no freeze while any remains; [CT] twins translated by Claude; ordinary minimum 2 per lecture and 12 pooled)"
+    "ADR-0061 Amendment 3 (all questions from Bilal's notes, Fatima checks every span; end_estimated = start + 30 s, no freeze while any remains; [CT] twins translated by Claude; ordinary minimum 2 per lecture and 12 pooled)",
+    "ADR-0061 Amendment 4 (span check by Claude from the transcript: edges of writer-set spans only, no new spans)",
+    "ADR-0061 Amendment 4 rule 8 (every span longer than 60 s stored as consecutive equal parts of at most 30 s over the same range; original_spans kept)"
   ],
   "minimums": {
     "graph_shaped_independent": 6,
@@ -29,13 +31,31 @@
       "spans": [
         [
           118.0,
+          138.667
+        ],
+        [
+          138.667,
+          159.333
+        ],
+        [
+          159.333,
           180.0
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
-      "note": null
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "start kept: answer begins within 10 s"
+      },
+      "note": null,
+      "original_spans": [
+        [
+          118.0,
+          180.0
+        ]
+      ]
     },
     {
       "id": "L3-G01r",
@@ -47,14 +67,32 @@
       "spans": [
         [
           118.0,
+          138.667
+        ],
+        [
+          138.667,
+          159.333
+        ],
+        [
+          159.333,
           180.0
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "spans copied from L3-G01 (Amendment 4 rule 6)"
+      },
       "note": null,
-      "translated_by": "claude"
+      "translated_by": "claude",
+      "original_spans": [
+        [
+          118.0,
+          180.0
+        ]
+      ]
     },
     {
       "id": "L3-G02",
@@ -70,8 +108,12 @@
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "start kept: squaring of residuals begins 9.4 s earlier, within 10 s"
+      },
       "note": null
     },
     {
@@ -88,8 +130,12 @@
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "spans copied from L3-G02 (Amendment 4 rule 6)"
+      },
       "note": null,
       "translated_by": "claude"
     },
@@ -107,8 +153,12 @@
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "start kept"
+      },
       "note": null
     },
     {
@@ -125,8 +175,12 @@
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "spans copied from L3-G03 (Amendment 4 rule 6)"
+      },
       "note": null,
       "translated_by": "claude"
     },
@@ -144,8 +198,12 @@
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "start kept"
+      },
       "note": null
     },
     {
@@ -162,8 +220,12 @@
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "spans copied from L3-G04 (Amendment 4 rule 6)"
+      },
       "note": null,
       "translated_by": "claude"
     },
@@ -181,8 +243,12 @@
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "start kept"
+      },
       "note": null
     },
     {
@@ -199,8 +265,12 @@
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "spans copied from L3-G05 (Amendment 4 rule 6)"
+      },
       "note": null,
       "translated_by": "claude"
     },
@@ -218,8 +288,12 @@
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "start kept"
+      },
       "note": null
     },
     {
@@ -236,8 +310,12 @@
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "spans copied from L3-G06 (Amendment 4 rule 6)"
+      },
       "note": null,
       "translated_by": "claude"
     },
@@ -251,12 +329,16 @@
       "spans": [
         [
           129.0,
-          159.0
+          135.6
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "end set: the slope, intercept and line equation are found by here; what follows uses the line to predict; start kept (answer begins 3-9 s earlier, within 10 s)"
+      },
       "note": null
     },
     {
@@ -269,13 +351,31 @@
       "spans": [
         [
           453.0,
-          483.0
+          482.9
+        ],
+        [
+          482.9,
+          512.8
+        ],
+        [
+          512.8,
+          542.7
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
-      "note": null
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "end set at the 90 s cap: the splitting procedure continues past it; start kept"
+      },
+      "note": null,
+      "original_spans": [
+        [
+          453.0,
+          542.7
+        ]
+      ]
     },
     {
       "id": "L3-G08r",
@@ -287,14 +387,32 @@
       "spans": [
         [
           453.0,
-          483.0
+          482.9
+        ],
+        [
+          482.9,
+          512.8
+        ],
+        [
+          512.8,
+          542.7
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "spans copied from L3-G08 (Amendment 4 rule 6)"
+      },
       "note": null,
-      "translated_by": "claude"
+      "translated_by": "claude",
+      "original_spans": [
+        [
+          453.0,
+          542.7
+        ]
+      ]
     },
     {
       "id": "L3-G09",
@@ -306,13 +424,31 @@
       "spans": [
         [
           1536.0,
-          1566.0
+          1565.967
+        ],
+        [
+          1565.967,
+          1595.933
+        ],
+        [
+          1595.933,
+          1625.9
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
-      "note": null
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "end set at the 90 s cap: explanation and demo continue to about 1630.6; start kept"
+      },
+      "note": null,
+      "original_spans": [
+        [
+          1536.0,
+          1625.9
+        ]
+      ]
     },
     {
       "id": "L3-G10",
@@ -324,13 +460,17 @@
       "spans": [
         [
           1729.0,
-          1759.0
+          1735.9
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
-      "note": null
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "end set: the effect of raising/lowering the value ends here; start kept"
+      },
+      "note": "Bilal to judge: the answer is that a high value overfits and a low value underfits (Amendment 1 point 6 names overfitting/underfitting as excluded concepts; the question names max leaf nodes)."
     },
     {
       "id": "L3-G10e",
@@ -342,12 +482,16 @@
       "spans": [
         [
           1729.0,
-          1759.0
+          1735.9
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "spans copied from L3-G10 (Amendment 4 rule 6)"
+      },
       "note": null,
       "translated_by": "claude"
     },
@@ -361,13 +505,17 @@
       "spans": [
         [
           1440.0,
-          1470.0
+          1451.6
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
-      "note": null
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "end set: the effect of the random splitter ends here, then max depth starts; start kept (answer begins 4.5 s earlier)"
+      },
+      "note": "Bilal to judge: the answer is that random reduces overfitting (Amendment 1 point 6; the question names the random option)."
     },
     {
       "id": "L3-O01e",
@@ -379,12 +527,16 @@
       "spans": [
         [
           1440.0,
-          1470.0
+          1451.6
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "spans copied from L3-O01 (Amendment 4 rule 6)"
+      },
       "note": null,
       "translated_by": "claude"
     },
@@ -397,13 +549,17 @@
       "pair_of": null,
       "spans": [
         [
-          1645.0,
-          1675.0
+          1634.8,
+          1692.8
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "start moved 10.2 s earlier: min samples leaf is defined from 1634.8, before the writer's example at 1645; end set where both leaf parameters are summed up"
+      },
       "note": null
     },
     {
@@ -415,13 +571,17 @@
       "pair_of": "L3-O02",
       "spans": [
         [
-          1645.0,
-          1675.0
+          1634.8,
+          1692.8
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "spans copied from L3-O02 (Amendment 4 rule 6)"
+      },
       "note": null,
       "translated_by": "claude"
     }

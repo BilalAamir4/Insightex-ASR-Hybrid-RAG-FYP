@@ -2,12 +2,14 @@
   "format": "m9-questions-v1",
   "lecture_id": "yt-sluoVhT0ehg",
   "name": "L4",
-  "status": "draft",
+  "status": "frozen",
   "rules": [
     "ADR-0061 decision 6 (definitions, minimum counts, spans, blindness)",
     "ADR-0061 Amendment 1 point 6: No question, graph-shaped or ordinary, whose named concept is PCA. Questions about feature extraction itself are allowed.",
     "ADR-0061 Amendment 2 (roles, minimum 6 graph-shaped per lecture and 20 pooled, ids)",
-    "ADR-0061 Amendment 3 (all questions from Bilal's notes, Fatima checks every span; end_estimated = start + 30 s, no freeze while any remains; [CT] twins translated by Claude; ordinary minimum 2 per lecture and 12 pooled)"
+    "ADR-0061 Amendment 3 (all questions from Bilal's notes, Fatima checks every span; end_estimated = start + 30 s, no freeze while any remains; [CT] twins translated by Claude; ordinary minimum 2 per lecture and 12 pooled)",
+    "ADR-0061 Amendment 4 (span check by Claude from the transcript: edges of writer-set spans only, no new spans)",
+    "ADR-0061 Amendment 4 rule 8 (every span longer than 60 s stored as consecutive equal parts of at most 30 s over the same range; original_spans kept)"
   ],
   "minimums": {
     "graph_shaped_independent": 6,
@@ -33,13 +35,43 @@
         ],
         [
           836.0,
+          861.8
+        ],
+        [
+          861.8,
+          887.6
+        ],
+        [
+          887.6,
+          913.4
+        ],
+        [
+          913.4,
+          939.2
+        ],
+        [
+          939.2,
           965.0
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
-      "note": null
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "starts of both spans kept"
+      },
+      "note": "Bilal to judge: the feature-construction chapter runs to about 996.2 (writer's second span ends at 965); writer-set ends are not changed by Claude.",
+      "original_spans": [
+        [
+          305.0,
+          321.0
+        ],
+        [
+          836.0,
+          965.0
+        ]
+      ]
     },
     {
       "id": "L4-G02",
@@ -55,9 +87,13 @@
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
-      "note": "Span check: may also need a span inside its chapter (from 16:40)."
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "start kept"
+      },
+      "note": "Span check: may also need a span inside its chapter (from 16:40). Note only (Amendment 4 rule 4): a feature-selection chapter starts at 1000.2 and runs to about 1205.1 (MNIST example); Bilal judges by watching whether to add a span."
     },
     {
       "id": "L4-G03",
@@ -73,9 +109,13 @@
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
-      "note": "Span check: may also need a span inside its chapter (from 20:12)."
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "start kept"
+      },
+      "note": "Span check: may also need a span inside its chapter (from 20:12). Note only (Amendment 4 rule 4): a feature-extraction chapter starts at about 1207.4 and runs to about 1458.6; its part from about 1381.9 to 1449.9 is explicitly PCA (Amendment 1 point 6), so any added span must avoid it."
     },
     {
       "id": "L4-G04",
@@ -87,13 +127,31 @@
       "spans": [
         [
           380.0,
+          407.667
+        ],
+        [
+          407.667,
+          435.333
+        ],
+        [
+          435.333,
           463.0
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
-      "note": null
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "start kept"
+      },
+      "note": null,
+      "original_spans": [
+        [
+          380.0,
+          463.0
+        ]
+      ]
     },
     {
       "id": "L4-G04r",
@@ -105,14 +163,32 @@
       "spans": [
         [
           380.0,
+          407.667
+        ],
+        [
+          407.667,
+          435.333
+        ],
+        [
+          435.333,
           463.0
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "spans copied from L4-G04 (Amendment 4 rule 6)"
+      },
       "note": null,
-      "translated_by": "claude"
+      "translated_by": "claude",
+      "original_spans": [
+        [
+          380.0,
+          463.0
+        ]
+      ]
     },
     {
       "id": "L4-G05",
@@ -124,13 +200,31 @@
       "spans": [
         [
           495.0,
+          519.333
+        ],
+        [
+          519.333,
+          543.667
+        ],
+        [
+          543.667,
           568.0
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
-      "note": null
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "start kept"
+      },
+      "note": null,
+      "original_spans": [
+        [
+          495.0,
+          568.0
+        ]
+      ]
     },
     {
       "id": "L4-G05r",
@@ -142,14 +236,32 @@
       "spans": [
         [
           495.0,
+          519.333
+        ],
+        [
+          519.333,
+          543.667
+        ],
+        [
+          543.667,
           568.0
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "spans copied from L4-G05 (Amendment 4 rule 6)"
+      },
       "note": null,
-      "translated_by": "claude"
+      "translated_by": "claude",
+      "original_spans": [
+        [
+          495.0,
+          568.0
+        ]
+      ]
     },
     {
       "id": "L4-G06",
@@ -165,8 +277,12 @@
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "start kept"
+      },
       "note": null
     },
     {
@@ -183,8 +299,12 @@
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "start kept"
+      },
       "note": null
     },
     {
@@ -201,8 +321,12 @@
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "spans copied from L4-G07 (Amendment 4 rule 6)"
+      },
       "note": null,
       "translated_by": "claude"
     },
@@ -216,13 +340,35 @@
       "spans": [
         [
           696.0,
+          719.0
+        ],
+        [
+          719.0,
+          742.0
+        ],
+        [
+          742.0,
+          765.0
+        ],
+        [
+          765.0,
           788.0
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
-      "note": null
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "start kept"
+      },
+      "note": null,
+      "original_spans": [
+        [
+          696.0,
+          788.0
+        ]
+      ]
     },
     {
       "id": "L4-G08r",
@@ -234,14 +380,36 @@
       "spans": [
         [
           696.0,
+          719.0
+        ],
+        [
+          719.0,
+          742.0
+        ],
+        [
+          742.0,
+          765.0
+        ],
+        [
+          765.0,
           788.0
         ]
       ],
       "end_estimated": false,
-      "verified_by": "watching",
-      "span_check": null,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "agreed",
+        "note": "spans copied from L4-G08 (Amendment 4 rule 6)"
+      },
       "note": null,
-      "translated_by": "claude"
+      "translated_by": "claude",
+      "original_spans": [
+        [
+          696.0,
+          788.0
+        ]
+      ]
     },
     {
       "id": "L4-G09",
@@ -252,14 +420,32 @@
       "pair_of": null,
       "spans": [
         [
-          110.0,
-          140.0
+          65.7,
+          95.233
+        ],
+        [
+          95.233,
+          124.767
+        ],
+        [
+          124.767,
+          154.3
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
-      "note": null
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "start moved 44.3 s earlier: the formal definition of feature engineering starts at 65.7; end set at the 90 s cap from the new start (the explanation continues to about 199.5)"
+      },
+      "note": null,
+      "original_spans": [
+        [
+          65.7,
+          154.3
+        ]
+      ]
     },
     {
       "id": "L4-G10",
@@ -271,12 +457,16 @@
       "spans": [
         [
           200.0,
-          230.0
+          229.2
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "end set: the pipeline description ends here; start kept"
+      },
       "note": null
     },
     {
@@ -289,12 +479,16 @@
       "spans": [
         [
           649.0,
-          679.0
+          656.5
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "end set: the line after outlier removal is described by here; start kept"
+      },
       "note": null
     },
     {
@@ -307,12 +501,16 @@
       "spans": [
         [
           649.0,
-          679.0
+          656.5
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "spans copied from L4-G11 (Amendment 4 rule 6)"
+      },
       "note": null,
       "translated_by": "claude"
     },
@@ -325,13 +523,17 @@
       "pair_of": null,
       "spans": [
         [
-          101.0,
-          131.0
+          88.8,
+          102.9
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "start moved 12.2 s earlier: the reason (data cannot be given directly, it must be prepared) starts at 88.8; end set where the good results that preparation brings are stated"
+      },
       "note": null
     },
     {
@@ -343,13 +545,17 @@
       "pair_of": "L4-O01",
       "spans": [
         [
-          101.0,
-          131.0
+          88.8,
+          102.9
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "spans copied from L4-O01 (Amendment 4 rule 6)"
+      },
       "note": null,
       "translated_by": "claude"
     },
@@ -363,12 +569,16 @@
       "spans": [
         [
           408.0,
-          438.0
+          414.0
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "end set: the library and what it does not accept are named by here; start kept"
+      },
       "note": null
     },
     {
@@ -381,12 +591,16 @@
       "spans": [
         [
           408.0,
-          438.0
+          414.0
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "spans copied from L4-O02 (Amendment 4 rule 6)"
+      },
       "note": null,
       "translated_by": "claude"
     },
@@ -400,12 +614,16 @@
       "spans": [
         [
           418.0,
-          448.0
+          434.6
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "end set: remove or fill missing values, filling first; start kept"
+      },
       "note": null
     },
     {
@@ -418,12 +636,16 @@
       "spans": [
         [
           453.0,
-          483.0
+          468.4
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "end set: the filling methods end where the name imputation is given; start kept"
+      },
       "note": null
     },
     {
@@ -436,12 +658,16 @@
       "spans": [
         [
           453.0,
-          483.0
+          468.4
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "spans copied from L4-O04 (Amendment 4 rule 6)"
+      },
       "note": null,
       "translated_by": "claude"
     },
@@ -455,12 +681,16 @@
       "spans": [
         [
           577.0,
-          607.0
+          587.5
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "end set: the age ranges end where the name binning is given; start kept"
+      },
       "note": null
     },
     {
@@ -473,12 +703,16 @@
       "spans": [
         [
           626.0,
-          656.0
+          641.3
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "end set: how the regression line is drawn, including through the outliers; start kept"
+      },
       "note": null
     },
     {
@@ -491,12 +725,16 @@
       "spans": [
         [
           1049.0,
-          1079.0
+          1062.4
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "end set: the pixel count is given by here; start kept"
+      },
       "note": null
     },
     {
@@ -509,13 +747,17 @@
       "spans": [
         [
           1075.0,
-          1105.0
+          1124.3
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
-      "note": "Start digit unclear in the writer's notes; Fatima to confirm the start."
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "end set: the conversion into tabular data is described by here; start not changed (Amendment 4 rule 4)"
+      },
+      "note": "Start digit unclear in the writer's notes; Fatima to confirm the start. Note only: the sentence answering the question begins at 1073.8, consistent with the writer's start 1075; Bilal confirms by watching."
     },
     {
       "id": "L4-O08e",
@@ -527,12 +769,16 @@
       "spans": [
         [
           1075.0,
-          1105.0
+          1124.3
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "spans copied from L4-O08 (Amendment 4 rule 6)"
+      },
       "note": null,
       "translated_by": "claude"
     },
@@ -546,12 +792,16 @@
       "spans": [
         [
           1135.0,
-          1165.0
+          1137.2
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "end set: each pixel is a feature; start kept"
+      },
       "note": null
     },
     {
@@ -564,13 +814,17 @@
       "spans": [
         [
           1358.0,
-          1388.0
+          1365.9
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
-      "note": "In the feature-extraction part; names no PCA, allowed under Amendment 1 point 6 (Amendment 3 point 6)."
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "end set: the direct answer ends here, before the passage names PCA; start kept"
+      },
+      "note": "In the feature-extraction part; names no PCA, allowed under Amendment 1 point 6 (Amendment 3 point 6). Bilal to judge: from 1381.9 the speaker says this axis example is the PCA example; the passage is a PCA example even though the question does not name PCA (Amendment 1 point 6, Amendment 3 point 6)."
     },
     {
       "id": "L4-O10e",
@@ -582,12 +836,16 @@
       "spans": [
         [
           1358.0,
-          1388.0
+          1365.9
         ]
       ],
-      "end_estimated": true,
-      "verified_by": "watching",
-      "span_check": null,
+      "end_estimated": false,
+      "verified_by": "watching+transcript",
+      "span_check": {
+        "by": "claude-transcript",
+        "result": "revised",
+        "note": "spans copied from L4-O10 (Amendment 4 rule 6)"
+      },
       "note": null,
       "translated_by": "claude"
     }
