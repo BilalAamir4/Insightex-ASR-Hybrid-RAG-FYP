@@ -1,0 +1,331 @@
+{
+ "summary": {
+  "prompt_sha256": "edac0394acc27081d904a35c85ac163d5e1011c7e1414b3888d2c59cff32744e",
+  "model": "qwen3.5:latest",
+  "num_ctx": 8192,
+  "num_predict": 64,
+  "seed": 42,
+  "keep_alive": "10m",
+  "questions": 31,
+  "unusable": 0,
+  "over_2s_or_unusable": 0,
+  "rewrite_s": {
+   "median": 0.43481977500005087,
+   "p95": 0.5564453770002729,
+   "max": 0.6047010869997393
+  }
+ },
+ "rewrites": [
+  {
+   "id": "L4-G01",
+   "rewrite": "Where does he mention feature construction?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.4043518970001969,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 14
+  },
+  {
+   "id": "L4-G02",
+   "rewrite": "Where does he mention feature selection?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.42291076799983784,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 14
+  },
+  {
+   "id": "L4-G03",
+   "rewrite": "Where does he mention feature extraction?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.433888424000088,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 14
+  },
+  {
+   "id": "L4-G04",
+   "rewrite": "Where does he explain missing values imputation?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.4404890720002186,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 16
+  },
+  {
+   "id": "L4-G04r",
+   "rewrite": "Where is missing values imputation explained according to the lecturer?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5069481219998124,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 19
+  },
+  {
+   "id": "L4-G05",
+   "rewrite": "Where does he explain handling categorical values?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.42501208700014104,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 15
+  },
+  {
+   "id": "L4-G05r",
+   "rewrite": "Where was it explained how to handle categorical values?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.48193634699964605,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 17
+  },
+  {
+   "id": "L4-G06",
+   "rewrite": "Where does he explain binning?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.4249087020002662,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 14
+  },
+  {
+   "id": "L4-G07",
+   "rewrite": "Where does he explain outliers?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.38851386400028787,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 13
+  },
+  {
+   "id": "L4-G07r",
+   "rewrite": "Where are outliers explained according to the lecturer?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.4717568830001255,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 16
+  },
+  {
+   "id": "L4-G08",
+   "rewrite": "Where does he explain feature scaling?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.41774482799974066,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 14
+  },
+  {
+   "id": "L4-G08r",
+   "rewrite": "Where does the lecturer explain feature scaling?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.43481977500005087,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 15
+  },
+  {
+   "id": "L4-G09",
+   "rewrite": "Where is feature engineering explained?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.386392908000289,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 13
+  },
+  {
+   "id": "L4-G10",
+   "rewrite": "What is ML pipeline?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.3682731399999284,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 12
+  },
+  {
+   "id": "L4-G11",
+   "rewrite": "After removing outliers, what will the line focus on?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5054567550000684,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 18
+  },
+  {
+   "id": "L4-G11e",
+   "rewrite": "After removing outliers, what will the line focus on?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.518813499999851,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 18
+  },
+  {
+   "id": "L4-O01",
+   "rewrite": "Why do we prepare data for ML models?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.45161000500002046,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 16
+  },
+  {
+   "id": "L4-O01r",
+   "rewrite": "Why do we prepare data for ML models?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.46676670100032425,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 16
+  },
+  {
+   "id": "L4-O02",
+   "rewrite": "Which library is it and what does it not accept?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.48975901699986935,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 18
+  },
+  {
+   "id": "L4-O02e",
+   "rewrite": "Which is the main library, and what does it not accept?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.6047010869997393,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 20
+  },
+  {
+   "id": "L4-O03",
+   "rewrite": "what to do before training a model?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.4350415930002782,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 15
+  },
+  {
+   "id": "L4-O04",
+   "rewrite": "What are the ways to fill?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.4189452250002432,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 14
+  },
+  {
+   "id": "L4-O04e",
+   "rewrite": "What are the ways to fill in the values?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.4247461980003209,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 17
+  },
+  {
+   "id": "L4-O05",
+   "rewrite": "what's required for age?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.391359470000225,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 13
+  },
+  {
+   "id": "L4-O06",
+   "rewrite": "where is line drawn?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.342060285000116,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 12
+  },
+  {
+   "id": "L4-O07",
+   "rewrite": "What is the total number of pixels in the image?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5302588169997762,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 18
+  },
+  {
+   "id": "L4-O08",
+   "rewrite": "Into what data is the image converted according to the lecturer?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5564453770002729,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 19
+  },
+  {
+   "id": "L4-O08e",
+   "rewrite": "What kind of data is the image converted into?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.4909535599999799,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 17
+  },
+  {
+   "id": "L4-O09",
+   "rewrite": "what is each pixel?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.34032927199996266,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 12
+  },
+  {
+   "id": "L4-O10",
+   "rewrite": "Which axis should we remove the data from?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.44726644899992607,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 16
+  },
+  {
+   "id": "L4-O10e",
+   "rewrite": "Along which axis do we remove the data?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.42074264299981223,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 16
+  }
+ ],
+ "lecture": "yt-sluoVhT0ehg"
+}

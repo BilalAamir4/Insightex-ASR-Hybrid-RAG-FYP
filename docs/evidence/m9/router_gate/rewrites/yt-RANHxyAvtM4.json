@@ -1,0 +1,241 @@
+{
+ "summary": {
+  "prompt_sha256": "edac0394acc27081d904a35c85ac163d5e1011c7e1414b3888d2c59cff32744e",
+  "model": "qwen3.5:latest",
+  "num_ctx": 8192,
+  "num_predict": 64,
+  "seed": 42,
+  "keep_alive": "10m",
+  "questions": 22,
+  "unusable": 0,
+  "over_2s_or_unusable": 0,
+  "rewrite_s": {
+   "median": 0.5202451865000057,
+   "p95": 0.8825587589999486,
+   "max": 0.9038091890001851
+  }
+ },
+ "rewrites": [
+  {
+   "id": "L3-G01",
+   "rewrite": "Where does he explain linear regression?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.6092800719998195,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 14
+  },
+  {
+   "id": "L3-G01r",
+   "rewrite": "Where has linear regression been explained according to the lecturer?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.8059402999997474,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 18
+  },
+  {
+   "id": "L3-G02",
+   "rewrite": "Where does he explain sum of squared error?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.8477166330003456,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 16
+  },
+  {
+   "id": "L3-G02r",
+   "rewrite": "Where is sum of squared error explained according to the lecturer?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.8825587589999486,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 19
+  },
+  {
+   "id": "L3-G03",
+   "rewrite": "Where does he explain the random splitter?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.8803279789999578,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 15
+  },
+  {
+   "id": "L3-G03r",
+   "rewrite": "Where is random splitter explained according to the lecturer?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.9038091890001851,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 17
+  },
+  {
+   "id": "L3-G04",
+   "rewrite": "Where does he explain max leaf nodes?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.6876836199999161,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 15
+  },
+  {
+   "id": "L3-G04r",
+   "rewrite": "Where did the lecturer explain max leaf nodes?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.6282489199998054,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 16
+  },
+  {
+   "id": "L3-G05",
+   "rewrite": "Where does he explain min impurity decrease?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.521060991000013,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 16
+  },
+  {
+   "id": "L3-G05r",
+   "rewrite": "Where is min_impurity_decrease explained according to the lecturer?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5290971290000925,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 20
+  },
+  {
+   "id": "L3-G06",
+   "rewrite": "Where does he mention max features?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.3483073279999189,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 14
+  },
+  {
+   "id": "L3-G06r",
+   "rewrite": "Where is max features mentioned according to the lecturer?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.43658881700002894,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 17
+  },
+  {
+   "id": "L3-G07",
+   "rewrite": "how to find equation of best fit line?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.4553500859997257,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 16
+  },
+  {
+   "id": "L3-G08",
+   "rewrite": "how to find splitting criteria?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.4099884449997262,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 13
+  },
+  {
+   "id": "L3-G08r",
+   "rewrite": "How do we find splitting criteria?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.4174793550000686,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 14
+  },
+  {
+   "id": "L3-G09",
+   "rewrite": "What can we do in minimum sample split?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.3887018159998661,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 16
+  },
+  {
+   "id": "L3-G10",
+   "rewrite": "What will happen if we increase or decrease the max leaf node value?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5321717490000992,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 21
+  },
+  {
+   "id": "L3-G10e",
+   "rewrite": "What happens when we increase or decrease the max leaf nodes value?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5070406630002253,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 20
+  },
+  {
+   "id": "L3-O01",
+   "rewrite": "What will happen if we use random?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.37293767500023023,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 15
+  },
+  {
+   "id": "L3-O01e",
+   "rewrite": "What happens if we use random?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.35744761100022515,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 14
+  },
+  {
+   "id": "L3-O02",
+   "rewrite": "After splitting, what should be the minimum number of rows?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5194293819999984,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 19
+  },
+  {
+   "id": "L3-O02e",
+   "rewrite": "After a split, how many minimum rows should there be?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.48167230099988956,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 19
+  }
+ ],
+ "lecture": "yt-RANHxyAvtM4"
+}
