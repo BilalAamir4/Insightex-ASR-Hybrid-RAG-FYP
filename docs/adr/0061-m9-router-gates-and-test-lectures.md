@@ -1,9 +1,11 @@
 # ADR-0061: M9 concept-name router, its gate, the reranker gate and the M9 test lectures
 
-Status: Accepted (2026-12-20, Bilal, with five changes to the draft: pooling and the L3-only statement in decision 7, two diagnostics in decision 7, the stop-list exclusion in decision 3, the reranker latency note in decision 9, the roles in decision 6)
+Status: Accepted
 Date decided: 2026-12-20 (Bilal)
 Date recorded: 2026-12-20
 Module: M9
+
+Accepted 2026-12-20 by Bilal, with five changes to the draft: pooling and the L3-only statement in decision 7, two diagnostics in decision 7, the stop-list exclusion in decision 3, the reranker latency note in decision 9, the roles in decision 6. (This sentence was the Status line until 2026-12-24; moved here so the line has the decision-log format.)
 
 Applies ADR-0018 (hybrid retrieval, router checked in M9), ADR-0043 (hit rule, de-duplication, net-count rule), ADR-0045 (retrieval configuration), ADR-0046 (question rewrite), ADR-0047 (`/ask`), ADR-0058 (model relations unused) and ADR-0059 (graph, `key-v1`, support ranking only). Changes `docs/BUILD_ORDER.md`: Test C moves from M9 to M17 (decision 11).
 
@@ -291,3 +293,12 @@ Rules, fixed before the transcripts were read:
    - Each such entry records its range before splitting in `original_spans`, so the report can show both. Twins copy their partner's split spans.
    - After the split, every question and twin is hittable by at least one window (log, hittability table).
    - **Disclosed:** a long explanation becomes easier to hit than a short span (2 to 5 windows can hit a split span, against 1 for most short spans). The effect is the same for both arms of every gate.
+
+## Note (2026-12-24, M9 Session 1): clarification of decision 3, before `m9-router-frozen`
+
+Approved by Bilal on 2026-12-24, after Session 1 was built on synthetic fixtures only and before the router freeze. No test lecture output exists. This clarifies decision 3; it does not change it.
+
+1. **Longest match counts the tokens of the matched key.** "Most tokens, then most characters" means the matched `key-v1` key, not the question words that produced it. A run with a leading article ("the decision tree") keys to the same name as the run without it, so it counts as 2 tokens and never wins a tie over the bare run. Code: `insightex.retrieval.router.match`.
+2. **Stop list pinned as frozen config.** `retrieval.router_stop_list_file` (`config/m7_stop_list_v1.txt`) and `retrieval.router_stop_list_sha256` (`8eab04a4…7877d`) are in `config/default.yaml`, marked frozen and not tunable. A hash mismatch disables the router.
+3. **Harness guards (`tools/eval_retrieval/m9_router.py`).** Every arm (R0, R1, R2) and the gate on a test lecture need tag `m9-router-frozen`, as well as the lecture's questions tag with `questions.json` byte-identical to the tagged file. Running the vector arms first would show the misses before the router is frozen (decision 10 order). `record-rewrites` needs only the questions tag.
+4. **Decision 8 twin scoring.** Rule 1 scores the Roman Urdu side of each twin pair. For a pair whose twin is an English `…e` twin (Amendment 3 point 7), that is the independent Roman Urdu question.
