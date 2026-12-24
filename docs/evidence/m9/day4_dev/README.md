@@ -52,6 +52,19 @@ Sets: G = 17 graph-shaped independent questions, O = 7 ordinary independent ques
 - **G4-style, Roman side against its English partner under R1:** 2 Roman wins (A03r, A23r) and 2 Roman losses (A25, A22r), net 0.
 - **A28,** the G5 loss, is an independent Roman Urdu question. It is in neither decision 8 set (rule 1 counts twins, rule 2 counts English independent questions), so it shows here only as R0 15 → R1 14 on G.
 
+## Reranker dev run (decision 9, dev data, decides nothing)
+
+Run on 2026-12-24 after the reranker was built and before tag `m9-reranker-frozen`, as decision 9 allows.
+- **Run:** arm RR (R1 + `BAAI/bge-reranker-v2-m3` @ `953dc6f6…d08d41e`) in `runs/<lecture>/RR.json`, scored in `gate_dev_reranker.json`.
+- **Bug checks passed:** in all 47 questions the reranker reordered only the top 10 (the same 10 windows as R1), ranks 11 and below were unchanged, and there were 0 errors.
+- **Hits at 3 under RR:** G 15 of 17 (R1 14), O 7 of 7 (R1 6), twins 20 of 23 (R1 20), English 21 of 23 (R1 20).
+- **RR against R1:** G and O together +2 (wins A23, A28; no losses); G +1, O +1; twins net 0 (win A22r, loss A03r). A03 and A12 stay misses.
+- **Added time per question** (scoring the 10 pairs): median 2,010 ms, p95 2,173 ms, max 4,233 ms over 47 questions.
+  - That is over decision 9's limit of 1,000 ms, which may not be moved after any measurement.
+  - **Setup check:** torch uses 10 threads, the model is in eval mode at fp32, and Day 4's pairs are 100 to 130 tokens. Scoring 10 pairs alone takes about 1.45 s.
+  - So this is the model's cost on this CPU, not a setup bug. Nothing was changed.
+- **Memory:** load and warm-up took 4.3 s, and process RSS after load was 3,784 MiB (BGE-M3 and the reranker both loaded).
+
 ## Decision on this run (Bilal, 2026-12-24)
 
 - **No change to the router; it is frozen as built.**

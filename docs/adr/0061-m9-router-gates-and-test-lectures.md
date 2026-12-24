@@ -307,3 +307,17 @@ Approved by Bilal on 2026-12-24, after Session 1 was built on synthetic fixtures
 
 - **Day 4 dev run** (step 4, dev data, decides nothing): `docs/evidence/m9/day4_dev/`. The bug checks passed and nothing was changed. Bilal: no change to the router; it is frozen as built. The dominant-concept effect (one node mentioned in 12 of 23 windows, behind 13 of the 27 triggers) is the expected failure mode. No frequency cap was added, because Day 4 is too small to set one; a cap is a candidate for a later ADR, evaluated on a new lecture.
 - **Reranker downloaded** with Bilal's OK (decision 9): `BAAI/bge-reranker-v2-m3`, revision `953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e`, through the master-cache procedure; verified in both copies (`config/models.yaml`, `docs/MODELS.md`). Nothing is built or run; the gate waits for Bilal's OK. Its rules are decision 9 as written, unchanged, and are covered by the `m9-router-frozen` tag.
+
+## Note (2026-12-24, before `m9-reranker-frozen`): how the reranker is built, and the Day 4 dev run
+
+Approved by Bilal on 2026-12-24 (reranker gate approved, run on R1 because the router is off). These details were fixed when the code was written, before any reranker measurement. Decision 9's candidate, rules and limits are unchanged.
+
+1. **Arm A is R1.** It is the decision 7 configuration, because the router was not adopted. Arm B is R1 plus the reranker (`route-eval --arm RR`).
+2. **Pairs and scoring.**
+   - Each pair is (query, window text): the query is the recorded rewrite when it was used, the original question otherwise. Each is tokenized with `truncation="only_second"`, `max_length` 1024, so only the window side is ever cut.
+   - All 10 pairs are scored in one forward pass, CPU fp32, at torch's default thread count. The score is the model's single logit.
+   - The top 10 are sorted by score with a stable sort, so ties keep their fused order. Ranks 11 and below keep their fused order. Then the results are de-duplicated and the top 3 taken.
+   - A scoring error keeps the fused order and counts as an error.
+3. **Latency** is the time to tokenize and score the 10 pairs, per question, with both models loaded and warmed first. **Disclosed departure:** it is measured in the `insightex route-eval` process, which runs the same `ask` code with the same two models loaded the same way as the API at startup, **not in the running API process**. No API server was started for the gate.
+4. **Production:** `retrieval.reranker_enabled` is false by default. When it is true, the API loads and warms the reranker at startup and `/ask` uses it. The log line gains `rerank_ms` and `rerank_error`.
+5. **Day 4 dev run** (bug check, decides nothing; `docs/evidence/m9/day4_dev/`): RR against R1 was +2 net on G and O, with 0 errors. The added time was median 2,010 ms and p95 2,173 ms, over the 1,000 ms limit. Scoring 10 pairs alone takes about 1.45 s with 10 torch threads, so this is the model's cost on this CPU and not a setup bug. **Nothing was changed after this measurement, and the limit was not moved.**
