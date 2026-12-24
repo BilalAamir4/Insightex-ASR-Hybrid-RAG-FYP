@@ -53,18 +53,18 @@
     Rejected candidate (tied, not chosen): Qwen/Qwen3-Embedding-0.6B.
 - key: reranker
   type: reranker
-  name: null
-  runtime: null
-  device: null
-  precision: null
+  name: BAAI/bge-reranker-v2-m3
+  runtime: transformers (XLMRobertaForSequenceClassification, 1 label)
+  device: cpu
+  precision: fp32
   used_by: [backend/src/insightex/retrieval]
-  storage_path: null
-  runtime_path: null
-  venv: null
+  storage_path: ${INSIGHTEX_MODEL_CACHE_MASTER}/huggingface/hub/models--BAAI--bge-reranker-v2-m3
+  runtime_path: ${HF_HOME}/hub/models--BAAI--bge-reranker-v2-m3
+  venv: ~/envs/insightex
   peak_vram_mib: null
-  status: undecided
-  decision_ref: null
-  notes: null
+  status: pending
+  decision_ref: docs/adr/0061-m9-router-gates-and-test-lectures.md
+  notes: "Only candidate of the ADR-0061 decision 9 gate (not built, not run). Revision 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e, downloaded 2026-12-24 with Bilal's OK; 2,293,567,489 bytes; 3 of 3 LFS blobs match their sha256 in both copies; loads offline. CPU in the API process, so no VRAM."
 - key: ocr_vlm
   type: ocr_vlm
   name: PaddleOCR-VL (0.9B)

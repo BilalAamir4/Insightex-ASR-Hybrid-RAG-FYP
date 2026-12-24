@@ -52,6 +52,12 @@ Sets: G = 17 graph-shaped independent questions, O = 7 ordinary independent ques
 - **G4-style, Roman side against its English partner under R1:** 2 Roman wins (A03r, A23r) and 2 Roman losses (A25, A22r), net 0.
 - **A28,** the G5 loss, is an independent Roman Urdu question. It is in neither decision 8 set (rule 1 counts twins, rule 2 counts English independent questions), so it shows here only as R0 15 → R1 14 on G.
 
+## Decision on this run (Bilal, 2026-12-24)
+
+- **No change to the router; it is frozen as built.**
+- **The dominant-concept effect is the expected failure mode.** On Day 4, 13 of the 27 triggers brought in one node mentioned in 12 of the 23 windows. A third ranking that covers half the lecture adds little evidence and can push a correct vector hit down (A07). Over-labelled extraction makes such broad nodes likely (ADR-0061 Context).
+- **No frequency cap was added** (for example, ignoring a node mentioned in more than some share of windows). Day 4 is too small to set one, and a cap fitted on dev data would be a tunable that decision 3 does not have. **A cap is a candidate for a later ADR**, evaluated on a new lecture.
+
 ## Limits
 
 - One lecture with 23 windows, the dev lecture; Bilal has read its model labels and graph (decision 5, Amendment 1 point 3).
