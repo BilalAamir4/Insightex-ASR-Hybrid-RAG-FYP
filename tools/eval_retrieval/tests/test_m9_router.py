@@ -310,3 +310,48 @@ def test_a_pair_without_exactly_one_roman_side_is_refused(tmp_path, change):
     p.write_text(json.dumps(rows))
     with pytest.raises(m9.Refused, match="set is not one of" if change == "misspelt" else "exactly one Roman"):
         m9.load_questions(p)
+
+
+def rr_doc(lecture, rows, ms=100.0, errors=()):
+    d = run_doc("RR", lecture, rows)
+    d["reranker"] = {"revision": "r", "rss_mib_after_load": 1.0}
+    for r in d["results"]:
+        r["rerank_ms"], r["rerank_error"] = (None, "RuntimeError") if r["id"] in errors else (ms, None)
+    return d
+
+
+def test_reranker_gate_rules():
+    lec2 = "yt-synthetic02"
+    # From R1: G03 (w4) and O02 (w3) miss. RR fixes both and loses nothing.
+    fixed = {**R1, "L9-G03": ([4, 0, 1, 2, 5, 3], "vector", []), "L9-O02": ([3, 1, 2, 5, 0, 4], "vector", [])}
+    runs = {LEC: {"R0": None, "R1": run_doc("R1", LEC, R1), "R2": None, "RR": rr_doc(LEC, fixed)}}
+    g = m9.evaluate(_lectures(LEC), runs, {LEC: None})["reranker_gate"]
+    assert g["G_and_O"]["net"] == 2 and g["G"]["net"] == 1 and g["O"]["net"] == 1 and g["adopt"] is True
+    assert g["added_ms"]["p95"] == 100.0 and g["added_ms"]["n"] == len(QUESTIONS)  # twins included
+    slow = m9.evaluate(_lectures(LEC), {LEC: {**runs[LEC], "RR": rr_doc(LEC, fixed, ms=1000.5)}}, {LEC: None})
+    assert slow["reranker_gate"]["rules"]["3_p95_added_ms_le_1000"] is False and slow["reranker_gate"]["adopt"] is False
+    err = m9.evaluate(_lectures(LEC), {LEC: {**runs[LEC], "RR": rr_doc(LEC, fixed, errors=("L9-G01r",))}}, {LEC: None})
+    assert err["reranker_gate"]["errors"] == [f"{LEC}:L9-G01r"] and err["reranker_gate"]["adopt"] is False
+    # Pooled: the second lecture loses one G and one O question, so the +2 of the first is cancelled.
+    hurt = {**R1, "L9-G01": ([1, 2, 5, 0, 4, 3], "vector", []), "L9-O01": ([0, 2, 5, 1, 4, 3], "vector", [])}
+    pooled = {LEC: runs[LEC], lec2: {"R0": None, "R1": run_doc("R1", lec2, R1), "R2": None, "RR": rr_doc(lec2, hurt)}}
+    p = m9.evaluate(_lectures(LEC, lec2), pooled, {LEC: None, lec2: None})["reranker_gate"]
+    assert p["G_and_O"]["net"] == 0 and p["O"]["net"] == 0 and p["adopt"] is False
+
+
+def test_reranker_arm_needs_its_freeze_tag(repo, tmp_path, capsys):
+    for tag in (m9.questions_tag(LEC), m9.ROUTER_TAG):
+        _git(repo, "tag", tag)
+    rw = tmp_path / "rw.json"
+    rw.write_text(json.dumps({"lecture": LEC, "rewrites": []}))
+    base = ["--lectures-dir", str(repo / "lectures"), "--repo", str(repo)]
+    assert m9.main([*base, "run", "--lecture", LEC, "--arm", "RR", "--rewrites", str(rw), "--out",
+                    str(tmp_path / "RR.json"), "--cli", "false"]) == 2
+    assert m9.RERANKER_TAG in capsys.readouterr().out
+    (tmp_path / LEC).mkdir()
+    (tmp_path / LEC / "R1.json").write_text(json.dumps(run_doc("R1", LEC, R1)))
+    (tmp_path / LEC / "RR.json").write_text(json.dumps(rr_doc(LEC, R1)))
+    assert m9.main([*base, "gate", "--lecture", LEC, "--runs-dir", str(tmp_path)]) == 2
+    _git(repo, "tag", m9.RERANKER_TAG)
+    assert m9.main([*base, "gate", "--lecture", LEC, "--runs-dir", str(tmp_path)]) == 0
+    assert "reranker NOT adopted" in capsys.readouterr().out

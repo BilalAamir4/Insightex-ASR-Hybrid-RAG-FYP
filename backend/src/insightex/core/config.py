@@ -316,6 +316,10 @@ class Retrieval(_Section):
     router_enabled: bool
     router_stop_list_file: Path
     router_stop_list_sha256: str
+    reranker_enabled: bool
+    reranker_repo: str
+    reranker_revision: str
+    reranker_max_length: int
 
     @field_validator("rewrite_prompt_file", "router_stop_list_file", mode="after")
     @classmethod

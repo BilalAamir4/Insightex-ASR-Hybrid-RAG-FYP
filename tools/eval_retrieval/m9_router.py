@@ -49,10 +49,12 @@ REPO = HERE.parents[1]
 DAY4 = "sha256-de27cb67c2acbedebd0c2c7416932b8a"
 DEV_LECTURES = {DAY4: HERE / "gold_spans.json"}
 ROUTER_TAG = "m9-router-frozen"
+RERANKER_TAG = "m9-reranker-frozen"  # decision 9: before the reranker arm runs on a test lecture
 SHAPES = ("graph-shaped", "ordinary")
 ENGLISH_SETS = ("en", "hard")  # score.py's English subset
 QUESTION_SETS = (*ENGLISH_SETS, "roman")  # every valid `set` value (Day 4 uses all three; test lectures en/roman)
-ARMS = ("R0", "R1", "R2")
+ARMS = ("R0", "R1", "R2", "RR")  # RR = R1 + the decision 9 reranker (arm B; arm A is R1)
+RERANK_P95_LIMIT_MS = 1000.0  # decision 9 rule 3, fixed 2026-12-20 before any measurement (not a tunable)
 TRIGGER_SHARE = 0.2  # decision 7 rule 3 (fixed by the ADR, not a tunable)
 G_MINIMUM_POOLED = 20  # ADR-0061 Amendment 2 point 2: below this the test is stated as underpowered
 REWRITE_PROMPT = REPO / "config" / "prompts" / "query_rewrite_v1.txt"
@@ -227,10 +229,12 @@ def cmd_record(args) -> int:
 
 def cmd_run(args) -> int:
     try:
-        _, path = guard(args.lecture, Path(args.lectures_dir), Path(args.repo), need_router_freeze=True)
+        kind, path = guard(args.lecture, Path(args.lectures_dir), Path(args.repo), need_router_freeze=True)
+        if args.arm == "RR" and kind == "test" and not tag_exists(Path(args.repo), RERANKER_TAG):
+            raise Refused(f"{args.lecture}: tag {RERANKER_TAG} does not exist; the reranker arm waits for it")
         questions = load_questions(path)
         if args.arm != "R0" and not args.rewrites:
-            raise Refused("R1 and R2 need --rewrites (the recorded rewrites)")
+            raise Refused("R1, R2 and RR need --rewrites (the recorded rewrites)")
         if args.rewrites:
             rw = json.loads(Path(args.rewrites).read_text(encoding="utf-8"))
             if rw.get("lecture") != args.lecture:
@@ -401,6 +405,8 @@ def evaluate(lectures: list[tuple[str, str, list[dict]]], runs: dict[str, dict[s
         rules = {"1_roman_twins_net_ge_0": roman["net"] >= 0, "2_english_net_ge_minus_1": english["net"] >= -1}
         doc["adr0046_confirmation"] = {"roman": roman, "english": english, "rules": rules, "confirmed": all(rules.values()),
                                        "g4_pairs_R1": _g4_pairs(lectures, r1)}
+    if have["R1"] and have["RR"]:
+        doc["reranker_gate"] = _reranker_gate(lectures, runs, scores, pooled)
     lat = [rw["summary"] for rw in rewrites.values() if rw]
     if lat:
         secs = [r["seconds"] for rw in rewrites.values() if rw for r in rw["rewrites"] if r["seconds"] is not None]
@@ -409,6 +415,31 @@ def evaluate(lectures: list[tuple[str, str, list[dict]]], runs: dict[str, dict[s
                                   "p95_s": pctl(secs, 0.95) if secs else None,
                                   "over_2s_or_unusable": sum(s["over_2s_or_unusable"] for s in lat)}
     return doc
+
+
+def _reranker_gate(lectures, runs, scores, pooled) -> dict:
+    """Decision 9, pooled: B = RR against A = R1 (the decision 7 config; the router is off)."""
+    a, b = scores["R1"], scores["RR"]
+    both = net(a, b, pooled["G"] + pooled["O"])
+    g, o, twins = net(a, b, pooled["G"]), net(a, b, pooled["O"]), net(a, b, pooled["twins"])
+    ms, errors, info = [], [], {}
+    for lecture, _, _ in lectures:
+        run = runs[lecture]["RR"]
+        info[lecture] = run.get("reranker")
+        for r in run["results"]:  # every test question, twins included (rule 3)
+            if r.get("rerank_error") is not None:
+                errors.append(f"{lecture}:{r['id']}")
+            elif r.get("rerank_ms") is not None:
+                ms.append(r["rerank_ms"])
+    p95 = pctl(ms, 0.95) if ms else None
+    rules = {"1_G_and_O_net_ge_2": both["net"] >= 2, "2a_G_net_ge_minus_1": g["net"] >= -1,
+             "2b_O_net_ge_minus_1": o["net"] >= -1,
+             "3_p95_added_ms_le_1000": p95 is not None and p95 <= RERANK_P95_LIMIT_MS,
+             "4_zero_errors": not errors}
+    return {"G_and_O": both, "G": g, "O": o, "twins": twins, "errors": errors,
+            "added_ms": {"n": len(ms), "median": statistics.median(ms) if ms else None, "p95": p95,
+                         "max": max(ms) if ms else None},
+            "reranker": info, "rules": rules, "adopt": all(rules.values())}
 
 
 def _fix_pooled(r1, r2, ids, any_concept_by_q) -> dict:
@@ -458,6 +489,16 @@ def _print_gate(doc: dict) -> None:
         if doc.get("underpowered") and not doc["dev_only"]:
             print("  The test is underpowered: router-off is the expected outcome, and a failure of rule 1 is not "
                   "evidence against concept-name routing, only a failure to show a benefit at this size.")
+    rg = doc.get("reranker_gate")
+    if rg:
+        print(f"reranker: G+O net {rg['G_and_O']['net']:+d} (wins {rg['G_and_O']['wins']}, losses "
+              f"{rg['G_and_O']['losses']}); G {rg['G']['net']:+d}; O {rg['O']['net']:+d}; twins {rg['twins']['net']:+d}; "
+              f"added ms median {rg['added_ms']['median']} p95 {rg['added_ms']['p95']}; errors {len(rg['errors'])}")
+        print(f"  rules {rg['rules']}")
+        if doc["dev_only"]:
+            print("  dev data: no adoption decision")
+        else:
+            print(f"  -> {'reranker ADOPTED' if rg['adopt'] else 'reranker NOT adopted'}")
     c = doc.get("adr0046_confirmation")
     if c:
         print(f"ADR-0046: Roman net {c['roman']['net']:+d}, English net {c['english']['net']:+d} -> "
@@ -476,6 +517,8 @@ def cmd_gate(args) -> int:
             kind, path = guard(lec, lectures_dir, repo, need_router_freeze=True)
             loaded.append((lec, kind, load_questions(path)))
             runs[lec] = {arm: _load_run(runs_dir, lec, arm) for arm in ARMS}
+            if runs[lec]["RR"] is not None and kind == "test" and not tag_exists(repo, RERANKER_TAG):
+                raise Refused(f"{lec}: a reranker run exists but tag {RERANKER_TAG} does not")
             rp = Path(args.rewrites_dir) / f"{lec}.json" if args.rewrites_dir else None
             rewrites[lec] = json.loads(rp.read_text(encoding="utf-8")) if rp and rp.is_file() else None
         if len({k for _, k, _ in loaded}) > 1:

@@ -112,7 +112,7 @@ def test_one_json_line_per_question_and_no_question_or_rewrite_text_anywhere(cli
     assert len(lines) == 1
     line = lines[0]
     assert set(line) == {"event", "total_ms", "rewrite_ms", "search_ms", "rewrite_used", "fallback_reason", "citations",
-                         "route", "matched_nodes"}
+                         "route", "matched_nodes", "rerank_ms", "rerank_error"}
     assert line["route"] == "vector" and line["matched_nodes"] == 0
     assert line["event"] == "ask" and line["rewrite_used"] is True and line["rewrite_ms"] == 412.3 and line["citations"] == len(r.json()["citations"])
     assert "zzz" not in caplog.text and "yyy" not in caplog.text

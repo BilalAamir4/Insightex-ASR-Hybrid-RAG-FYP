@@ -36,6 +36,10 @@ def create_app(app_settings: Settings | None = None, frontend_dir: Path | None =
             seconds = search.preload_query_encoder(app)
             if seconds is not None:
                 log.info("question encoder loaded in %.1f s", seconds)
+        if app_settings.retrieval.reranker_enabled and app_settings.retrieval.preload_query_encoder:
+            seconds = search.preload_reranker(app)
+            if seconds is not None:
+                log.info("reranker loaded in %.1f s", seconds)
         yield
         db.close_thread_connections()
 

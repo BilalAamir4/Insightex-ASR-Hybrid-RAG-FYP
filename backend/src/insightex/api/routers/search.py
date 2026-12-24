@@ -34,6 +34,13 @@ class SearchBody(BaseModel):
     dedupe: bool = Field(default=True, description="drop windows overlapping a better one (ADR-0043)")
 
 
+def make_reranker(settings):
+    """The process-wide reranker (ADR-0061 decision 9). Tests monkeypatch this name to avoid loading the model."""
+    from insightex.retrieval.rerank import CrossEncoderScorer
+
+    return CrossEncoderScorer(settings)
+
+
 def make_query_encoder(settings) -> s.QueryEncoder:
     """The process-wide question encoder. Tests monkeypatch this name to avoid loading BGE-M3."""
     return s.QueryEncoder(settings)
@@ -45,6 +52,8 @@ class _State:
     def __init__(self) -> None:
         self.lock = threading.Lock()
         self.encoder = None
+        self.reranker = None
+        self.rerank_lock = threading.Lock()  # one reranker call at a time, apart from the encoder's lock
         self.indexes: dict[Path, LectureIndex] = {}  # keyed by the index directory, whose name holds the stage key
 
 
@@ -92,6 +101,36 @@ def preload_query_encoder(app) -> float | None:
             state.encoder = encoder
     except Exception:  # a missing model must not stop ingestion and the library
         log.exception("could not preload the question encoder; it will load at the first question")
+        return None
+    return time.monotonic() - t0
+
+
+def rerank_scorer(app):
+    """A scorer for `ask` when `retrieval.reranker_enabled`, else None. Calls are serialised."""
+    if not app.state.settings.retrieval.reranker_enabled:
+        return None
+    state = _app_state(app)
+
+    def score(query, texts):
+        with state.rerank_lock:
+            if state.reranker is None:
+                state.reranker = make_reranker(app.state.settings)
+            return state.reranker(query, texts)
+
+    return score
+
+
+def preload_reranker(app) -> float | None:
+    """Load the reranker and score one pair (API startup). None if loading failed (the first question retries)."""
+    state = _app_state(app)
+    t0 = time.monotonic()
+    try:
+        with state.rerank_lock:
+            reranker = make_reranker(app.state.settings)
+            reranker("warm-up", ["warm-up"])
+            state.reranker = reranker
+    except Exception:
+        log.exception("could not preload the reranker; it will load at the first question")
         return None
     return time.monotonic() - t0
 

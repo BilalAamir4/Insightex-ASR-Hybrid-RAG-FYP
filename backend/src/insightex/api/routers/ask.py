@@ -116,13 +116,15 @@ def ask_lecture(lecture_id: str, body: AskBody, request: Request):
         encode=lambda text: search_router.encode_text(request.app, text),
         rewriter=lambda q: rw.rewrite_question(settings, _prompt(request.app), q),
         graph=_router_graph(request, lecture_id, index),
+        reranker=search_router.rerank_scorer(request.app),
     )
     r = result.rewrite
     metrics.info(json.dumps({
         "event": "ask", "total_ms": round((time.perf_counter() - t0) * 1000, 1),
         "rewrite_ms": None if r.ms is None else round(r.ms, 1), "search_ms": round(result.search_ms, 1),
         "rewrite_used": r.rewrite is not None, "fallback_reason": None if r.fallback_reason is None else str(r.fallback_reason),
-        "citations": len(result.citations), "route": result.route, "matched_nodes": len(result.match.concepts)}))
+        "citations": len(result.citations), "route": result.route, "matched_nodes": len(result.match.concepts),
+        "rerank_ms": None if result.rerank_ms is None else round(result.rerank_ms, 1), "rerank_error": result.rerank_error}))
     return {
         "lecture_id": lecture_id,
         "index_config_id": index.meta.get("config_id"),

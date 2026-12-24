@@ -78,3 +78,23 @@ def test_refusals(env, monkeypatch):
         cli.run(bad, ws, LEC, "R2", QUESTIONS, {"Q1": None, "Q2": None}, encode)
     with pytest.raises(ValueError, match="no search index"):
         cli.run(settings, ws, "yt-nothere0001", "R0", QUESTIONS, None, encode)
+
+
+def test_rr_arm_reranks_r1_and_records_timing(env):
+    settings, ws = env
+    rewrites = {"Q1": "qwertz lemma rewrite", "Q2": None}
+    calls = []
+
+    def scorer(query, texts):
+        calls.append(query)
+        return [float(len(t)) for t in texts]
+
+    r1 = cli.run(settings, ws, LEC, "R1", QUESTIONS, rewrites, encode)
+    rr = cli.run(settings, ws, LEC, "RR", QUESTIONS, rewrites, encode, scorer)
+    assert calls[0] == "warm-up" and calls[1:] == ["qwertz lemma rewrite", "what did he say"]
+    assert rr["reranker"]["revision"] == settings.retrieval.reranker_revision and rr["reranker"]["candidates"] == 10
+    assert all(r["rerank_ms"] is not None and r["rerank_error"] is None and r["route"] == "vector" for r in rr["results"])
+    assert all(r["rerank_ms"] is None for r in r1["results"])
+    assert sorted(h["window_id"] for h in rr["results"][0]["hits"]) == list(range(6))
+    with pytest.raises(ValueError, match="needs a reranker"):
+        cli.run(settings, ws, LEC, "RR", QUESTIONS, rewrites, encode)
