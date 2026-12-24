@@ -51,6 +51,7 @@ DEV_LECTURES = {DAY4: HERE / "gold_spans.json"}
 ROUTER_TAG = "m9-router-frozen"
 SHAPES = ("graph-shaped", "ordinary")
 ENGLISH_SETS = ("en", "hard")  # score.py's English subset
+QUESTION_SETS = (*ENGLISH_SETS, "roman")  # every valid `set` value (Day 4 uses all three; test lectures en/roman)
 ARMS = ("R0", "R1", "R2")
 TRIGGER_SHARE = 0.2  # decision 7 rule 3 (fixed by the ADR, not a tunable)
 G_MINIMUM_POOLED = 20  # ADR-0061 Amendment 2 point 2: below this the test is stated as underpowered
@@ -126,7 +127,19 @@ def load_questions(path: Path) -> list[dict]:
     known = set(ids)
     if any(q["pair_of"] and q["pair_of"] not in known for q in out):
         raise Refused(f"{path.parent.name}: a twin's pair_of names no question")
+    if any(q["set"] not in QUESTION_SETS for q in out):
+        raise Refused(f"{path.parent.name}: an entry's set is not one of {', '.join(QUESTION_SETS)}")
+    by_id = {q["id"]: q for q in out}
+    for q in out:  # decision 8 rule 1 scores the Roman side of each pair: a pair needs exactly one
+        if q["pair_of"] and (q["set"] == "roman") == (by_id[q["pair_of"]]["set"] == "roman"):
+            raise Refused(f"{path.parent.name}: twin {q['id']} and its partner do not have exactly one Roman Urdu side")
     return out
+
+
+def frozen_test_lectures(lectures_dir: Path, repo: Path) -> set[str]:
+    """Every test lecture folder whose questions tag exists (decision 7 pools over all of them)."""
+    return {d.name for d in lectures_dir.iterdir()
+            if (d / "questions.json").is_file() and tag_exists(repo, questions_tag(d.name))}
 
 
 def counts(questions: list[dict]) -> dict:
@@ -467,6 +480,11 @@ def cmd_gate(args) -> int:
             rewrites[lec] = json.loads(rp.read_text(encoding="utf-8")) if rp and rp.is_file() else None
         if len({k for _, k, _ in loaded}) > 1:
             raise Refused("dev and test lectures are never pooled")
+        if loaded[0][1] == "test":
+            frozen = frozen_test_lectures(lectures_dir, repo)
+            if set(args.lecture) != frozen:
+                raise Refused(f"the gate pools every frozen test lecture ({len(frozen)} frozen, "
+                              f"{len(args.lecture)} given; missing {sorted(frozen - set(args.lecture))})")
         doc = evaluate(loaded, runs, rewrites)
     except Refused as exc:
         print(f"refused: {exc}")

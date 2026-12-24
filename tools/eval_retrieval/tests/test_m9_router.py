@@ -273,3 +273,40 @@ def test_gate_adopts_only_when_all_three_rules_hold():
     assert g["adopt"] is True
     one = m9.evaluate(_lectures(LEC), {LEC: runs[LEC]}, {LEC: None})["router_gate"]
     assert one["G"]["net"] == 1 and one["adopt"] is False
+
+
+def test_gate_refuses_a_subset_of_the_frozen_test_lectures(repo, tmp_path, capsys):
+    """Review finding 1: decision 7 pools over every test lecture whose questions are frozen."""
+    second = "yt-synthetic02"
+    (repo / "lectures" / second).mkdir()
+    (repo / "lectures" / second / "questions.json").write_text(json.dumps({"questions": QUESTIONS}))
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-q", "-m", "q2")
+    for tag in (m9.questions_tag(LEC), m9.questions_tag(second), m9.ROUTER_TAG):
+        _git(repo, "tag", tag)
+    for lec in (LEC, second):
+        (tmp_path / lec).mkdir()
+        for arm, rows in (("R1", R1), ("R2", R2)):
+            (tmp_path / lec / f"{arm}.json").write_text(json.dumps(run_doc(arm, lec, rows, any_concept=[0])))
+    base = ["--lectures-dir", str(repo / "lectures"), "--repo", str(repo), "gate", "--runs-dir", str(tmp_path)]
+    assert m9.main([*base, "--lecture", LEC]) == 2
+    assert "every frozen test lecture" in capsys.readouterr().out
+    assert m9.main([*base, "--lecture", LEC, "--lecture", second]) == 0
+
+
+@pytest.mark.parametrize("change", ["misspelt", "both_english", "both_roman"])
+def test_a_pair_without_exactly_one_roman_side_is_refused(tmp_path, change):
+    """Review finding 3: such a pair would silently drop out of decision 8 rule 1."""
+    rows = [dict(x) for x in QUESTIONS]
+    twin = next(x for x in rows if x["id"] == "L9-G01r")
+    partner = next(x for x in rows if x["id"] == "L9-G01")
+    if change == "misspelt":
+        twin["set"] = "roman-urdu"
+    elif change == "both_english":
+        twin["set"] = "en"
+    else:
+        partner["set"] = "roman"
+    p = tmp_path / "questions.json"
+    p.write_text(json.dumps(rows))
+    with pytest.raises(m9.Refused, match="set is not one of" if change == "misspelt" else "exactly one Roman"):
+        m9.load_questions(p)
