@@ -1,0 +1,491 @@
+{
+ "summary": {
+  "prompt_sha256": "edac0394acc27081d904a35c85ac163d5e1011c7e1414b3888d2c59cff32744e",
+  "model": "qwen3.5:latest",
+  "num_ctx": 8192,
+  "num_predict": 64,
+  "seed": 42,
+  "keep_alive": "10m",
+  "questions": 47,
+  "unusable": 0,
+  "over_2s_or_unusable": 0,
+  "rewrite_s": {
+   "median": 0.5849176550000266,
+   "p95": 0.7258977149999737,
+   "max": 0.7351015679998909
+  }
+ },
+ "rewrites": [
+  {
+   "id": "A01",
+   "rewrite": "How does the lecturer define 'production' in simple terms?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.519842294,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 19
+  },
+  {
+   "id": "A02",
+   "rewrite": "What is the difference between a production environment and a development environment?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5450541339998836,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 20
+  },
+  {
+   "id": "A03",
+   "rewrite": "Why isn't batch learning trained directly on the server?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5033315849998417,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 18
+  },
+  {
+   "id": "A04",
+   "rewrite": "Why does a recommendation engine like Netflix's need to keep updating?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5114845680000144,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 20
+  },
+  {
+   "id": "A05",
+   "rewrite": "How does the email spam classifier example show a weakness of batch learning?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.6213936179999564,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 21
+  },
+  {
+   "id": "A06",
+   "rewrite": "What is the hardware limitation problem with batch learning?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.4672550459999911,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 17
+  },
+  {
+   "id": "A07",
+   "rewrite": "What example shows the availability problem of batch learning?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5838100880000638,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 17
+  },
+  {
+   "id": "A08",
+   "rewrite": "What does the lecturer say about the previous video on types of machine learning?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5846914869998727,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 22
+  },
+  {
+   "id": "A09",
+   "rewrite": "Why does software need to be deployed on a server for customers to use it?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.6038148290001573,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 23
+  },
+  {
+   "id": "A10",
+   "rewrite": "What is incremental training and why doesn't batch learning use it?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5447651910001241,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 20
+  },
+  {
+   "id": "A11",
+   "rewrite": "How does the lecturer draw the batch learning flow from data to model to server?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5849176550000266,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 23
+  },
+  {
+   "id": "A12",
+   "rewrite": "How often do people typically retrain batch learning models?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5890386969999781,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 18
+  },
+  {
+   "id": "A13",
+   "rewrite": "Where does the data scientist train a batch model and where does the trained model go?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.6215890630001013,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 24
+  },
+  {
+   "id": "A14",
+   "rewrite": "Which two types of machine learning will be covered in this video?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5294570089999979,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 20
+  },
+  {
+   "id": "A15",
+   "rewrite": "How does the lecturer describe training a Netflix recommendation engine and putting it on the server?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.6002674470000784,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 24
+  },
+  {
+   "id": "A16",
+   "rewrite": "Why can't a model on a remote device just be refreshed when new data arrives?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.6050923519999287,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 24
+  },
+  {
+   "id": "A17",
+   "rewrite": "What goes wrong when a model learns once and then stays frozen?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5258904539998639,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 20
+  },
+  {
+   "id": "A18",
+   "rewrite": "Why would a daily-refreshed system show stale content during breaking news?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.6002263010000206,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 21
+  },
+  {
+   "id": "A19",
+   "rewrite": "What happens when the dataset becomes too big for the available tools?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5685598800000662,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 20
+  },
+  {
+   "id": "A20",
+   "rewrite": "How do teams stop a deployed model from going out of date?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5614796509998996,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 20
+  },
+  {
+   "id": "A21",
+   "rewrite": "What is the basis for the types of machine learning discussed today, compared with the supervision-based ones?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.7349127259999477,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 27
+  },
+  {
+   "id": "A22",
+   "rewrite": "Why does knowing this difference matter for someone who builds models?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.50706316600008,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 19
+  },
+  {
+   "id": "A23",
+   "rewrite": "What does the lecturer say happens when a platform's user base keeps doubling?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.6128621349998866,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 22
+  },
+  {
+   "id": "A24",
+   "rewrite": "What is a production environment?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.4288007719999314,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 13
+  },
+  {
+   "id": "A25",
+   "rewrite": "Why does batch learning require retraining the model?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5138220089997958,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 17
+  },
+  {
+   "id": "A26",
+   "rewrite": "Why does batch learning fail on satellites or drones?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.4636264680000295,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 17
+  },
+  {
+   "id": "A27",
+   "rewrite": "Why does it take 24 hours to update the news feed?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5849816439999813,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 21
+  },
+  {
+   "id": "A28",
+   "rewrite": "How is all the data used at once in batch learning according to the lecturer?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.6192932120000023,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 23
+  },
+  {
+   "id": "A01r",
+   "rewrite": "How has production been defined in simple words according to the lecturer?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.6707055020001462,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 20
+  },
+  {
+   "id": "A03r",
+   "rewrite": "Why don't we directly train batch learning on the server?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5903750209999998,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 19
+  },
+  {
+   "id": "A04r",
+   "rewrite": "Why does a Netflix-like recommendation engine need to be updated repeatedly?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5980341480001243,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 20
+  },
+  {
+   "id": "A05r",
+   "rewrite": "What weakness of batch learning is revealed by the email spam classifier example?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5520294760001434,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 21
+  },
+  {
+   "id": "A06r",
+   "rewrite": "What is the hardware limitation issue in batch learning according to the lecturer?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5835779480000838,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 21
+  },
+  {
+   "id": "A07r",
+   "rewrite": "How is the availability problem of batch learning explained using an example?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5998129849999714,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 20
+  },
+  {
+   "id": "A08r",
+   "rewrite": "What was said about the types of machine learning in the previous lecture?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5895521200000076,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 21
+  },
+  {
+   "id": "A09r",
+   "rewrite": "Why does the lecturer say that software needs to be deployed on a server for customers to use?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.7351015679998909,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 26
+  },
+  {
+   "id": "A10r",
+   "rewrite": "What is incremental training and why does not use batch learning?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5243431450001026,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 19
+  },
+  {
+   "id": "A11r",
+   "rewrite": "How is the flow from data to model to server drawn for batch learning according to the lecturer?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.7258977149999737,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 26
+  },
+  {
+   "id": "A12r",
+   "rewrite": "In what way do people retrain batch learning models how many times?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.626333829000032,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 21
+  },
+  {
+   "id": "A13r",
+   "rewrite": "Where does the data scientist train the batch model and where does the trained model go?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.6243965909998224,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 24
+  },
+  {
+   "id": "A14r",
+   "rewrite": "According to the lecturer, what two types of machine learning will be taught in this video?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.6746424060002028,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 25
+  },
+  {
+   "id": "A15r",
+   "rewrite": "How is the lecturer describing training the Netflix recommendation engine and deploying it on a server?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.6869174690000364,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 24
+  },
+  {
+   "id": "A17r",
+   "rewrite": "What is the problem if the model stops learning after one time?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5587532150000243,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 20
+  },
+  {
+   "id": "A19r",
+   "rewrite": "What happens when the data becomes so large that tools cannot handle it?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5446999139999207,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 21
+  },
+  {
+   "id": "A21r",
+   "rewrite": "What are today's types based on, in comparison to supervised types?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5560317029999169,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 21
+  },
+  {
+   "id": "A22r",
+   "rewrite": "Why is it important for a model builder to know this difference?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.5767881379999835,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 20
+  },
+  {
+   "id": "A23r",
+   "rewrite": "According to the lecturer, if the platform's users double every month, what happens?",
+   "usable": true,
+   "problems": [],
+   "seconds": 0.6474811909999971,
+   "over_timeout": false,
+   "done_reason": "stop",
+   "eval_count": 24
+  }
+ ],
+ "lecture": "sha256-de27cb67c2acbedebd0c2c7416932b8a"
+}
