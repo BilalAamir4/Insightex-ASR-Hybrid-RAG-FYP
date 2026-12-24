@@ -250,7 +250,7 @@ class GraphStage(Stage):
 def graph_summary(workspaces: Workspaces, settings: Settings, lecture_id: str) -> dict[str, Any]:
     """`{state, reason, nodes}` for a lecture, states checked in order: `done` (published at the key a job would use
     now), `skipped` (the last job skipped it; `reason` says why), `outdated` (published only at an older key),
-    `none`. For M9's router and the UI; not in the API yet."""
+    `none`. The lecture document's `graph.state` and the M9 router's gate (ADR-0061 decision 2)."""
     from insightex.jobs.stages import stage_key
 
     manifest = workspaces.read_manifest(lecture_id)

@@ -16,7 +16,14 @@ from fastapi.responses import FileResponse, Response
 
 from insightex.api.deps import connection, settings_of, workspaces_of
 from insightex.api.errors import error_response
-from insightex.api.models import ExtractionOut, LectureItem, LectureList, LectureOut, language_out
+from insightex.api.models import (
+    ExtractionOut,
+    GraphOut,
+    LectureItem,
+    LectureList,
+    LectureOut,
+    language_out,
+)
 from insightex.asr.languages import Languages, languages_for
 from insightex.core.config import Settings
 from insightex.extract.stage import extraction_summary, extraction_warnings
@@ -24,6 +31,7 @@ from insightex.index.stage import IndexStage, index_searchable
 from insightex.ingest.pipeline import NORMALISE_JSON, SOURCE_JSON, THUMB_NAME, VIDEO_NAME
 from insightex.jobs import cache
 from insightex.jobs.workspace import Workspaces, validate_workspace_id
+from insightex.retrieval.router_load import graph_state
 
 router = APIRouter(prefix="/api/lectures")
 
@@ -82,6 +90,7 @@ def _item(workspaces: Workspaces, lecture_id: str, normalised: Path, created_at:
         language=_language(workspaces, lecture_id, languages),
         searchable=_searchable(workspaces, lecture_id, settings),
         extraction=ExtractionOut(**extraction_summary(conn, workspaces, settings, lecture_id)),
+        graph=GraphOut(state=graph_state(workspaces, settings, lecture_id)),
     )
 
 

@@ -183,6 +183,9 @@ retrieval:                          # query side (M5): docs/adr/0043-*.md
   rewrite_num_predict: 64           # tokens; output cap of the rewrite call (fixed by ADR-0046: changing it needs a new gate)
   rewrite_prompt_file: config/prompts/query_rewrite_v1.txt  # system prompt of the rewrite call; relative paths are under the repo root
   rewrite_prompt_sha256: edac0394acc27081d904a35c85ac163d5e1011c7e1414b3888d2c59cff32744e  # pinned hash of that file; a mismatch disables the rewrite
+  router_enabled: false             # M9 concept-name router (ADR-0061 decision 3): adds the matched graph node's windows as a third RRF ranking; off until decision 7's gate passes
+  router_stop_list_file: config/m7_stop_list_v1.txt  # FROZEN ADR-0057 stop list; node keys equal to a line's key-v1 key never trigger the router (not a tunable)
+  router_stop_list_sha256: 8eab04a477e3fabc502387308032c59fad793223d0da08547c66a3454217877d  # pinned hash of that file (ADR-0061 decision 3); a mismatch disables the router
 
 
 extract:                            # M7 extraction evaluation harness (ADR-0048, Amendment 2); `insightex extract-eval`

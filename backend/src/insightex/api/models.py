@@ -58,6 +58,10 @@ class ExtractionOut(BaseModel):
     failed: int | None = None  # windows whose concepts could not be found
 
 
+class GraphOut(BaseModel):
+    state: str  # done | skipped | outdated | none (graph_summary; ADR-0061 decision 2). No labels, ids or counts
+
+
 class LectureItem(BaseModel):
     lecture_id: str
     title: str | None
@@ -67,6 +71,7 @@ class LectureItem(BaseModel):
     language: LanguageOut | None = None  # null: no transcript yet (for example a lecture added before M4)
     searchable: bool = False  # true: a question can be asked (the lecture has a usable search index, ADR-0047)
     extraction: ExtractionOut | None = None  # concept extraction state (ADR-0054)
+    graph: GraphOut | None = None  # concept graph state (ADR-0061 decision 2)
 
 
 class LectureOut(LectureItem):

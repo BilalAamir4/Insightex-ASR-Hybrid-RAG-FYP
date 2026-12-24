@@ -1,6 +1,9 @@
 """Question -> citations (ADR-0047): rewrite, search both ways, fuse, de-duplicate, take the top few.
 
-Pure of the web layer: the caller supplies the encoder lock and the rewriter. Nothing here logs the question.
+With a prepared graph (the M9 router, ADR-0061 decision 3), a question or rewrite that names a concept adds that
+concept's windows as a third RRF ranking (`route` "merge"); otherwise the path is exactly the ADR-0047 one
+(`route` "vector"). Pure of the web layer: the caller supplies the encoder lock, the rewriter and the graph.
+Nothing here logs the question.
 """
 
 from __future__ import annotations
@@ -12,6 +15,7 @@ from typing import Any
 
 from insightex.core.config import Settings
 from insightex.index.store import LectureIndex
+from insightex.retrieval import router as rt
 from insightex.retrieval import search as s
 from insightex.retrieval.rewrite import RewriteOutcome
 
@@ -30,6 +34,8 @@ class AskResult:
     rewrite: RewriteOutcome
     search_ms: float
     ranked: list[tuple[int, float]]  # the full ranking the citations come from: (window id, score), best first
+    route: str = rt.ROUTE_VECTOR  # "merge" when the router added a graph ranking (ADR-0061 decision 2)
+    match: rt.RouteMatch = rt.NO_MATCH  # the chosen concepts (positions only) and the graph ranking
 
 
 def citations_from(settings: Settings, index: LectureIndex, ranked: list[tuple[int, float]]) -> list[Citation]:
@@ -44,9 +50,10 @@ def citations_from(settings: Settings, index: LectureIndex, ranked: list[tuple[i
 
 
 def ask(settings: Settings, index: LectureIndex, question: str, *, encode: Callable[[str], Any],
-        rewriter: Callable[[str], RewriteOutcome]) -> AskResult:
+        rewriter: Callable[[str], RewriteOutcome], graph: rt.RouterGraph | None = None) -> AskResult:
     """`encode(text)` returns a (1, dim) unit vector (the caller serialises access to the model); `rewriter(question)`
-    returns the rewrite or the reason there is none."""
+    returns the rewrite or the reason there is none. `graph`: the router's prepared graph, or None (router off, or
+    the lecture's graph is not `done`): then nothing below differs from ADR-0047."""
     outcome = rewriter(question)
     t0 = time.perf_counter()
     original = s.rank_all(index, encode(question))
@@ -58,5 +65,11 @@ def ask(settings: Settings, index: LectureIndex, question: str, *, encode: Calla
         ranked = s.fuse(rankings, settings.retrieval.rrf_k)
     else:
         ranked = [(wid, scores[wid]) for wid in rankings[0]]
+    found = rt.NO_MATCH
+    if graph is not None:
+        found = rt.match(graph, [question] if outcome.rewrite is None else [question, outcome.rewrite])
+        if found.triggered:  # original, rewrite (if any), graph: summed in that order
+            ranked = s.fuse([*rankings, found.ranking], settings.retrieval.rrf_k)
     cites = citations_from(settings, index, ranked)
-    return AskResult(cites, outcome, (time.perf_counter() - t0) * 1000, ranked)
+    route = rt.ROUTE_MERGE if found.triggered else rt.ROUTE_VECTOR
+    return AskResult(cites, outcome, (time.perf_counter() - t0) * 1000, ranked, route, found)

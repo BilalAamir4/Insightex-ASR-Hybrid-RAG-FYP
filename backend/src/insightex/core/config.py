@@ -313,8 +313,11 @@ class Retrieval(_Section):
     rewrite_num_predict: int
     rewrite_prompt_file: Path
     rewrite_prompt_sha256: str
+    router_enabled: bool
+    router_stop_list_file: Path
+    router_stop_list_sha256: str
 
-    @field_validator("rewrite_prompt_file", mode="after")
+    @field_validator("rewrite_prompt_file", "router_stop_list_file", mode="after")
     @classmethod
     def _under_repo(cls, v: Path) -> Path:
         v = Path(os.path.expandvars(str(v))).expanduser()

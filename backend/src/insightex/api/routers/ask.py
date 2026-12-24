@@ -2,7 +2,9 @@
 
 `ask` turns a question into at most `retrieval.citations` citations: rank, window time range and the time to seek to.
 No transcript text, scores or window ids are returned. The question and its rewrite are never logged or stored: one
-JSON line with timings and the fallback reason is written per question (logger `insightex.ask`).
+JSON line with timings, the fallback reason, the route and the count of matched graph nodes is written per question
+(logger `insightex.ask`). With `retrieval.router_enabled` and a `done` graph the M9 router runs (ADR-0061); the
+response says only `route` ("vector" or "merge"), never which concept matched.
 """
 
 from __future__ import annotations
@@ -22,6 +24,7 @@ from insightex.index.stage import IndexStage, index_searchable
 from insightex.jobs.workspace import validate_workspace_id
 from insightex.retrieval import ask as ask_flow
 from insightex.retrieval import rewrite as rw
+from insightex.retrieval import router_load
 from insightex.retrieval import search as s
 
 router = APIRouter(prefix="/api/lectures")
@@ -53,6 +56,26 @@ def _prompt(app):
     if not hasattr(app.state, "rewrite_prompt"):
         app.state.rewrite_prompt = rw.load_prompt(app.state.settings)
     return app.state.rewrite_prompt
+
+
+def _router_graph(request: Request, lecture_id: str, index):
+    """The lecture's prepared graph when the router is on and the graph is `done`, else None (the vector path).
+    The stop list is read once per app; a prepared graph is cached per graph directory (its name holds the key)."""
+    app, settings = request.app, settings_of(request)
+    if not settings.retrieval.router_enabled:
+        return None
+    if not hasattr(app.state, "router_stop_keys"):
+        app.state.router_stop_keys = router_load.stop_keys(settings)
+        app.state.router_graphs = {}
+    if app.state.router_stop_keys is None:
+        return None
+    directory = router_load.graph_dir(workspaces_of(request), settings, lecture_id)
+    if directory is None:
+        return None
+    cache = app.state.router_graphs
+    if (directory, index.directory) not in cache:
+        cache[(directory, index.directory)] = router_load.prepare_dir(directory, app.state.router_stop_keys, index)
+    return cache[(directory, index.directory)]
 
 
 def _index_dir(request: Request, lecture_id: str):
@@ -92,18 +115,20 @@ def ask_lecture(lecture_id: str, body: AskBody, request: Request):
         settings, index, question,
         encode=lambda text: search_router.encode_text(request.app, text),
         rewriter=lambda q: rw.rewrite_question(settings, _prompt(request.app), q),
+        graph=_router_graph(request, lecture_id, index),
     )
     r = result.rewrite
     metrics.info(json.dumps({
         "event": "ask", "total_ms": round((time.perf_counter() - t0) * 1000, 1),
         "rewrite_ms": None if r.ms is None else round(r.ms, 1), "search_ms": round(result.search_ms, 1),
         "rewrite_used": r.rewrite is not None, "fallback_reason": None if r.fallback_reason is None else str(r.fallback_reason),
-        "citations": len(result.citations)}))
+        "citations": len(result.citations), "route": result.route, "matched_nodes": len(result.match.concepts)}))
     return {
         "lecture_id": lecture_id,
         "index_config_id": index.meta.get("config_id"),
         "citations": [{"rank": c.rank, "start": c.start, "end": c.end, "seek_s": c.seek_s} for c in result.citations],
         "rewrite": {"used": r.rewrite is not None, "fallback_reason": None if r.fallback_reason is None else str(r.fallback_reason)},
+        "route": result.route,
     }
 
 
