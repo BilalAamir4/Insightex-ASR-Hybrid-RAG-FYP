@@ -19,7 +19,8 @@ def test_library_lists_only_workspaces_with_a_completed_normalise(client, make_l
     assert item["title"] == "Ready lecture" and item["duration_s"] == 60.5
     assert item["thumbnail_url"] == f"/api/lectures/{LID}/thumbnail"
     assert set(item) == {"lecture_id", "title", "duration_s", "thumbnail_url", "created_at", "language", "searchable",
-                         "extraction"}
+                         "extraction", "graph"}
+    assert item["graph"] == {"state": "none"}  # ADR-0061 decision 2: the state only
 
 
 def test_empty_library(client):

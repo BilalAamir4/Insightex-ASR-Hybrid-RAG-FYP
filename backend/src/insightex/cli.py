@@ -9,6 +9,7 @@
     insightex cache ...          list, delete, pin, unpin, gc
     insightex jobs ...           enqueue-dummy, list, show, cancel, retry (insightex.jobs.cli)
     insightex search <lecture>   ranked windows for questions (insightex.retrieval.cli)
+    insightex route-eval <lecture>  one M9 router-gate arm with replayed rewrites (insightex.retrieval.route_eval_cli)
     insightex probe|ingest|ingest-file ...   link and local-file ingestion (insightex.ingest.cli)
     insightex extract-eval ...   M7 extraction evaluation harness (insightex.extract.cli)
     insightex graph-eval ...     M8 canonicaliser comparison (insightex.graph.cli)
@@ -71,6 +72,10 @@ def main(argv: list[str] | None = None) -> int:
         from insightex.retrieval.cli import main as search_main
 
         return search_main(argv[1:])
+    if argv and argv[0] == "route-eval":
+        from insightex.retrieval.route_eval_cli import main as route_eval_main
+
+        return route_eval_main(argv[1:])
     if argv and argv[0] == "extract-eval":
         from insightex.extract.cli import main as extract_eval_main
 
@@ -100,6 +105,7 @@ def main(argv: list[str] | None = None) -> int:
 
     jobs_cli.register(sub)
     sub.add_parser("search", help="rank a lecture's windows for questions (see: insightex search --help)")
+    sub.add_parser("route-eval", help="one M9 router-gate arm with replayed rewrites (see: insightex route-eval --help)")
     sub.add_parser("extract-eval", help="M7 extraction evaluation harness (see: insightex extract-eval --help)")
     sub.add_parser("graph-eval", help="M8 canonicaliser comparison (see: insightex graph-eval --help)")
     sub.add_parser("extract-hold", help="release or list extraction holds (see: insightex extract-hold --help)")

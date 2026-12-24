@@ -65,8 +65,8 @@ def test_ask_returns_citations_without_text_scores_or_ids(client, lecture, fake_
     r = client.post(f"/api/lectures/{lecture}/ask", json={"question": SECRET_Q})
     assert r.status_code == 200
     body = r.json()
-    assert set(body) == {"lecture_id", "index_config_id", "citations", "rewrite"}
-    assert body["rewrite"] == {"used": True, "fallback_reason": None}
+    assert set(body) == {"lecture_id", "index_config_id", "citations", "rewrite", "route"}
+    assert body["rewrite"] == {"used": True, "fallback_reason": None} and body["route"] == "vector"
     cites = body["citations"]
     assert 1 <= len(cites) <= 3 and [c["rank"] for c in cites] == list(range(1, len(cites) + 1))
     assert set(cites[0]) == {"rank", "start", "end", "seek_s"}
@@ -111,7 +111,9 @@ def test_one_json_line_per_question_and_no_question_or_rewrite_text_anywhere(cli
     lines = [json.loads(rec.getMessage()) for rec in caplog.records if rec.name == "insightex.ask"]
     assert len(lines) == 1
     line = lines[0]
-    assert set(line) == {"event", "total_ms", "rewrite_ms", "search_ms", "rewrite_used", "fallback_reason", "citations"}
+    assert set(line) == {"event", "total_ms", "rewrite_ms", "search_ms", "rewrite_used", "fallback_reason", "citations",
+                         "route", "matched_nodes"}
+    assert line["route"] == "vector" and line["matched_nodes"] == 0
     assert line["event"] == "ask" and line["rewrite_used"] is True and line["rewrite_ms"] == 412.3 and line["citations"] == len(r.json()["citations"])
     assert "zzz" not in caplog.text and "yyy" not in caplog.text
     client.post(f"/api/lectures/{lecture}/ask", json={"question": "x" * 400})  # refused: still nothing logged
