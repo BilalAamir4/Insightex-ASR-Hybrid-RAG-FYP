@@ -93,10 +93,35 @@ The router can win only on R1 misses. R1 missed 2 of 21 G questions, so the most
 - **G4-style comparison under R1:** each Roman Urdu side against its English partner over the 20 pairs gives 0 Roman wins and 0 Roman losses.
 - **Rewrite latency:** reported above. There were 0 calls over 2 s or unusable, and ADR-0046's production timeout is 2 s.
 
+## Decision 9: the reranker gate (run once, 2026-12-24, after tag `m9-reranker-frozen` `6a13d96`)
+
+Arm A is R1, the decision 7 configuration (the router is off). Arm B is RR: R1 plus `BAAI/bge-reranker-v2-m3` @ `953dc6f6…d08d41e`, re-sorting the top 10 windows (`runs/<lecture>/RR.json`, scored in `gate_reranker.json`).
+- **Inputs:** the same recorded rewrites as R1, the same indexes.
+- **Bug checks passed:** in every question the reranker reordered only R1's top 10, and ranks 11 and below were unchanged.
+
+| Rule (pooled over L3 and L4) | Result | Holds? |
+|---|---|---|
+| 1. G ∪ O: wins − losses ≥ +2 | 0 wins, 2 losses (L3-G02, L4-G04): **−2** | **no** |
+| 2. G alone ≥ −1 and O alone ≥ −1 | G **−2**, O 0 | **no** (G) |
+| 3. Added time per question, p95 ≤ 1,000 ms (all 53 questions, twins included) | median 1,768 ms, **p95 2,027 ms**, max 2,135 ms | **no** |
+| 4. 0 reranker errors | 0 | yes |
+
+**The reranker is not adopted.** `retrieval.reranker_enabled` stays `false`. No other model, candidate count or limit is tried on these questions (decision 9).
+
+**Reported, not deciding:**
+- **Hits at 3:**
+  - G: R1 19 of 21, RR 17.
+  - O: 10 of 12 for both.
+  - Twins: R1 18 of 20, RR 16 (losses L3-G02r, L4-G04r, the twins of the two G losses).
+  - English independent questions: R1 22 of 25, RR 20.
+- **MRR:** G 0.734 → 0.727; O 0.700 → 0.784.
+- **Memory:** the RR process's RSS after loading both models was 3,784 MiB; load and warm-up took 1.3 s (files cached).
+- **Process:** latency was measured in the `route-eval` process, not the running API (ADR-0061 note of 2026-12-24).
+
 ## Limits (ADR-0061 Limitations and Amendments 1–4)
 
 - Both lectures are CampusX, the speaker of the dev lecture Day 4 (Amendment 1 point 3).
 - Every question comes from Bilal's notes (Amendment 3). The twins marked [CT] were translated by Claude.
 - Spans were checked by Claude from the transcript, with no second human check (Amendment 4). Spans over 60 s were split (rule 8).
 - Rewrites were replayed into every arm. In real use the router also runs without a rewrite after a fallback, and that case is not measured (Limitation 3).
-- The reranker gate (decision 9) has not been run; it waits for Bilal's OK.
+- The reranker gate reuses the router gate's questions after the router result was known (decision 9 disclosure, Limitation 5).

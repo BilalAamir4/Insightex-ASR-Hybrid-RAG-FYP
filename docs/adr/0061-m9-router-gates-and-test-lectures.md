@@ -321,3 +321,23 @@ Approved by Bilal on 2026-12-24 (reranker gate approved, run on R1 because the r
 3. **Latency** is the time to tokenize and score the 10 pairs, per question, with both models loaded and warmed first. **Disclosed departure:** it is measured in the `insightex route-eval` process, which runs the same `ask` code with the same two models loaded the same way as the API at startup, **not in the running API process**. No API server was started for the gate.
 4. **Production:** `retrieval.reranker_enabled` is false by default. When it is true, the API loads and warms the reranker at startup and `/ask` uses it. The log line gains `rerank_ms` and `rerank_error`.
 5. **Day 4 dev run** (bug check, decides nothing; `docs/evidence/m9/day4_dev/`): RR against R1 was +2 net on G and O, with 0 errors. The added time was median 2,010 ms and p95 2,173 ms, over the 1,000 ms limit. Scoring 10 pairs alone takes about 1.45 s with 10 torch threads, so this is the model's cost on this CPU and not a setup bug. **Nothing was changed after this measurement, and the limit was not moved.**
+
+## Outcome (2026-12-24): router not adopted, ADR-0046 confirmed, reranker not adopted
+
+Evidence: `docs/evidence/m9/router_gate/` (README, `gate.json`, `gate_reranker.json`). Each run was made once and scored once, pooled over L3 and L4.
+- **Step 6:** extraction and graph ran once on each lecture, unchanged. L3: 71 of 71 windows valid, 57 nodes. L4: 50 of 50 windows valid, 47 nodes. Both graphs are valid.
+- **Step 7:** 53 rewrites, all usable, none over 2 s.
+- **Decision 7, router not adopted.**
+  - Rule 1 fails: G 21, net −1 (loss L3-G02).
+  - Rule 2 holds: O 12, net 0.
+  - Rule 3 fails: 3 triggers on O, over the limit of 2.
+  - Not underpowered: pooled G is 21, at least 20, and two lectures are pooled.
+  - So `retrieval.router_enabled` stays false. M9's exit is "router simplified: questions use the vector path; router off by default (ADR-0061)".
+- **Decision 8, ADR-0046 confirmed on the M9 lectures.** Roman Urdu side of the 20 pairs +1 (L3-O01); English independent questions (25) net 0.
+- **Decision 9, reranker not adopted.**
+  - Rule 1 fails: G ∪ O net −2 (losses L3-G02 and L4-G04).
+  - Rule 2 fails on G: net −2.
+  - Rule 3 fails: added p95 2,027 ms, against the limit of 1,000 ms.
+  - Rule 4 holds: 0 errors.
+  - So `retrieval.reranker_enabled` stays false.
+- **L3 and L4 are now used up for M9.**
